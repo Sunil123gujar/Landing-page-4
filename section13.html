@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Premium Immersive Final CTA</title>
+
+        <link href="https://fonts.googleapis.com/css2=family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+            rel="stylesheet">
+
+        <style>
+            /* === SYSTEM BRAND VARIABLES === */
+            :root {
+                --gold-core: #ecbc0e;
+                --gold-hot: #ff8c00;
+                --gold-aura: rgba(236, 188, 14, 0.15);
+                --dark-abyss: #030302;
+                --text-gray: #a1a1aa;
+            }
+
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                font-family: 'Outfit', sans-serif;
+                background-color: var(--dark-abyss);
+                color: #ffffff;
+                min-height: 100vh;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 60px 4%;
+                overflow: hidden;
+                /* Fixes extra scroll space issues completely */
+                position: relative;
+                perspective: 2000px;
+            }
+
+            /* ======================================= */
+            /* 3D ENVIRONMENT (No-Scroll Leakage) */
+            /* ======================================= */
+
+            .ambient-cosmic-glow {
+                position: absolute;
+                width: 800px;
+                height: 500px;
+                background: radial-gradient(circle, var(--gold-aura) 0%, transparent 70%);
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                filter: blur(140px);
+                pointer-events: none;
+                z-index: 0;
+            }
+
+            .cyber-grid-3d-floor {
+                position: absolute;
+                width: 200%;
+                height: 200%;
+                top: -20%;
+                left: -50%;
+                background-image:
+                    linear-gradient(rgba(236, 188, 14, 0.015) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(236, 188, 14, 0.015) 1px, transparent 1px);
+                background-size: 70px 70px;
+                transform: rotateX(70deg) translateZ(-100px);
+                opacity: 0.7;
+                pointer-events: none;
+                z-index: 0;
+            }
+
+            /* ======================================= */
+            /* MASTER STRUCTURAL CANVAS */
+            /* ======================================= */
+
+            .climax-master-grid {
+                position: relative;
+                z-index: 2;
+                width: 100%;
+                max-width: 1300px;
+                display: grid;
+                grid-template-columns: 1.25fr 0.75fr;
+                gap: 120px;
+                /* Spacious separation */
+                align-items: center;
+            }
+
+            /* ======================================= */
+            /* TEXT ENTRANCE ANIMATIONS (STAGGERED REVEAL) */
+            /* ======================================= */
+
+            .editorial-text-stack {
+                display: flex;
+                flex-direction: column;
+            }
+
+            /* Text Load Animations */
+            .animate-reveal {
+                opacity: 0;
+                transform: translateY(35px);
+                animation: awardReveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            }
+
+            .kinetic-mini-tag {
+                font-size: 0.8rem;
+                font-weight: 800;
+                color: var(--gold-core);
+                letter-spacing: 6px;
+                text-transform: uppercase;
+                margin-bottom: 24px;
+                animation-delay: 0.1s;
+            }
+
+            .hero-climax-headline {
+                font-size: clamp(3.2rem, 5.8vw, 5.5rem);
+                font-weight: 900;
+                line-height: 1.05;
+                letter-spacing: -0.04em;
+                color: #ffffff;
+                margin-bottom: 32px;
+            }
+
+            .headline-line-1 {
+                display: block;
+                animation-delay: 0.25s;
+            }
+
+            .headline-line-2 {
+                display: inline-block;
+                animation-delay: 0.4s;
+            }
+
+            /* Shimmer liquid effect text */
+            .premium-fluid-word {
+                background: linear-gradient(90deg, #ffffff 0%, var(--gold-core) 50%, var(--gold-hot) 100%);
+                background-size: 200% auto;
+                background-clip: text;
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                animation: gradientShift 6s linear infinite;
+            }
+
+            @keyframes gradientShift {
+                to {
+                    background-position: 200% center;
+                }
+            }
+
+            .hero-climax-desc {
+                font-size: clamp(1.1rem, 2vw, 1.35rem);
+                font-weight: 400;
+                color: var(--text-gray);
+                line-height: 1.7;
+                max-width: 580px;
+                animation-delay: 0.55s;
+            }
+
+            @keyframes awardReveal {
+                0% {
+                    opacity: 0;
+                    transform: translateY(40px);
+                }
+
+                100% {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            /* ======================================= */
+            /* THE PREMIUM CONVERSION ENGINE */
+            /* ======================================= */
+
+            .conversion-engine-stack {
+                display: flex;
+                flex-direction: column;
+            }
+
+            /* Luxury Dark Metallic Button Component */
+            .ultimate-luxury-btn {
+                position: relative;
+                width: 100%;
+                height: 78px;
+                border: 1px solid rgba(236, 188, 14, 0.3);
+                border-radius: 999px;
+                font-size: 1.25rem;
+                font-weight: 800;
+                color: #ffffff;
+                background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.01) 100%), rgba(10, 10, 8, 0.8);
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 14px;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                backdrop-filter: blur(10px);
+                -webkit-backdrop-filter: blur(10px);
+                box-shadow:
+                    0 4px 20px rgba(0, 0, 0, 0.5),
+                    inset 0 1px 1px rgba(255, 255, 255, 0.1);
+                transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+                margin-bottom: 50px;
+                overflow: hidden;
+            }
+
+            /* Premium Smooth Liquid Background Fill Overlay */
+            .ultimate-luxury-btn::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(135deg, var(--gold-core) 0%, var(--gold-hot) 100%);
+                opacity: 0;
+                z-index: -1;
+                transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            }
+
+            /* Dynamic Kinetic Arrow setup */
+            .ultimate-luxury-btn svg {
+                color: var(--gold-core);
+                transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), color 0.4s;
+            }
+
+            /* KINETIC HOVER MATRIX */
+            .ultimate-luxury-btn:hover {
+                color: #000000;
+                border-color: transparent;
+                transform: scale(1.02) translateY(-2px);
+                box-shadow: 0 25px 50px rgba(236, 188, 14, 0.25);
+            }
+
+            .ultimate-luxury-btn:hover::before {
+                opacity: 1;
+            }
+
+            /* Kinetic Arrow glides forward flawlessly */
+            .ultimate-luxury-btn:hover svg {
+                transform: translateX(8px);
+                color: #000000;
+            }
+
+            .ultimate-luxury-btn:active {
+                transform: scale(0.99) translateY(0);
+            }
+
+            /* ======================================= */
+            /* CASCADING PIPELINE (STAGGERED DROP) */
+            /* ======================================= */
+
+            .trust-pipeline-container {
+                display: flex;
+                flex-direction: column;
+            }
+
+            .trust-cascade-row {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 24px 0;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+                transition: all 0.3s ease;
+
+                /* Initial Hidden Stage for Staggered Falling Effect */
+                opacity: 0;
+                transform: translateY(-45px);
+                animation: gravityFallDrop 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+            }
+
+            /* Sequential Delays on Refresh Execution */
+            .trust-cascade-row:nth-child(1) {
+                animation-delay: 0.75s;
+            }
+
+            .trust-cascade-row:nth-child(2) {
+                animation-delay: 0.9s;
+            }
+
+            .trust-cascade-row:nth-child(3) {
+                animation-delay: 1.05s;
+            }
+
+            @keyframes gravityFallDrop {
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            .pipeline-left-segment {
+                display: flex;
+                align-items: center;
+                gap: 16px;
+            }
+
+            /* High-Value Vector Luxury Tokens */
+            .luxury-token-icon {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: var(--gold-core);
+                flex-shrink: 0;
+                transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            }
+
+            .pipeline-title {
+                font-size: 1.1rem;
+                font-weight: 500;
+                color: #e2e8f0;
+                transition: color 0.3s;
+            }
+
+            .pipeline-badge-meta {
+                font-size: 0.8rem;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 1.5px;
+                color: rgba(255, 255, 255, 0.25);
+                transition: color 0.3s;
+            }
+
+            /* Row Micro Interactions */
+            .trust-cascade-row:hover {
+                border-bottom-color: var(--gold-core);
+                padding-left: 8px;
+            }
+
+            .trust-cascade-row:hover .pipeline-title {
+                color: #ffffff;
+            }
+
+            .trust-cascade-row:hover .pipeline-badge-meta {
+                color: var(--gold-core);
+            }
+
+            .trust-cascade-row:hover .luxury-token-icon {
+                transform: scale(1.25) rotate(6deg);
+            }
+
+            /* ======================================= */
+            /* RESPONSIVE SYSTEMS ADAPTATION */
+            /* ======================================= */
+
+            @media (max-width: 992px) {
+                body {
+                    padding: 80px 0;
+                    overflow-y: auto;
+                    /* Restores global layout scroll for smaller phone screens */
+                    perspective: none;
+                }
+
+                .climax-master-grid {
+                    grid-template-columns: 1fr;
+                    gap: 60px;
+                    text-align: center;
+                }
+
+                .hero-climax-desc {
+                    margin: 0 auto;
+                }
+
+                .conversion-engine-stack {
+                    max-width: 480px;
+                    width: 100%;
+                    margin: 0 auto;
+                    padding: 0 24px;
+                }
+
+                .trust-cascade-row:hover {
+                    padding-left: 0;
+                }
+
+                .cyber-grid-3d-floor {
+                    transform: rotateX(60deg) translateZ(-60px);
+                }
+            }
+        </style>
+    </head>
+
+    <body>
+
+        <!-- Space Structural Orbs & Grid Elements -->
+        <div class="ambient-cosmic-glow"></div>
+        <div class="cyber-grid-3d-floor"></div>
+
+        <!-- Main Active Container Grid -->
+        <div class="climax-master-grid">
+
+            <!-- Left Column Block: Content Matrix -->
+            <div class="editorial-text-stack">
+                <span class="kinetic-mini-tag animate-reveal">Your Next Step</span>
+
+                <h2 class="hero-climax-headline">
+                    <span class="headline-line-1 animate-reveal">Start Learning</span>
+                    <span class="headline-line-2 animate-reveal">Digital Marketing
+                        <span class="premium-fluid-word">with
+                            Clarity</span>
+                    </span>
+                </h2>
+
+                <p class="hero-climax-desc animate-reveal">
+                    Everything you need — structured, simple, and practical. Eliminate the noise and enter a premium
+                    learning environment designed for execution.
+                </p>
+            </div>
+
+            <!-- Right Column Block: Conversion Engine Matrix -->
+            <div class="conversion-engine-stack">
+
+                <!-- Ultra Luxury Interactive Action Pill -->
+                <button class="ultimate-luxury-btn">
+                    Join Now
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </button>
+
+                <!-- Trust Pipeline Matrix (Staggered Load Dropdown Assets) -->
+                <div class="trust-pipeline-container">
+
+                    <!-- Premium Row Element 1 -->
+                    <div class="trust-cascade-row">
+                        <div class="pipeline-left-segment">
+                            <div class="luxury-token-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                </svg>
+                            </div>
+                            <span class="pipeline-title">Payment Safety</span>
+                        </div>
+                        <span class="pipeline-badge-meta">SSL Secured</span>
+                    </div>
+
+                    <!-- Premium Row Element 2 -->
+                    <div class="trust-cascade-row">
+                        <div class="pipeline-left-segment">
+                            <div class="luxury-token-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path>
+                                </svg>
+                            </div>
+                            <span class="pipeline-title">Material Validity</span>
+                        </div>
+                        <span class="pipeline-badge-meta">Lifetime Access</span>
+                    </div>
+
+                    <!-- Premium Row Element 3 -->
+                    <div class="trust-cascade-row">
+                        <div class="pipeline-left-segment">
+                            <div class="luxury-token-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <polygon
+                                        points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                                    </polygon>
+                                </svg>
+                            </div>
+                            <span class="pipeline-title">Syllabus Setup</span>
+                        </div>
+                        <span class="pipeline-badge-meta">100% Practical</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </body>
+
+</html>

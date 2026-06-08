@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Luxury FAQ Section - Golden Ambient Edition</title>
+
+        <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+            rel="stylesheet">
+
+        <style>
+            :root {
+                --brand: #ecbc0e;
+                --brand2: #ff8c00;
+                --gold: #ffd700;
+                --dark: #0a0a06;
+                --fluid-curve: cubic-bezier(0.16, 1, 0.3, 1);
+            }
+
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                background: var(--dark);
+                font-family: 'Outfit', sans-serif;
+                color: #fff;
+            }
+
+            /* ========================= */
+            .faq-section {
+                position: relative;
+                padding: 140px 8%;
+                overflow: hidden;
+                background: radial-gradient(circle at top, rgba(236, 188, 14, .08), transparent 45%), var(--dark);
+            }
+
+            /* Background Glow */
+            .faq-glow {
+                position: absolute;
+                width: 700px;
+                height: 700px;
+                border-radius: 50%;
+                left: 50%;
+                top: 10%;
+                transform: translateX(-50%);
+                background: radial-gradient(circle, rgba(236, 188, 14, .08), transparent 70%);
+                filter: blur(50px);
+                pointer-events: none;
+            }
+
+            /* ========================= */
+            .faq-header {
+                text-align: center;
+                max-width: 900px;
+                margin: auto;
+                margin-bottom: 90px;
+            }
+
+            .faq-tag {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                padding: 12px 24px;
+                border-radius: 999px;
+                border: 1px solid rgba(236, 188, 14, .25);
+                color: var(--brand);
+                background: rgba(236, 188, 14, .05);
+                letter-spacing: 3px;
+                font-size: .8rem;
+                margin-bottom: 25px;
+            }
+
+            .faq-header h2 {
+                font-size: clamp(3rem, 7vw, 6rem);
+                line-height: 1;
+                margin-bottom: 20px;
+            }
+
+            .faq-header h2 span {
+                background: linear-gradient(90deg, var(--brand), var(--gold), var(--brand2));
+                background-size: 300% auto;
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                animation: goldFlow 6s linear infinite;
+            }
+
+            @keyframes goldFlow {
+                from {
+                    background-position: 0%;
+                }
+
+                to {
+                    background-position: 300%;
+                }
+            }
+
+            .faq-header p {
+                color: rgba(255, 255, 255, .65);
+                font-size: 1.1rem;
+                line-height: 1.8;
+            }
+
+            /* ========================= */
+            .faq-wrapper {
+                max-width: 1100px;
+                margin: auto;
+            }
+
+            /* FAQ ITEM - Layout Setup */
+            .faq-item {
+                position: relative;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+                padding: 32px 30px;
+                transition: border-color 0.6s var(--fluid-curve);
+                overflow: hidden;
+            }
+
+            .faq-item:hover,
+            .faq-item.active {
+                border-color: rgba(236, 188, 14, .35);
+            }
+
+            /* NEW: ULTRA-PREMIUM GOLDEN LIGHT TO DARK GRADIENT BACKGROUND OVERLAY */
+            .faq-item::after {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(90deg, rgba(236, 188, 14, 0.06) 0%, rgba(255, 140, 0, 0.01) 50%, transparent 100%);
+                opacity: 0;
+                z-index: 1;
+                /* Content ke piche rahega */
+                transition: opacity 0.6s var(--fluid-curve);
+                pointer-events: none;
+            }
+
+            /* Trigger active / hover background aura visibility */
+            .faq-item:hover::after,
+            .faq-item.active::after {
+                opacity: 1;
+            }
+
+            /* Ensuring all interactive inner items stay crisp above the gradient layer */
+            .faq-question {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 30px;
+                cursor: pointer;
+                position: relative;
+                z-index: 2;
+                /* Layer push upwards */
+            }
+
+            .left-side {
+                display: flex;
+                position: relative;
+                align-items: center;
+                gap: 30px;
+            }
+
+            .number {
+                font-size: 1.1rem;
+                color: var(--brand);
+                min-width: 45px;
+                font-weight: 700;
+                letter-spacing: 1px;
+            }
+
+            .question {
+                font-size: clamp(1.25rem, 2vw, 1.7rem);
+                font-weight: 600;
+                color: #efefef;
+                transition: color 0.5s var(--fluid-curve);
+            }
+
+            .faq-item:hover .question,
+            .faq-item.active .question {
+                color: var(--gold);
+            }
+
+            /* ======================================= */
+            /* PREMIUM ROTATING CHEVRON ICON COMPONENTS */
+            /* ======================================= */
+            .icon-box {
+                width: 44px;
+                height: 44px;
+                border-radius: 50%;
+                border: 1px solid rgba(236, 188, 14, .25);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                position: relative;
+                background: rgba(255, 255, 255, 0.02);
+                flex-shrink: 0;
+                color: var(--brand);
+                transition: all 0.5s var(--fluid-curve);
+            }
+
+            .icon-box svg {
+                transition: transform 0.5s var(--fluid-curve), color 0.5s;
+            }
+
+            .faq-item:hover .icon-box,
+            .faq-item.active .icon-box {
+                border-color: transparent;
+                background: linear-gradient(135deg, var(--brand), var(--brand2));
+                color: #000000;
+            }
+
+            .faq-item:hover .icon-box svg,
+            .faq-item.active .icon-box svg {
+                transform: rotate(90deg);
+            }
+
+            /* ======================================= */
+            /* LIQUID SMOOTH ANSWER PANEL */
+            /* ======================================= */
+            .faq-answer {
+                max-height: 0;
+                overflow: hidden;
+                opacity: 0;
+                margin-left: 75px;
+                position: relative;
+                z-index: 2;
+                /* Text gradient visibility safety layer */
+                transition: max-height 0.65s var(--fluid-curve), opacity 0.4s ease;
+            }
+
+            .faq-answer p {
+                max-width: 750px;
+                color: rgba(255, 255, 255, .65);
+                line-height: 1.85;
+                padding-top: 18px;
+                font-size: 1.05rem;
+            }
+
+            .faq-item.active .faq-answer {
+                max-height: 300px;
+                opacity: 1;
+            }
+
+            /* LUXURY SIDE ANCHOR LINE */
+            .faq-item::before {
+                content: "";
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 0;
+                z-index: 3;
+                /* Glow background overlay ke upar high importance line */
+                height: 100%;
+                background: linear-gradient(to bottom, var(--brand), var(--brand2));
+                transition: width 0.4s var(--fluid-curve);
+            }
+
+            .faq-item:hover::before,
+            .faq-item.active::before {
+                width: 4px;
+            }
+
+            /* REVEAL ENTRANCE ANIMATION */
+            .reveal {
+                opacity: 0;
+                transform: translateY(40px);
+                transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+            }
+
+            .reveal.show {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            /* ========================= */
+            /* MOBILE RESPONSIVE ENGINE */
+            /* ========================= */
+            @media(max-width:768px) {
+                .faq-section {
+                    padding: 90px 5%;
+                }
+
+                .faq-item {
+                    padding: 24px 16px;
+                }
+
+                .left-side {
+                    gap: 18px;
+                }
+
+                .number {
+                    min-width: 30px;
+                    font-size: 0.95rem;
+                }
+
+                .question {
+                    font-size: 1.15rem;
+                }
+
+                .icon-box {
+                    width: 38px;
+                    height: 38px;
+                }
+
+                .faq-answer {
+                    margin-left: 48px;
+                }
+
+                .faq-item.active .faq-answer {
+                    max-height: 400px;
+                }
+            }
+        </style>
+    </head>
+
+    <body>
+
+        <section class="faq-section">
+
+            <div class="faq-glow"></div>
+
+            <div class="faq-header reveal">
+                <div class="faq-tag">FREQUENTLY ASKED QUESTIONS</div>
+                <h2>Got Questions? <span>We've Got Answers.</span></h2>
+                <p>Everything you need to know before joining Vande Digital Academy.</p>
+            </div>
+
+            <div class="faq-wrapper">
+
+                <div class="faq-item reveal active">
+                    <div class="faq-question">
+                        <div class="left-side">
+                            <div class="number">01</div>
+                            <div class="question">Is this beginner friendly?</div>
+                        </div>
+                        <div class="icon-box">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes. The course starts from the fundamentals and gradually builds advanced concepts in a
+                            structured way.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item reveal">
+                    <div class="faq-question">
+                        <div class="left-side">
+                            <div class="number">02</div>
+                            <div class="question">Will I learn practical skills?</div>
+                        </div>
+                        <div class="icon-box">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Absolutely. The focus is on implementation, real-world projects and practical execution.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item reveal">
+                    <div class="faq-question">
+                        <div class="left-side">
+                            <div class="number">03</div>
+                            <div class="question">Do I need prior experience?</div>
+                        </div>
+                        <div class="icon-box">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>No prior experience is required. You can start from zero and follow the complete roadmap step
+                            by step.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item reveal">
+                    <div class="faq-question">
+                        <div class="left-side">
+                            <div class="number">04</div>
+                            <div class="question">What topics are included?</div>
+                        </div>
+                        <div class="icon-box">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>SEO, Google Ads, Meta Ads, Social Media Marketing, Funnels, Content Strategy, AI Tools and
+                            much more.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <script>
+            /* ===================================================
+               KINETIC HOVER HOOK ENGINE (Always Keeps One Active)
+            =================================================== */
+            const faqItems = document.querySelectorAll(".faq-item");
+
+            faqItems.forEach(item => {
+                item.addEventListener("mouseenter", () => {
+                    faqItems.forEach(i => {
+                        i.classList.remove("active");
+                    });
+                    item.classList.add("active");
+                });
+            });
+
+            /* =======================================
+               ENTRANCE REVEAL ENGINE
+            ======================================= */
+            const reveals = document.querySelectorAll(".reveal");
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("show");
+                    }
+                });
+            }, { threshold: .12 });
+
+            reveals.forEach(el => { observer.observe(el); });
+
+            /* =======================================
+               PREMIUM MOUSE PARALLAX BACKUP
+            ======================================= */
+            const glow = document.querySelector(".faq-glow");
+            document.addEventListener("mousemove", e => {
+                const x = (e.clientX / window.innerWidth - .5) * 35;
+                const y = (e.clientY / window.innerHeight - .5) * 35;
+                glow.style.transform = `translateX(calc(-50% + ${x}px)) translateY(${y}px)`;
+            });
+        </script>
+
+    </body>
+
+</html>

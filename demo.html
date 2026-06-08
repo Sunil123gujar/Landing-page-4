@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Complete Curriculum — Digital Marketing Mastery</title>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap"
+            rel="stylesheet">
+        <style>
+            :root {
+                --bg: #0a0a0f;
+                --surface: #111118;
+                --surface2: #16161f;
+                --border: rgba(255, 255, 255, 0.07);
+                --gold: #c9a84c;
+                --gold-light: #e8c97a;
+                --gold-dim: rgba(201, 168, 76, 0.15);
+                --text: #f0ede8;
+                --muted: #8a8795;
+                --accent-blue: #4f8ef7;
+                --accent-green: #4ecb8d;
+                --accent-rose: #f76f8e;
+                --accent-violet: #9b7ef7;
+                --accent-amber: #f7a94f;
+                --glow: rgba(201, 168, 76, 0.12);
+            }
+
+            *,
+            *::before,
+            *::after {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+
+            html {
+                scroll-behavior: smooth;
+            }
+
+            body {
+                background: var(--bg);
+                color: var(--text);
+                font-family: 'DM Sans', sans-serif;
+                min-height: 100vh;
+                overflow-x: hidden;
+                position: relative;
+            }
+
+            /* ── Background grain + mesh ── */
+            body::before {
+                content: '';
+                position: fixed;
+                inset: 0;
+                background:
+                    radial-gradient(ellipse 80% 60% at 20% -10%, rgba(201, 168, 76, 0.08) 0%, transparent 60%),
+                    radial-gradient(ellipse 60% 50% at 80% 110%, rgba(79, 142, 247, 0.06) 0%, transparent 60%);
+                pointer-events: none;
+                z-index: 0;
+            }
+
+            body::after {
+                content: '';
+                position: fixed;
+                inset: 0;
+                background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+                pointer-events: none;
+                z-index: 0;
+                opacity: 0.4;
+            }
+
+            /* ── Page wrapper ── */
+            .page {
+                position: relative;
+                z-index: 1;
+                max-width: 1140px;
+                margin: 0 auto;
+                padding: 80px 24px 120px;
+            }
+
+            /* ── Badge ── */
+            .badge {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                background: var(--gold-dim);
+                border: 1px solid rgba(201, 168, 76, 0.3);
+                color: var(--gold-light);
+                padding: 6px 16px;
+                border-radius: 100px;
+                font-size: 11px;
+                font-weight: 500;
+                letter-spacing: 2px;
+                text-transform: uppercase;
+                margin-bottom: 28px;
+                animation: fadeSlideDown 0.7s ease both;
+            }
+
+            .badge-dot {
+                width: 5px;
+                height: 5px;
+                border-radius: 50%;
+                background: var(--gold);
+                box-shadow: 0 0 6px var(--gold);
+            }
+
+            /* ── Headline ── */
+            .headline-block {
+                margin-bottom: 64px;
+                animation: fadeSlideDown 0.8s 0.1s ease both;
+            }
+
+            .headline-block h1 {
+                font-family: 'Playfair Display', serif;
+                font-size: clamp(38px, 6vw, 68px);
+                font-weight: 900;
+                line-height: 1.05;
+                letter-spacing: -1px;
+                color: var(--text);
+            }
+
+            .headline-block h1 em {
+                font-style: italic;
+                color: var(--gold-light);
+                text-shadow: 0 0 40px rgba(201, 168, 76, 0.35);
+            }
+
+            .headline-sub {
+                margin-top: 16px;
+                color: var(--muted);
+                font-size: 17px;
+                font-weight: 300;
+                max-width: 540px;
+                line-height: 1.6;
+            }
+
+            .headline-line {
+                display: inline-block;
+                width: 48px;
+                height: 2px;
+                background: linear-gradient(90deg, var(--gold), transparent);
+                margin-right: 12px;
+                vertical-align: middle;
+            }
+
+            /* ── Grid ── */
+            .curriculum-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+                gap: 18px;
+                margin-bottom: 56px;
+            }
+
+            /* ── Card ── */
+            .card {
+                background: var(--surface);
+                border: 1px solid var(--border);
+                border-radius: 18px;
+                padding: 30px 28px 26px;
+                cursor: pointer;
+                position: relative;
+                overflow: hidden;
+                transition: transform 0.35s cubic-bezier(.22, .68, 0, 1.2), border-color 0.3s, box-shadow 0.3s;
+                animation: fadeSlideUp 0.6s ease both;
+            }
+
+            .card:hover {
+                transform: translateY(-5px) scale(1.01);
+                border-color: rgba(255, 255, 255, 0.14);
+                box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.06);
+            }
+
+            .card::before {
+                content: '';
+                position: absolute;
+                inset: 0;
+                opacity: 0;
+                transition: opacity 0.4s;
+                border-radius: 18px;
+                pointer-events: none;
+            }
+
+            .card:hover::before {
+                opacity: 1;
+            }
+
+            /* accent glow per card */
+            .card[data-color="blue"]::before {
+                background: radial-gradient(circle at 30% 0%, rgba(79, 142, 247, 0.12) 0%, transparent 70%);
+            }
+
+            .card[data-color="green"]::before {
+                background: radial-gradient(circle at 30% 0%, rgba(78, 203, 141, 0.12) 0%, transparent 70%);
+            }
+
+            .card[data-color="rose"]::before {
+                background: radial-gradient(circle at 30% 0%, rgba(247, 111, 142, 0.12) 0%, transparent 70%);
+            }
+
+            .card[data-color="violet"]::before {
+                background: radial-gradient(circle at 30% 0%, rgba(155, 126, 247, 0.12) 0%, transparent 70%);
+            }
+
+            .card[data-color="amber"]::before {
+                background: radial-gradient(circle at 30% 0%, rgba(247, 169, 79, 0.12) 0%, transparent 70%);
+            }
+
+            .card[data-color="gold"]::before {
+                background: radial-gradient(circle at 30% 0%, rgba(201, 168, 76, 0.14) 0%, transparent 70%);
+            }
+
+            /* shimmer line at top */
+            .card-shine {
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: 1px;
+                opacity: 0;
+                transition: opacity 0.4s;
+            }
+
+            .card:hover .card-shine {
+                opacity: 1;
+            }
+
+            .card[data-color="blue"] .card-shine {
+                background: linear-gradient(90deg, transparent, var(--accent-blue), transparent);
+            }
+
+            .card[data-color="green"] .card-shine {
+                background: linear-gradient(90deg, transparent, var(--accent-green), transparent);
+            }
+
+            .card[data-color="rose"] .card-shine {
+                background: linear-gradient(90deg, transparent, var(--accent-rose), transparent);
+            }
+
+            .card[data-color="violet"] .card-shine {
+                background: linear-gradient(90deg, transparent, var(--accent-violet), transparent);
+            }
+
+            .card[data-color="amber"] .card-shine {
+                background: linear-gradient(90deg, transparent, var(--accent-amber), transparent);
+            }
+
+            .card[data-color="gold"] .card-shine {
+                background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+            }
+
+            /* card number watermark */
+            .card-num {
+                position: absolute;
+                top: 20px;
+                right: 22px;
+                font-family: 'DM Mono', monospace;
+                font-size: 11px;
+                color: rgba(255, 255, 255, 0.1);
+                letter-spacing: 1px;
+            }
+
+            .card-icon {
+                width: 44px;
+                height: 44px;
+                border-radius: 12px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 22px;
+                margin-bottom: 18px;
+                position: relative;
+            }
+
+            .card[data-color="blue"] .card-icon {
+                background: rgba(79, 142, 247, 0.14);
+            }
+
+            .card[data-color="green"] .card-icon {
+                background: rgba(78, 203, 141, 0.14);
+            }
+
+            .card[data-color="rose"] .card-icon {
+                background: rgba(247, 111, 142, 0.14);
+            }
+
+            .card[data-color="violet"] .card-icon {
+                background: rgba(155, 126, 247, 0.14);
+            }
+
+            .card[data-color="amber"] .card-icon {
+                background: rgba(247, 169, 79, 0.14);
+            }
+
+            .card[data-color="gold"] .card-icon {
+                background: rgba(201, 168, 76, 0.14);
+            }
+
+            .card-title {
+                font-family: 'Playfair Display', serif;
+                font-size: 20px;
+                font-weight: 700;
+                margin-bottom: 6px;
+                line-height: 1.2;
+            }
+
+            .card-tag {
+                font-size: 10px;
+                font-weight: 500;
+                letter-spacing: 1.8px;
+                text-transform: uppercase;
+                margin-bottom: 20px;
+                font-family: 'DM Mono', monospace;
+            }
+
+            .card[data-color="blue"] .card-tag {
+                color: var(--accent-blue);
+            }
+
+            .card[data-color="green"] .card-tag {
+                color: var(--accent-green);
+            }
+
+            .card[data-color="rose"] .card-tag {
+                color: var(--accent-rose);
+            }
+
+            .card[data-color="violet"] .card-tag {
+                color: var(--accent-violet);
+            }
+
+            .card[data-color="amber"] .card-tag {
+                color: var(--accent-amber);
+            }
+
+            .card[data-color="gold"] .card-tag {
+                color: var(--gold-light);
+            }
+
+            .card-topics {
+                list-style: none;
+                display: flex;
+                flex-direction: column;
+                gap: 9px;
+            }
+
+            .card-topics li {
+                display: flex;
+                align-items: center;
+                gap: 11px;
+                font-size: 14px;
+                color: rgba(240, 237, 232, 0.75);
+                font-weight: 300;
+            }
+
+            .topic-dot {
+                width: 5px;
+                height: 5px;
+                border-radius: 50%;
+                flex-shrink: 0;
+            }
+
+            .card[data-color="blue"] .topic-dot {
+                background: var(--accent-blue);
+                box-shadow: 0 0 6px rgba(79, 142, 247, 0.6);
+            }
+
+            .card[data-color="green"] .topic-dot {
+                background: var(--accent-green);
+                box-shadow: 0 0 6px rgba(78, 203, 141, 0.6);
+            }
+
+            .card[data-color="rose"] .topic-dot {
+                background: var(--accent-rose);
+                box-shadow: 0 0 6px rgba(247, 111, 142, 0.6);
+            }
+
+            .card[data-color="violet"] .topic-dot {
+                background: var(--accent-violet);
+                box-shadow: 0 0 6px rgba(155, 126, 247, 0.6);
+            }
+
+            .card[data-color="amber"] .topic-dot {
+                background: var(--accent-amber);
+                box-shadow: 0 0 6px rgba(247, 169, 79, 0.6);
+            }
+
+            .card[data-color="gold"] .topic-dot {
+                background: var(--gold);
+                box-shadow: 0 0 6px rgba(201, 168, 76, 0.6);
+            }
+
+            .card-footer {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                margin-top: 22px;
+                padding-top: 18px;
+                border-top: 1px solid var(--border);
+            }
+
+            .card-modules {
+                font-size: 12px;
+                color: var(--muted);
+                font-family: 'DM Mono', monospace;
+            }
+
+            .card-arrow {
+                width: 28px;
+                height: 28px;
+                border-radius: 50%;
+                border: 1px solid var(--border);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 12px;
+                color: var(--muted);
+                transition: all 0.3s;
+            }
+
+            .card:hover .card-arrow {
+                transform: translate(2px, -2px);
+                border-color: rgba(255, 255, 255, 0.2);
+                color: var(--text);
+            }
+
+            /* ── Self-Analysis Panel ── */
+            .analysis-section {
+                background: var(--surface);
+                border: 1px solid var(--border);
+                border-radius: 24px;
+                padding: 40px 36px;
+                margin-bottom: 48px;
+                position: relative;
+                overflow: hidden;
+                animation: fadeSlideUp 0.7s 0.4s ease both;
+            }
+
+            .analysis-section::before {
+                content: '';
+                position: absolute;
+                inset: 0;
+                background: radial-gradient(ellipse 60% 80% at 100% 50%, rgba(201, 168, 76, 0.06) 0%, transparent 70%);
+                pointer-events: none;
+            }
+
+            .analysis-header {
+                display: flex;
+                align-items: flex-start;
+                justify-content: space-between;
+                margin-bottom: 32px;
+                flex-wrap: wrap;
+                gap: 16px;
+            }
+
+            .analysis-title {
+                font-family: 'Playfair Display', serif;
+                font-size: 26px;
+                font-weight: 700;
+            }
+
+            .analysis-title span {
+                color: var(--gold-light);
+            }
+
+            .analysis-desc {
+                color: var(--muted);
+                font-size: 14px;
+                margin-top: 6px;
+                font-weight: 300;
+            }
+
+            .skill-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+                gap: 16px;
+            }
+
+            .skill-item {
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .skill-label {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                font-size: 13px;
+                font-weight: 400;
+            }
+
+            .skill-pct {
+                font-family: 'DM Mono', monospace;
+                font-size: 12px;
+                color: var(--muted);
+            }
+
+            .skill-bar-track {
+                height: 5px;
+                background: rgba(255, 255, 255, 0.06);
+                border-radius: 100px;
+                overflow: hidden;
+            }
+
+            .skill-bar-fill {
+                height: 100%;
+                border-radius: 100px;
+                transform-origin: left;
+                transform: scaleX(0);
+                transition: transform 1s cubic-bezier(.22, .68, 0, 1.1);
+            }
+
+            .skill-bar-fill.animated {
+                transform: scaleX(1);
+            }
+
+            /* per-skill color */
+            .skill-item[data-skill="seo"] .skill-bar-fill {
+                background: linear-gradient(90deg, var(--accent-blue), #6fa8ff);
+            }
+
+            .skill-item[data-skill="ads"] .skill-bar-fill {
+                background: linear-gradient(90deg, var(--accent-green), #7ee8b5);
+            }
+
+            .skill-item[data-skill="social"] .skill-bar-fill {
+                background: linear-gradient(90deg, var(--accent-rose), #f9a0b5);
+            }
+
+            .skill-item[data-skill="copy"] .skill-bar-fill {
+                background: linear-gradient(90deg, var(--accent-violet), #c0abff);
+            }
+
+            .skill-item[data-skill="funnel"] .skill-bar-fill {
+                background: linear-gradient(90deg, var(--accent-amber), #ffd199);
+            }
+
+            .skill-item[data-skill="analytics"] .skill-bar-fill {
+                background: linear-gradient(90deg, var(--gold), var(--gold-light));
+            }
+
+            /* Rating inputs */
+            .rating-row {
+                display: flex;
+                gap: 5px;
+                margin-top: 2px;
+            }
+
+            .star {
+                cursor: pointer;
+                font-size: 14px;
+                color: rgba(255, 255, 255, 0.18);
+                transition: color 0.15s, transform 0.15s;
+                user-select: none;
+            }
+
+            .star.active {
+                color: var(--gold);
+            }
+
+            .star:hover {
+                transform: scale(1.2);
+            }
+
+            .analysis-result {
+                margin-top: 28px;
+                padding: 22px 24px;
+                background: rgba(255, 255, 255, 0.03);
+                border: 1px solid var(--border);
+                border-radius: 14px;
+                display: none;
+            }
+
+            .analysis-result.visible {
+                display: block;
+                animation: fadeSlideUp 0.4s ease;
+            }
+
+            .result-label {
+                font-size: 11px;
+                text-transform: uppercase;
+                letter-spacing: 2px;
+                color: var(--muted);
+                margin-bottom: 10px;
+            }
+
+            .result-text {
+                font-size: 15px;
+                line-height: 1.65;
+                color: rgba(240, 237, 232, 0.85);
+                font-weight: 300;
+            }
+
+            .result-text strong {
+                color: var(--gold-light);
+                font-weight: 500;
+            }
+
+            /* ── CTA Buttons ── */
+            .cta-row {
+                display: flex;
+                gap: 14px;
+                flex-wrap: wrap;
+                animation: fadeSlideUp 0.7s 0.5s ease both;
+            }
+
+            .btn {
+                display: inline-flex;
+                align-items: center;
+                gap: 10px;
+                padding: 14px 28px;
+                border-radius: 50px;
+                font-size: 14px;
+                font-weight: 500;
+                cursor: pointer;
+                border: none;
+                font-family: 'DM Sans', sans-serif;
+                transition: all 0.3s cubic-bezier(.22, .68, 0, 1.2);
+                text-decoration: none;
+                letter-spacing: 0.3px;
+                position: relative;
+                overflow: hidden;
+            }
+
+            .btn::after {
+                content: '';
+                position: absolute;
+                inset: 0;
+                background: rgba(255, 255, 255, 0);
+                transition: background 0.2s;
+                border-radius: 50px;
+            }
+
+            .btn:hover::after {
+                background: rgba(255, 255, 255, 0.07);
+            }
+
+            .btn:active {
+                transform: scale(0.97);
+            }
+
+            .btn-primary {
+                background: linear-gradient(135deg, #c9a84c 0%, #e8c97a 50%, #c9a84c 100%);
+                background-size: 200% 100%;
+                background-position: 0% 0%;
+                color: #0a0a0f;
+                box-shadow: 0 8px 28px rgba(201, 168, 76, 0.35);
+            }
+
+            .btn-primary:hover {
+                background-position: 100% 0%;
+                box-shadow: 0 12px 40px rgba(201, 168, 76, 0.5);
+                transform: translateY(-2px) scale(1.02);
+            }
+
+            .btn-secondary {
+                background: transparent;
+                border: 1px solid rgba(255, 255, 255, 0.15);
+                color: var(--text);
+            }
+
+            .btn-secondary:hover {
+                border-color: rgba(255, 255, 255, 0.35);
+                transform: translateY(-2px);
+                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+            }
+
+            .btn-ghost {
+                background: rgba(201, 168, 76, 0.08);
+                border: 1px solid rgba(201, 168, 76, 0.2);
+                color: var(--gold-light);
+            }
+
+            .btn-ghost:hover {
+                background: rgba(201, 168, 76, 0.15);
+                border-color: rgba(201, 168, 76, 0.4);
+                transform: translateY(-2px);
+            }
+
+            .btn-icon {
+                font-size: 16px;
+            }
+
+            /* ── Stats row ── */
+            .stats-row {
+                display: flex;
+                gap: 0;
+                flex-wrap: wrap;
+                background: var(--surface2);
+                border: 1px solid var(--border);
+                border-radius: 16px;
+                overflow: hidden;
+                margin-bottom: 56px;
+                animation: fadeSlideUp 0.6s 0.2s ease both;
+            }
+
+            .stat-item {
+                flex: 1;
+                min-width: 120px;
+                padding: 22px 24px;
+                border-right: 1px solid var(--border);
+                text-align: center;
+            }
+
+            .stat-item:last-child {
+                border-right: none;
+            }
+
+            .stat-num {
+                font-family: 'Playfair Display', serif;
+                font-size: 28px;
+                font-weight: 900;
+                color: var(--gold-light);
+                line-height: 1;
+            }
+
+            .stat-label {
+                font-size: 11px;
+                color: var(--muted);
+                margin-top: 5px;
+                letter-spacing: 0.5px;
+            }
+
+            /* ── Divider ── */
+            .divider {
+                display: flex;
+                align-items: center;
+                gap: 16px;
+                margin-bottom: 36px;
+                color: var(--muted);
+                font-size: 12px;
+                font-family: 'DM Mono', monospace;
+                letter-spacing: 1px;
+                text-transform: uppercase;
+            }
+
+            .divider::before,
+            .divider::after {
+                content: '';
+                flex: 1;
+                height: 1px;
+                background: var(--border);
+            }
+
+            /* ── Keyframes ── */
+            @keyframes fadeSlideDown {
+                from {
+                    opacity: 0;
+                    transform: translateY(-20px);
+                }
+
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            @keyframes fadeSlideUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(28px);
+                }
+
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            /* stagger cards */
+            .card:nth-child(1) {
+                animation-delay: 0.15s;
+            }
+
+            .card:nth-child(2) {
+                animation-delay: 0.22s;
+            }
+
+            .card:nth-child(3) {
+                animation-delay: 0.29s;
+            }
+
+            .card:nth-child(4) {
+                animation-delay: 0.36s;
+            }
+
+            .card:nth-child(5) {
+                animation-delay: 0.43s;
+            }
+
+            .card:nth-child(6) {
+                animation-delay: 0.50s;
+            }
+
+            /* ── Responsive ── */
+            @media (max-width: 640px) {
+                .page {
+                    padding: 48px 16px 80px;
+                }
+
+                .curriculum-grid {
+                    grid-template-columns: 1fr;
+                }
+
+                .analysis-section {
+                    padding: 28px 20px;
+                }
+
+                .stats-row {
+                    display: grid;
+                    grid-template-columns: 1fr 1fr;
+                }
+
+                .stat-item:nth-child(2) {
+                    border-right: none;
+                }
+
+                .stat-item:nth-child(3) {
+                    border-top: 1px solid var(--border);
+                }
+
+                .stat-item:nth-child(4) {
+                    border-top: 1px solid var(--border);
+                    border-right: none;
+                }
+            }
+        </style>
+    </head>
+
+    <body>
+        <div class="page">
+
+            <!-- Badge -->
+            <div class="badge"><span class="badge-dot"></span>Section 6</div>
+
+            <!-- Headline -->
+            <div class="headline-block">
+                <h1>Everything You'll Learn<br><em>Structured Properly.</em></h1>
+                <p class="headline-sub"><span class="headline-line"></span>A complete, zero-fluff roadmap across every
+                    pillar of modern digital marketing — from organic growth to analytics.</p>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-row">
+                <div class="stat-item">
+                    <div class="stat-num">6</div>
+                    <div class="stat-label">Core Modules</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-num">24+</div>
+                    <div class="stat-label">Topics Covered</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-num">100%</div>
+                    <div class="stat-label">Practical Focus</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-num">∞</div>
+                    <div class="stat-label">Lifetime Access</div>
+                </div>
+            </div>
+
+            <!-- Curriculum Grid -->
+            <div class="curriculum-grid">
+
+                <!-- SEO -->
+                <div class="card" data-color="blue">
+                    <div class="card-shine"></div>
+                    <span class="card-num">01</span>
+                    <div class="card-icon">🔍</div>
+                    <div class="card-tag">Organic Growth</div>
+                    <div class="card-title">SEO</div>
+                    <ul class="card-topics">
+                        <li><span class="topic-dot"></span>How search engines actually work</li>
+                        <li><span class="topic-dot"></span>Keyword research fundamentals</li>
+                        <li><span class="topic-dot"></span>Ranking strategy & authority building</li>
+                        <li><span class="topic-dot"></span>On-page content optimization</li>
+                    </ul>
+                    <div class="card-footer">
+                        <span class="card-modules">4 lessons</span>
+                        <span class="card-arrow">→</span>
+                    </div>
+                </div>
+
+                <!-- Paid Ads -->
+                <div class="card" data-color="green">
+                    <div class="card-shine"></div>
+                    <span class="card-num">02</span>
+                    <div class="card-icon">📢</div>
+                    <div class="card-tag">Performance Marketing</div>
+                    <div class="card-title">Paid Ads</div>
+                    <ul class="card-topics">
+                        <li><span class="topic-dot"></span>Campaign structure & architecture</li>
+                        <li><span class="topic-dot"></span>Audience targeting deep-dive</li>
+                        <li><span class="topic-dot"></span>Budget strategy & allocation</li>
+                        <li><span class="topic-dot"></span>Testing, iteration & scale</li>
+                    </ul>
+                    <div class="card-footer">
+                        <span class="card-modules">4 lessons</span>
+                        <span class="card-arrow">→</span>
+                    </div>
+                </div>
+
+                <!-- Social Media -->
+                <div class="card" data-color="rose">
+                    <div class="card-shine"></div>
+                    <span class="card-num">03</span>
+                    <div class="card-icon">📲</div>
+                    <div class="card-tag">Community & Reach</div>
+                    <div class="card-title">Social Media</div>
+                    <ul class="card-topics">
+                        <li><span class="topic-dot"></span>Content planning & calendars</li>
+                        <li><span class="topic-dot"></span>Short-form video strategy</li>
+                        <li><span class="topic-dot"></span>Engagement & community building</li>
+                    </ul>
+                    <div class="card-footer">
+                        <span class="card-modules">3 lessons</span>
+                        <span class="card-arrow">→</span>
+                    </div>
+                </div>
+
+                <!-- Content & Copy -->
+                <div class="card" data-color="violet">
+                    <div class="card-shine"></div>
+                    <span class="card-num">04</span>
+                    <div class="card-icon">✍️</div>
+                    <div class="card-tag">Words That Convert</div>
+                    <div class="card-title">Content & Copy</div>
+                    <ul class="card-topics">
+                        <li><span class="topic-dot"></span>Clear, compelling writing</li>
+                        <li><span class="topic-dot"></span>Hooks & attention mechanics</li>
+                        <li><span class="topic-dot"></span>Conversion-focused messaging</li>
+                    </ul>
+                    <div class="card-footer">
+                        <span class="card-modules">3 lessons</span>
+                        <span class="card-arrow">→</span>
+                    </div>
+                </div>
+
+                <!-- Funnels -->
+                <div class="card" data-color="amber">
+                    <div class="card-shine"></div>
+                    <span class="card-num">05</span>
+                    <div class="card-icon">🎯</div>
+                    <div class="card-tag">Conversion Design</div>
+                    <div class="card-title">Funnels & Landing Pages</div>
+                    <ul class="card-topics">
+                        <li><span class="topic-dot"></span>High-converting page structure</li>
+                        <li><span class="topic-dot"></span>Mapping the user journey</li>
+                        <li><span class="topic-dot"></span>Lead generation systems</li>
+                    </ul>
+                    <div class="card-footer">
+                        <span class="card-modules">3 lessons</span>
+                        <span class="card-arrow">→</span>
+                    </div>
+                </div>
+
+                <!-- Analytics -->
+                <div class="card" data-color="gold">
+                    <div class="card-shine"></div>
+                    <span class="card-num">06</span>
+                    <div class="card-icon">📊</div>
+                    <div class="card-tag">Data & Decisions</div>
+                    <div class="card-title">Analytics</div>
+                    <ul class="card-topics">
+                        <li><span class="topic-dot"></span>Setting up performance tracking</li>
+                        <li><span class="topic-dot"></span>Reading & interpreting data</li>
+                        <li><span class="topic-dot"></span>Continuous improvement loops</li>
+                    </ul>
+                    <div class="card-footer">
+                        <span class="card-modules">3 lessons</span>
+                        <span class="card-arrow">→</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Self Analysis -->
+            <div class="divider">Self-Analysis Tool</div>
+
+            <div class="analysis-section">
+                <div class="analysis-header">
+                    <div>
+                        <div class="analysis-title">Rate Your Current <span>Skill Level</span></div>
+                        <div class="analysis-desc">Be honest — this helps you know exactly where to focus first.</div>
+                    </div>
+                    <button class="btn btn-ghost" onclick="analyzeSkills()" style="white-space:nowrap">
+                        <span class="btn-icon">⚡</span> Analyze Me
+                    </button>
+                </div>
+
+                <div class="skill-grid" id="skillGrid">
+
+                    <div class="skill-item" data-skill="seo">
+                        <div class="skill-label">
+                            <span>🔍 SEO</span>
+                            <span class="skill-pct" id="pct-seo">—</span>
+                        </div>
+                        <div class="rating-row" data-key="seo">
+                            <span class="star" data-v="1">★</span><span class="star" data-v="2">★</span>
+                            <span class="star" data-v="3">★</span><span class="star" data-v="4">★</span>
+                            <span class="star" data-v="5">★</span>
+                        </div>
+                        <div class="skill-bar-track">
+                            <div class="skill-bar-fill" id="bar-seo"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item" data-skill="ads">
+                        <div class="skill-label">
+                            <span>📢 Paid Ads</span>
+                            <span class="skill-pct" id="pct-ads">—</span>
+                        </div>
+                        <div class="rating-row" data-key="ads">
+                            <span class="star" data-v="1">★</span><span class="star" data-v="2">★</span>
+                            <span class="star" data-v="3">★</span><span class="star" data-v="4">★</span>
+                            <span class="star" data-v="5">★</span>
+                        </div>
+                        <div class="skill-bar-track">
+                            <div class="skill-bar-fill" id="bar-ads"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item" data-skill="social">
+                        <div class="skill-label">
+                            <span>📲 Social Media</span>
+                            <span class="skill-pct" id="pct-social">—</span>
+                        </div>
+                        <div class="rating-row" data-key="social">
+                            <span class="star" data-v="1">★</span><span class="star" data-v="2">★</span>
+                            <span class="star" data-v="3">★</span><span class="star" data-v="4">★</span>
+                            <span class="star" data-v="5">★</span>
+                        </div>
+                        <div class="skill-bar-track">
+                            <div class="skill-bar-fill" id="bar-social"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item" data-skill="copy">
+                        <div class="skill-label">
+                            <span>✍️ Content & Copy</span>
+                            <span class="skill-pct" id="pct-copy">—</span>
+                        </div>
+                        <div class="rating-row" data-key="copy">
+                            <span class="star" data-v="1">★</span><span class="star" data-v="2">★</span>
+                            <span class="star" data-v="3">★</span><span class="star" data-v="4">★</span>
+                            <span class="star" data-v="5">★</span>
+                        </div>
+                        <div class="skill-bar-track">
+                            <div class="skill-bar-fill" id="bar-copy"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item" data-skill="funnel">
+                        <div class="skill-label">
+                            <span>🎯 Funnels</span>
+                            <span class="skill-pct" id="pct-funnel">—</span>
+                        </div>
+                        <div class="rating-row" data-key="funnel">
+                            <span class="star" data-v="1">★</span><span class="star" data-v="2">★</span>
+                            <span class="star" data-v="3">★</span><span class="star" data-v="4">★</span>
+                            <span class="star" data-v="5">★</span>
+                        </div>
+                        <div class="skill-bar-track">
+                            <div class="skill-bar-fill" id="bar-funnel"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item" data-skill="analytics">
+                        <div class="skill-label">
+                            <span>📊 Analytics</span>
+                            <span class="skill-pct" id="pct-analytics">—</span>
+                        </div>
+                        <div class="rating-row" data-key="analytics">
+                            <span class="star" data-v="1">★</span><span class="star" data-v="2">★</span>
+                            <span class="star" data-v="3">★</span><span class="star" data-v="4">★</span>
+                            <span class="star" data-v="5">★</span>
+                        </div>
+                        <div class="skill-bar-track">
+                            <div class="skill-bar-fill" id="bar-analytics"></div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="analysis-result" id="analysisResult">
+                    <div class="result-label">Your Personalized Learning Path</div>
+                    <div class="result-text" id="resultText"></div>
+                </div>
+            </div>
+
+            <!-- CTA -->
+            <div class="cta-row">
+                <button class="btn btn-primary">
+                    <span class="btn-icon">🚀</span> Start Learning Now
+                </button>
+                <button class="btn btn-secondary">
+                    <span class="btn-icon">📄</span> Download Syllabus
+                </button>
+                <button class="btn btn-ghost">
+                    <span class="btn-icon">🎓</span> Preview Free Module
+                </button>
+            </div>
+
+        </div>
+
+        <script>
+            /* ── Star Ratings ── */
+            const ratings = { seo: 0, ads: 0, social: 0, copy: 0, funnel: 0, analytics: 0 };
+            const labels = { seo: 'SEO', ads: 'Paid Ads', social: 'Social Media', copy: 'Content & Copy', funnel: 'Funnels', analytics: 'Analytics' };
+
+            document.querySelectorAll('.rating-row').forEach(row => {
+                const key = row.dataset.key;
+                const stars = row.querySelectorAll('.star');
+                stars.forEach(star => {
+                    star.addEventListener('click', () => {
+                        const val = parseInt(star.dataset.v);
+                        ratings[key] = val;
+                        stars.forEach(s => s.classList.toggle('active', parseInt(s.dataset.v) <= val));
+                        const pct = (val / 5) * 100;
+                        document.getElementById('pct-' + key).textContent = ['Beginner', 'Elementary', 'Intermediate', 'Advanced', 'Expert'][val - 1];
+                        const bar = document.getElementById('bar-' + key);
+                        bar.style.transform = 'scaleX(0)';
+                        bar.classList.remove('animated');
+                        requestAnimationFrame(() => requestAnimationFrame(() => {
+                            bar.style.transform = `scaleX(${pct / 100})`;
+                            bar.classList.add('animated');
+                        }));
+                    });
+                    star.addEventListener('mouseenter', () => {
+                        const hv = parseInt(star.dataset.v);
+                        stars.forEach(s => {
+                            const sv = parseInt(s.dataset.v);
+                            s.style.color = sv <= hv ? 'rgba(201,168,76,0.6)' : '';
+                        });
+                    });
+                    row.addEventListener('mouseleave', () => {
+                        stars.forEach(s => { s.style.color = ''; });
+                    });
+                });
+            });
+
+            /* ── Analyze ── */
+            function analyzeSkills() {
+                const keys = Object.keys(ratings);
+                const rated = keys.filter(k => ratings[k] > 0);
+                if (rated.length < 3) {
+                    alert('Please rate at least 3 skills to get your analysis.');
+                    return;
+                }
+
+                const sorted = [...keys].sort((a, b) => ratings[a] - ratings[b]);
+                const weakest = sorted.slice(0, 2).filter(k => ratings[k] <= 3);
+                const strong = sorted.slice(-2).filter(k => ratings[k] >= 4);
+
+                const nameMap = { seo: 'SEO', ads: 'Paid Ads', social: 'Social Media', copy: 'Content & Copy', funnel: 'Funnels & Landing Pages', analytics: 'Analytics' };
+                const avg = rated.reduce((s, k) => s + ratings[k], 0) / rated.length;
+
+                let profile = avg < 2 ? 'Beginner' : avg < 3.5 ? 'Intermediate' : 'Advanced';
+
+                let text = `You're at an <strong>${profile} level</strong> overall. `;
+
+                if (weakest.length) {
+                    const wNames = weakest.map(k => nameMap[k]).join(' and ');
+                    text += `Your biggest growth opportunities are in <strong>${wNames}</strong> — starting there will give you the fastest results. `;
+                }
+                if (strong.length) {
+                    const sNames = strong.map(k => nameMap[k]).join(' and ');
+                    text += `You already show strength in <strong>${sNames}</strong> — build on that foundation. `;
+                }
+
+                const unrated = keys.filter(k => ratings[k] === 0);
+                if (unrated.length) {
+                    text += `Don't skip <strong>${unrated.map(k => nameMap[k]).join(', ')}</strong> — even a quick pass will connect the dots between your stronger modules.`;
+                } else {
+                    text += `With a complete self-assessment, you're ready to build a structured 4-week sprint.`;
+                }
+
+                const result = document.getElementById('analysisResult');
+                document.getElementById('resultText').innerHTML = text;
+                result.classList.add('visible');
+                result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+
+            /* ── Scroll reveal for bars ── */
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(e => {
+                    if (e.isIntersecting) {
+                        e.target.querySelectorAll('.skill-bar-fill').forEach(b => b.classList.add('animated'));
+                    }
+                });
+            }, { threshold: 0.3 });
+            document.querySelectorAll('.analysis-section').forEach(el => observer.observe(el));
+        </script>
+    </body>
+
+</html>

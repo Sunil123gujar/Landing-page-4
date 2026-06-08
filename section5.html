@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Premium Marketing System Flow</title>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap"
+            rel="stylesheet">
+
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+                font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+            }
+
+            html,
+            body {
+                width: 100%;
+                overflow-x: hidden;
+                background:
+                    radial-gradient(circle at top left, rgba(255, 215, 0, 0.12), transparent 35%),
+                    radial-gradient(circle at bottom right, rgba(255, 170, 0, 0.08), transparent 35%),
+                    linear-gradient(135deg, #000000, #090909, #171102, #000000);
+                color: white;
+                -webkit-font-smoothing: antialiased;
+            }
+
+            /* =========================
+               SECTION
+            ========================= */
+            .system-section {
+                position: relative;
+                min-height: 100vh;
+                padding: 120px 7% 100px 7%;
+                overflow: hidden;
+            }
+
+            /* Top Corner Ambient Glow Orb */
+            .system-section::before {
+                content: "";
+                position: absolute;
+                width: 700px;
+                height: 700px;
+                top: -200px;
+                right: -200px;
+                background: radial-gradient(circle, rgba(255, 215, 0, 0.14), transparent 70%);
+                filter: blur(80px);
+                pointer-events: none;
+            }
+
+
+
+            .heading {
+                font-size: clamp(3rem, 6vw, 6rem);
+                font-weight: 900;
+                line-height: 1;
+                max-width: 950px;
+                margin-bottom: 28px;
+                letter-spacing: -0.02em;
+
+            }
+
+            .gold {
+                background: linear-gradient(180deg, #fff5bf, #ffd54a, #ffb300);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                display: inline-block;
+            }
+
+            .subtext {
+                max-width: 760px;
+                font-size: 1.05rem;
+                line-height: 1.9;
+                color: rgba(255, 255, 255, 0.72);
+                margin-bottom: 100px;
+            }
+
+            /* =========================
+               FLOW
+            ========================= */
+            .flow {
+                position: relative;
+                display: grid;
+                grid-template-columns: repeat(5, 1fr);
+                gap: 24px;
+            }
+
+            /* premium line */
+            .flow-line {
+                position: absolute;
+                top: 105px;
+                left: 8%;
+                width: 84%;
+                height: 3px;
+                border-radius: 999px;
+                background: linear-gradient(90deg,
+                        rgba(255, 215, 0, 0.08),
+                        rgba(255, 215, 0, 0.85),
+                        rgba(255, 215, 0, 0.08));
+                z-index: 0;
+            }
+
+            /* moving energy */
+            .flow-line::after {
+                content: "";
+                position: absolute;
+                top: 50%;
+                left: 0;
+                width: 140px;
+                height: 10px;
+                transform: translateY(-50%);
+                background: linear-gradient(90deg,
+                        transparent,
+                        rgba(255, 255, 255, 0.95),
+                        transparent);
+                filter: blur(10px);
+                animation: energy 4s linear infinite;
+            }
+
+            @keyframes energy {
+                0% {
+                    left: -5%;
+                }
+
+                100% {
+                    left: 100%;
+                }
+            }
+
+            /* =========================
+               CARD
+            ========================= */
+            .step {
+                position: relative;
+                z-index: 2;
+                opacity: 0;
+                transform: translateY(80px);
+                transition: opacity 1s ease, transform 1s ease;
+            }
+
+            .step.show {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            .card {
+                position: relative;
+                min-height: 330px;
+                padding: 28px;
+                border-radius: 30px;
+                background: linear-gradient(145deg,
+                        rgba(255, 215, 0, 0.08),
+                        rgba(255, 255, 255, 0.015));
+                border: 1px solid rgba(255, 215, 0, 0.14);
+                backdrop-filter: blur(14px);
+                overflow: hidden;
+                transition: 0.45s ease;
+            }
+
+            .card:hover {
+                transform: translateY(-14px);
+                border-color: rgba(255, 215, 0, 0.45);
+                box-shadow: 0 24px 70px rgba(255, 183, 0, 0.16);
+            }
+
+            /* top glow */
+            .card::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background: radial-gradient(circle at top left,
+                        rgba(255, 215, 0, 0.12),
+                        transparent 40%);
+                pointer-events: none;
+            }
+
+            /* =========================
+               ICON
+            ========================= */
+            .icon-wrap {
+                position: relative;
+                width: 84px;
+                height: 84px;
+                margin-bottom: 28px;
+            }
+
+            /* outer ring pulse */
+            .icon-wrap::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                border-radius: 26px;
+                background: linear-gradient(145deg,
+                        rgba(255, 215, 0, 0.25),
+                        rgba(255, 255, 255, 0.03));
+                animation: pulse 3s infinite;
+            }
+
+            @keyframes pulse {
+
+                0%,
+                100% {
+                    transform: scale(1);
+                    opacity: 1;
+                }
+
+                50% {
+                    transform: scale(1.08);
+                    opacity: 0.65;
+                }
+            }
+
+            .icon {
+                position: absolute;
+                inset: 8px;
+                border-radius: 22px;
+                background: linear-gradient(145deg, #fff4b0, #ffb300);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 34px;
+                color: #111;
+                box-shadow: 0 12px 30px rgba(255, 183, 0, 0.25);
+            }
+
+            /* =========================
+               NUMBER
+            ========================= */
+            .number {
+                position: absolute;
+                top: 22px;
+                right: 22px;
+                font-size: 4rem;
+                font-weight: bold;
+                color: rgba(255, 215, 0, 0.07);
+                line-height: 1;
+            }
+
+            /* =========================
+               TEXT
+            ========================= */
+            .card h3 {
+                font-size: 1.35rem;
+                font-weight: 700;
+                margin-bottom: 14px;
+            }
+
+            .card p {
+                font-size: 0.97rem;
+                line-height: 1.8;
+                color: rgba(255, 255, 255, 0.72);
+            }
+
+            /* bottom indicator */
+            .indicator {
+                position: absolute;
+                bottom: 24px;
+                left: 28px;
+                width: 70px;
+                height: 4px;
+                border-radius: 999px;
+                background: linear-gradient(90deg, #ffd700, transparent);
+            }
+
+            /* =========================
+               BUTTON
+            ========================= */
+            .action-portal-container {
+                width: 100%;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                margin-top: 60px;
+            }
+
+            .premium-system-btn {
+                background: transparent;
+                color: #ffffff;
+                padding: 20px 50px;
+                font-size: 0.95rem;
+                font-weight: 800;
+                letter-spacing: 2.5px;
+                text-transform: uppercase;
+                border: 1px solid rgba(255, 215, 0, 0.4);
+                border-radius: 100px;
+                cursor: pointer;
+                position: relative;
+                overflow: hidden;
+                transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+                will-change: transform;
+            }
+
+            .premium-system-btn::before {
+                content: '';
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(90deg, #ffd700, #ffb300);
+                opacity: 0;
+                z-index: -1;
+                transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            }
+
+            .premium-system-btn:hover {
+                color: #000000;
+                border-color: transparent;
+                box-shadow: 0 0 30px rgba(255, 215, 0, 0.4);
+                transform: scale(1.05);
+            }
+
+            .premium-system-btn:hover::before {
+                opacity: 1;
+            }
+
+            /* =========================
+               RESPONSIVE
+            ========================= */
+            @media(max-width: 1200px) {
+                .flow {
+                    grid-template-columns: repeat(2, 1fr);
+                    gap: 20px;
+                }
+
+                .flow-line {
+                    display: none;
+                    /* Mobile/Tablet pe line clutter kam karti hai */
+                }
+            }
+
+            @media(max-width: 768px) {
+                .system-section {
+                    padding: 60px 5% 50px 5%;
+                }
+
+                .heading {
+                    font-size: clamp(2rem, 8vw, 3rem);
+                    margin-bottom: 20px;
+                }
+
+                .subtext {
+                    margin-bottom: 50px;
+                    font-size: 0.95rem;
+                }
+
+                .flow {
+                    grid-template-columns: 1fr;
+                    /* Mobile pe ek hi column */
+                }
+
+                .card {
+                    min-height: auto;
+                    padding: 24px;
+                }
+            }
+        </style>
+    </head>
+
+    <body>
+
+        <section class="system-section" id="pipeline-scroll-anchor">
+
+
+            <h1 class="heading" id="kinetic-text">
+                How Digital Marketing <br>
+                <span class="gold">Actually Works</span>
+            </h1>
+
+            <p class="subtext">
+                Marketing is not random posting or running ads blindly.
+                It's a connected system where every stage leads naturally into the next —
+                creating attention, trust, momentum, conversions, and scalable growth.
+            </p>
+
+            <!-- FLOW -->
+            <div class="flow">
+
+                <div class="flow-line"></div>
+
+                <!-- 1 -->
+                <div class="step">
+                    <div class="card">
+                        <div class="number">01</div>
+                        <div class="icon-wrap">
+                            <div class="icon">👀</div>
+                        </div>
+                        <h3>Attention</h3>
+                        <p>
+                            Reach the right audience and
+                            capture attention with positioning,
+                            content, and strong messaging.
+                        </p>
+                        <div class="indicator"></div>
+                    </div>
+                </div>
+
+                <!-- 2 -->
+                <div class="step">
+                    <div class="card">
+                        <div class="number">02</div>
+                        <div class="icon-wrap">
+                            <div class="icon">🤝</div>
+                        </div>
+                        <h3>Trust</h3>
+                        <p>
+                            Build credibility through
+                            valuable content, consistency,
+                            and emotional connection.
+                        </p>
+                        <div class="indicator"></div>
+                    </div>
+                </div>
+
+                <!-- 3 -->
+                <div class="step">
+                    <div class="card">
+                        <div class="number">03</div>
+                        <div class="icon-wrap">
+                            <div class="icon">🛤️</div>
+                        </div>
+                        <h3>Journey</h3>
+                        <p>
+                            Guide users step-by-step
+                            through a smooth path that
+                            naturally increases intent.
+                        </p>
+                        <div class="indicator"></div>
+                    </div>
+                </div>
+
+                <!-- 4 -->
+                <div class="step">
+                    <div class="card">
+                        <div class="number">04</div>
+                        <div class="icon-wrap">
+                            <div class="icon">⚡</div>
+                        </div>
+                        <h3>Conversion</h3>
+                        <p>
+                            Turn engagement into action,
+                            leads, customers, and measurable
+                            business results.
+                        </p>
+                        <div class="indicator"></div>
+                    </div>
+                </div>
+
+                <!-- 5 -->
+                <div class="step">
+                    <div class="card">
+                        <div class="number">05</div>
+                        <div class="icon-wrap">
+                            <div class="icon">📈</div>
+                        </div>
+                        <h3>Scale</h3>
+                        <p>
+                            Use ads, automation,
+                            and optimized systems
+                            to scale predictable growth.
+                        </p>
+                        <div class="indicator"></div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="action-portal-container" id="cta-intersection-trigger">
+                <button class="premium-system-btn" id="magnetic-system-cta">
+                    Initialize Core System
+                </button>
+            </div>
+
+        </section>
+
+        <script>
+            const steps = document.querySelectorAll(".step");
+
+            function revealCards() {
+                steps.forEach((step, index) => {
+                    setTimeout(() => {
+                        step.classList.add("show");
+                    }, index * 250);
+                });
+            }
+
+            window.addEventListener("load", () => {
+                setTimeout(() => {
+                    revealCards();
+                }, 300);
+            });
+
+            // Magnetic CTA
+            const magneticBtn = document.getElementById("magnetic-system-cta");
+            const triggerZone = document.getElementById("cta-intersection-trigger");
+
+            triggerZone.addEventListener("mousemove", (e) => {
+                const btnBox = magneticBtn.getBoundingClientRect();
+                const targetX = e.clientX - (btnBox.left + btnBox.width / 2);
+                const targetY = e.clientY - (btnBox.top + btnBox.height / 2);
+                magneticBtn.style.transform = `translate(${targetX * 0.2}px, ${targetY * 0.2}px)`;
+                magneticBtn.style.transition = "transform 0.1s ease-out";
+            });
+
+            triggerZone.addEventListener("mouseleave", () => {
+                magneticBtn.style.transition = "transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275)";
+                magneticBtn.style.transform = "translate(0px, 0px)";
+            });
+        </script>
+
+    </body>
+
+</html>

@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link
+            href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:ital,wght@0,300;0,400;1,400&display=swap"
+            rel="stylesheet">
+        <style>
+            :root {
+                --brand: #ecbc0e;
+                --brand2: #ff8c00;
+                --gold: #ffd700;
+                --dark: #080805;
+            }
+
+            *,
+            *::before,
+            *::after {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+
+            body {
+                font-family: 'DM Sans', sans-serif;
+                background: var(--dark);
+                color: #fff;
+                -webkit-font-smoothing: antialiased;
+                overflow-x: hidden;
+            }
+
+            section {
+                position: relative;
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                padding: 96px 24px;
+            }
+
+            .bg-grid {
+                position: absolute;
+                inset: 0;
+                background-size: 36px 36px;
+                background-image: linear-gradient(to right, rgba(255, 255, 255, 0.022) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+                mask-image: radial-gradient(ellipse at 50% 50%, black 20%, transparent 75%);
+                -webkit-mask-image: radial-gradient(ellipse at 50% 50%, black 20%, transparent 75%);
+                pointer-events: none;
+                z-index: 0;
+            }
+
+            .glow {
+                position: absolute;
+                top: 45%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                width: 700px;
+                height: 700px;
+                background: radial-gradient(ellipse, rgba(236, 188, 14, 0.07), transparent 70%);
+                border-radius: 50%;
+                pointer-events: none;
+                z-index: 0;
+            }
+
+            .inner {
+                position: relative;
+                z-index: 2;
+                max-width: 760px;
+                width: 100%;
+                margin: 0 auto;
+            }
+
+            .eyebrow {
+                font-size: 11px;
+                letter-spacing: 0.2em;
+                text-transform: uppercase;
+                color: rgba(236, 188, 14, 0.6);
+                margin-bottom: 20px;
+                font-weight: 400;
+                opacity: 0;
+                animation: fUp 0.6s ease 0.1s forwards;
+            }
+
+            .headline {
+                font-family: 'Playfair Display', serif;
+                font-size: clamp(32px, 5vw, 54px);
+                font-weight: 900;
+                line-height: 1.1;
+                color: #fff;
+                margin: 0 0 32px;
+                letter-spacing: -0.01em;
+            }
+
+            .headline .word {
+                display: inline-block;
+                opacity: 0;
+                transform: translateY(28px) skewY(1deg);
+                animation: wUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            }
+
+            .w1 {
+                animation-delay: .18s
+            }
+
+            .w2 {
+                animation-delay: .30s
+            }
+
+            .w3 {
+                animation-delay: .42s
+            }
+
+            .w4 {
+                animation-delay: .54s
+            }
+
+            .w5 {
+                animation-delay: .66s
+            }
+
+            .headline .grad-word {
+                display: inline-block;
+                opacity: 0;
+                transform: translateY(28px) skewY(1deg);
+                animation: wUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            }
+
+            .gw1 {
+                animation-delay: .82s
+            }
+
+            .gw2 {
+                animation-delay: .93s
+            }
+
+            .gw3 {
+                animation-delay: 1.04s
+            }
+
+            .grad {
+                background: linear-gradient(100deg, #ecbc0e 20%, #ff8c00 80%);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+            }
+
+            @keyframes wUp {
+                to {
+                    opacity: 1;
+                    transform: translateY(0) skewY(0)
+                }
+            }
+
+            @keyframes fUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(12px)
+                }
+
+                to {
+                    opacity: 1;
+                    transform: translateY(0)
+                }
+            }
+
+            .subline-wrap {
+                margin-bottom: 64px;
+                opacity: 0;
+                animation: fUp 0.5s ease 1.2s forwards;
+            }
+
+            .subline-pill {
+                display: inline-flex;
+                align-items: flex-start;
+                gap: 14px;
+                padding: 16px 24px 16px 18px;
+                border-radius: 16px;
+                background: rgba(255, 255, 255, 0.025);
+                border: 1px solid rgba(255, 255, 255, 0.07);
+            }
+
+            .subline-bar {
+                width: 3px;
+                min-height: 44px;
+                border-radius: 4px;
+                background: linear-gradient(180deg, #ecbc0e, #ff8c00);
+                flex-shrink: 0;
+                margin-top: 2px;
+            }
+
+            .subline-content {
+                display: flex;
+                flex-direction: column;
+                gap: 4px;
+            }
+
+            .subline-words {
+                font-size: 16px;
+                color: rgba(255, 255, 255, 0.5);
+                font-weight: 300;
+                font-style: italic;
+                line-height: 1.6;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0 5px;
+            }
+
+            .sw {
+                display: inline-block;
+                opacity: 0;
+                transform: translateY(10px);
+                animation: wUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            }
+
+            .sw1 {
+                animation-delay: 1.35s
+            }
+
+            .sw2 {
+                animation-delay: 1.46s
+            }
+
+            .sw3 {
+                animation-delay: 1.57s
+            }
+
+            .sw4 {
+                animation-delay: 1.68s
+            }
+
+            .sw5 {
+                animation-delay: 1.79s
+            }
+
+            .sw6 {
+                animation-delay: 1.9s
+            }
+
+            .sw-em {
+                font-style: normal;
+                font-weight: 700;
+                font-family: 'Playfair Display', serif;
+                font-size: 17px;
+                background: linear-gradient(90deg, #ecbc0e, #ff8c00);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+                display: inline-block;
+                opacity: 0;
+                transform: translateY(10px);
+                animation: wUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+                animation-delay: 2.04s;
+            }
+
+            .subline-badge {
+                font-size: 11px;
+                font-weight: 500;
+                letter-spacing: 0.1em;
+                text-transform: uppercase;
+                color: rgba(236, 188, 14, 0.5);
+                margin-top: 2px;
+            }
+
+            .pills-zone {
+                position: relative;
+                height: 280px;
+                margin-bottom: 56px;
+                opacity: 0;
+                animation: fUp 0.7s ease 2.2s forwards;
+            }
+
+            .svg-lines {
+                position: absolute;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                pointer-events: none;
+                overflow: visible;
+            }
+
+            .pill {
+                position: absolute;
+                display: inline-flex;
+                align-items: center;
+                gap: 10px;
+                padding: 14px 26px;
+                border-radius: 100px;
+                background: rgba(255, 255, 255, 0.03);
+                border: 1.5px solid rgba(255, 255, 255, 0.09);
+                transition: border-color .3s, box-shadow .3s, background .3s;
+                cursor: default;
+                white-space: nowrap;
+            }
+
+            .pill:hover {
+                background: rgba(255, 255, 255, 0.055);
+                border-color: var(--pc);
+                box-shadow: 0 0 32px -4px var(--ps);
+            }
+
+            .pill-icon {
+                width: 30px;
+                height: 30px;
+                border-radius: 50%;
+                background: rgba(255, 255, 255, 0.05);
+                border: 1px solid var(--pc);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+            }
+
+            .pill-icon svg {
+                width: 13px;
+                height: 13px;
+            }
+
+            .pill-name {
+                font-family: 'Playfair Display', serif;
+                font-size: 16px;
+                font-weight: 700;
+            }
+
+            .pill-desc {
+                font-size: 13px;
+                color: rgba(255, 255, 255, 0.45);
+            }
+
+            .pill-seo {
+                top: 0;
+                left: 0;
+                --pc: #ecbc0e;
+                --ps: rgba(236, 188, 14, .28);
+                animation: flt1 6s ease-in-out infinite 2.2s;
+            }
+
+            .pill-ads {
+                top: 25%;
+                right: 26px;
+                --pc: #ff8c00;
+                --ps: rgba(255, 140, 0, .28);
+                animation: flt2 7.5s ease-in-out infinite 3.4s;
+            }
+
+            .pill-cont {
+                bottom: 10px;
+                left: 25%;
+                --pc: #ffd700;
+                --ps: rgba(255, 215, 0, .28);
+                animation: flt3 5.5s ease-in-out infinite 4.6s;
+            }
+
+            @keyframes flt1 {
+
+                0%,
+                100% {
+                    transform: translateY(0)
+                }
+
+                50% {
+                    transform: translateY(-13px)
+                }
+            }
+
+            @keyframes flt2 {
+
+                0%,
+                100% {
+                    transform: translateY(0)
+                }
+
+                50% {
+                    transform: translateY(-10px)
+                }
+            }
+
+            @keyframes flt3 {
+
+                0%,
+                100% {
+                    transform: translateY(0)
+                }
+
+                50% {
+                    transform: translateY(-15px)
+                }
+            }
+
+            .divider {
+                height: 1px;
+                background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
+                margin-bottom: 48px;
+                opacity: 0;
+                animation: fUp 0.5s ease 2.4s forwards;
+            }
+
+            .connects-head {
+                font-family: 'Playfair Display', serif;
+                font-size: clamp(26px, 4.2vw, 44px);
+                font-weight: 900;
+                color: #fff;
+                margin: 0 0 14px;
+                opacity: 0;
+                animation: fUp 0.6s ease 2.55s forwards;
+                letter-spacing: -0.01em;
+            }
+
+            .connects-head .red {
+                background: linear-gradient(90deg, #ff5533, #ff1a38);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+            }
+
+            .connects-body {
+                font-size: 16px;
+                color: rgba(255, 255, 255, 0.45);
+                font-weight: 300;
+                line-height: 1.8;
+                margin-bottom: 48px;
+                opacity: 0;
+                animation: fUp 0.6s ease 2.68s forwards;
+            }
+
+            .connects-body strong {
+                color: rgba(255, 255, 255, 0.8);
+                font-weight: 400;
+            }
+
+            .bottom-area {
+                opacity: 0;
+                animation: fUp 0.6s ease 2.82s forwards;
+            }
+
+            .bottom-connected {
+                display: flex;
+                align-items: center;
+                gap: 0;
+            }
+
+            .punchline-wrap {
+                position: relative;
+                display: inline-block;
+                cursor: pointer;
+                flex-shrink: 0;
+            }
+
+            .punchline-glow {
+                position: absolute;
+                inset: -2px;
+                background: linear-gradient(90deg, #ecbc0e, #ff8c00);
+                border-radius: 12px 0 0 12px;
+                opacity: .16;
+                filter: blur(10px);
+                transition: opacity .3s, filter .3s;
+            }
+
+            .punchline-wrap:hover .punchline-glow {
+                opacity: .5;
+                filter: blur(16px);
+            }
+
+            .punchline {
+                position: relative;
+                background: #0f0f0a;
+                border: 1px solid rgba(236, 188, 14, .35);
+                border-right: none;
+                border-radius: 10px 0 0 10px;
+                padding: 16px 28px;
+                transition: border-color .3s;
+            }
+
+            .punchline-wrap:hover .punchline {
+                border-color: rgba(236, 188, 14, .65);
+            }
+
+            .punchline p {
+                font-family: 'Playfair Display', serif;
+                font-size: 17px;
+                font-weight: 700;
+                background: linear-gradient(90deg, #ecbc0e, #ff8c00);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+                margin: 0;
+                letter-spacing: .01em;
+                white-space: nowrap;
+                transition: filter .3s;
+            }
+
+            .punchline-wrap:hover .punchline p {
+                filter: brightness(1.4);
+            }
+
+            .bridge {
+                width: 24px;
+                height: 52px;
+                background: #0f0f0a;
+                border-top: 1px solid rgba(236, 188, 14, .35);
+                border-bottom: 1px solid rgba(236, 188, 14, .35);
+                flex-shrink: 0;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .bridge::after {
+                content: '›';
+                color: rgba(236, 188, 14, .5);
+                font-size: 18px;
+                line-height: 1;
+            }
+
+            .enroll-btn {
+                position: relative;
+                display: inline-flex;
+                align-items: center;
+                gap: 10px;
+                padding: 16px 28px;
+                border-radius: 0 100px 100px 0;
+                font-family: 'Playfair Display', serif;
+                font-size: 15px;
+                font-weight: 700;
+                color: #080805;
+                background: linear-gradient(90deg, #ecbc0e, #ff8c00);
+                border: none;
+                cursor: pointer;
+                letter-spacing: .02em;
+                transition: transform .2s, box-shadow .2s;
+                overflow: hidden;
+                height: 52px;
+            }
+
+            .enroll-btn::before {
+                content: '';
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(90deg, #ffd700, #ecbc0e);
+                opacity: 0;
+                transition: opacity .25s;
+            }
+
+            .enroll-btn:hover {
+                transform: translateX(3px);
+                box-shadow: 6px 0 32px -4px rgba(236, 188, 14, .5);
+            }
+
+            .enroll-btn:hover::before {
+                opacity: 1;
+            }
+
+            .enroll-btn:active {
+                transform: scale(.98);
+            }
+
+            .enroll-btn span {
+                position: relative;
+                z-index: 1;
+            }
+
+            .enroll-arrow {
+                position: relative;
+                z-index: 1;
+                width: 20px;
+                height: 20px;
+                border-radius: 50%;
+                background: rgba(0, 0, 0, .18);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+            }
+
+            .enroll-arrow svg {
+                width: 10px;
+                height: 10px;
+            }
+
+            @media(max-width:600px) {
+                section {
+                    padding: 64px 20px 72px;
+                }
+
+                .pills-zone {
+                    height: auto;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 10px;
+                    margin-bottom: 40px;
+                }
+
+                .pill {
+                    position: static;
+                    animation: none;
+                    width: 100%;
+                }
+
+                .svg-lines {
+                    display: none;
+                }
+
+                .bottom-connected {
+                    flex-direction: column;
+                    align-items: stretch;
+                }
+
+                .bridge {
+                    width: 100%;
+                    height: 18px;
+                    border-left: 1px solid rgba(236, 188, 14, .35);
+                    border-right: 1px solid rgba(236, 188, 14, .35);
+                    border-top: none;
+                    border-bottom: none;
+                    justify-content: center;
+                }
+
+                .bridge::after {
+                    content: '↓';
+                    font-size: 14px;
+                }
+
+                .punchline {
+                    border-right: 1px solid rgba(236, 188, 14, .35);
+                    border-radius: 10px 10px 0 0;
+                    border-bottom: none;
+                }
+
+                .punchline-glow {
+                    border-radius: 10px 10px 0 0;
+                }
+
+                .enroll-btn {
+                    border-radius: 0 0 100px 100px;
+                    justify-content: center;
+                    padding: 16px;
+                    height: auto;
+                }
+
+                .subline-pill {
+                    flex-direction: column;
+                    border-radius: 12px;
+                }
+
+                .subline-bar {
+                    width: 36px;
+                    height: 3px;
+                    min-height: unset;
+                }
+            }
+        </style>
+    </head>
+
+    <body>
+        <section>
+            <div class="bg-grid"></div>
+            <div class="glow"></div>
+            <div class="inner">
+
+                <p class="eyebrow">The Reality Check</p>
+
+                <h2 class="headline">
+                    <span class="word w1">Most&nbsp;</span><span class="word w2">People&nbsp;</span><span
+                        class="word w3">Don't&nbsp;</span><span class="word w4">Struggle&nbsp;</span><span
+                        class="word w5">Because</span><br>
+                    <span class="grad"><span class="grad-word gw1">Marketing&nbsp;</span><span
+                            class="grad-word gw2">Is&nbsp;</span><span class="grad-word gw3">Hard.</span></span>
+                </h2>
+
+                <div class="subline-wrap">
+                    <div class="subline-pill">
+                        <div class="subline-bar"></div>
+                        <div class="subline-content">
+                            <div class="subline-words">
+                                <span class="sw sw1">They</span>
+                                <span class="sw sw2">struggle</span>
+                                <span class="sw sw3">because</span>
+                                <span class="sw sw4">everything</span>
+                                <span class="sw sw5">is</span>
+                                <span class="sw sw6">learned</span>
+                                <span class="sw-em">in&nbsp;parts.</span>
+                            </div>
+                            <span class="subline-badge">— the root cause</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pills-zone">
+                    <svg class="svg-lines" viewBox="0 0 720 280" preserveAspectRatio="none">
+                        <defs>
+                            <marker id="da" markerWidth="6" markerHeight="6" refX="3" refY="3">
+                                <circle cx="3" cy="3" r="2.5" fill="#ecbc0e" opacity=".85" />
+                            </marker>
+                            <marker id="db" markerWidth="6" markerHeight="6" refX="3" refY="3">
+                                <circle cx="3" cy="3" r="2.5" fill="#ff8c00" opacity=".85" />
+                            </marker>
+                            <marker id="dc" markerWidth="6" markerHeight="6" refX="3" refY="3">
+                                <circle cx="3" cy="3" r="2.5" fill="#ffd700" opacity=".85" />
+                            </marker>
+                        </defs>
+                        <path d="M 185,42 Q 335,126 508,100" fill="none" stroke="#ecbc0e" stroke-width="1.5"
+                            stroke-dasharray="7 5" opacity=".36" marker-start="url(#da)" marker-end="url(#da)" />
+                        <path d="M 185,42 Q 222,162 296,218" fill="none" stroke="#ffd700" stroke-width="1.5"
+                            stroke-dasharray="7 5" opacity=".26" marker-start="url(#dc)" marker-end="url(#dc)" />
+                    </svg>
+
+                    <div class="pill pill-seo">
+                        <div class="pill-icon" style="border-color:#ecbc0e"><svg viewBox="0 0 14 14" fill="none">
+                                <circle cx="6" cy="6" r="4.5" stroke="#ecbc0e" stroke-width="1.3" />
+                                <path d="M9.5 9.5L13 13" stroke="#ecbc0e" stroke-width="1.3" stroke-linecap="round" />
+                            </svg></div>
+                        <span class="pill-name" style="color:#ecbc0e">SEO</span><span class="pill-desc">from one
+                            place.</span>
+                    </div>
+                    <div class="pill pill-ads">
+                        <div class="pill-icon" style="border-color:#ff8c00"><svg viewBox="0 0 14 14" fill="none">
+                                <rect x="1.5" y="3" width="11" height="8" rx="1.5" stroke="#ff8c00"
+                                    stroke-width="1.3" />
+                                <path d="M5 3V2M9 3V2" stroke="#ff8c00" stroke-width="1.3" stroke-linecap="round" />
+                            </svg></div>
+                        <span class="pill-name" style="color:#ff8c00">Ads</span><span class="pill-desc">from
+                            another.</span>
+                    </div>
+                    <div class="pill pill-cont">
+                        <div class="pill-icon" style="border-color:#ffd700"><svg viewBox="0 0 14 14" fill="none">
+                                <path d="M2 3h10M2 7h7M2 11h5" stroke="#ffd700" stroke-width="1.3"
+                                    stroke-linecap="round" />
+                            </svg></div>
+                        <span class="pill-name" style="color:#ffd700">Content</span><span class="pill-desc">from
+                            somewhere else.</span>
+                    </div>
+                </div>
+
+                <div class="divider"></div>
+
+                <h3 class="connects-head">Nothing <span class="red">connects.</span></h3>
+                <p class="connects-body">So when it's time to actually do something,<br><strong>it doesn't make
+                        sense.</strong></p>
+
+                <div class="bottom-area">
+                    <div class="bottom-connected">
+                        <div class="punchline-wrap">
+                            <div class="punchline-glow"></div>
+                            <div class="punchline">
+                                <p>That's the real problem.</p>
+                            </div>
+                        </div>
+                        <div class="bridge"></div>
+                        <button class="enroll-btn">
+                            <span>Enroll Now</span>
+                            <div class="enroll-arrow"><svg viewBox="0 0 11 11" fill="none">
+                                    <path d="M2 9L9 2M9 2H4M9 2V7" stroke="#080805" stroke-width="1.7"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg></div>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </body>
+
+</html>

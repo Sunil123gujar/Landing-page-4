@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Why This Feels Simpler</title>
+
+        <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+            rel="stylesheet">
+
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+                font-family: 'Outfit', sans-serif;
+            }
+
+            body {
+                background: #060606;
+                color: #fff;
+                overflow-x: hidden;
+            }
+
+            .why-section {
+                position: relative;
+                min-height: 100vh;
+                padding: clamp(60px, 8vh, 120px) 5%;
+                overflow: hidden;
+            }
+
+            /* Background Glow */
+
+            .bg-glow {
+                position: absolute;
+                width: 900px;
+                height: 900px;
+                left: 50%;
+                top: 50%;
+                transform: translate(-50%, -50%);
+                background:
+                    radial-gradient(circle,
+                        rgba(255, 184, 77, .18),
+                        transparent 70%);
+                pointer-events: none;
+            }
+
+            /* Heading */
+
+            .section-header {
+                text-align: center;
+                max-width: 850px;
+                margin: auto;
+                position: relative;
+                z-index: 2;
+            }
+
+            .section-header .tag {
+                display: inline-block;
+                color: #ffb84d;
+                letter-spacing: 4px;
+                text-transform: uppercase;
+                font-size: 13px;
+                margin-bottom: 18px;
+            }
+
+            .section-header h2 {
+                font-size: clamp(42px, 5vw, 72px);
+                line-height: 1.1;
+                font-weight: 800;
+                margin-bottom: 20px;
+            }
+
+            .section-header p {
+                color: #a0a0a0;
+                font-size: 18px;
+                line-height: 1.8;
+            }
+
+            /* Main Layout */
+
+            .system-wrapper {
+                position: relative;
+                max-width: min(1300px, 90vw);
+                width: 100%;
+                height: min(850px, calc(100vh - 420px));
+                min-height: 600px;
+                margin: clamp(40px, 6vh, 100px) auto 0;
+                z-index: 2;
+            }
+
+            /* Center Core */
+
+            .core {
+                position: absolute;
+                left: 50%;
+                top: 50%;
+                transform: translate(-50%, -50%);
+
+                width: clamp(160px, 18vw, 240px);
+                height: clamp(160px, 18vw, 240px);
+
+                border-radius: 50%;
+
+                background:
+                    radial-gradient(circle at center,
+                        #fff2c8,
+                        #ffcf73 30%,
+                        #ffb84d 60%,
+                        #6d4100);
+
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                text-align: center;
+
+                color: #000;
+                font-size: clamp(18px, 2vw, 28px);
+                font-weight: 900;
+                letter-spacing: 2px;
+
+                box-shadow:
+                    0 0 40px rgba(255, 184, 77, .5),
+                    0 0 120px rgba(255, 184, 77, .25);
+
+                animation: pulse 4s ease-in-out infinite;
+            }
+
+            @keyframes pulse {
+
+                0%,
+                100% {
+                    transform: translate(-50%, -50%) scale(1);
+                }
+
+                50% {
+                    transform: translate(-50%, -50%) scale(1.06);
+                }
+            }
+
+            /* Orbit Text */
+
+            .orbit {
+                position: absolute;
+                width: clamp(280px, 32vw, 420px);
+                height: clamp(280px, 32vw, 420px);
+
+                left: 50%;
+                top: 50%;
+
+                transform: translate(-50%, -50%);
+                border-radius: 50%;
+
+                animation: rotate 25s linear infinite;
+            }
+
+            @keyframes rotate {
+                from {
+                    transform: translate(-50%, -50%) rotate(0deg);
+                }
+
+                to {
+                    transform: translate(-50%, -50%) rotate(360deg);
+                }
+            }
+
+            .orbit span {
+                position: absolute;
+                color: rgba(255, 184, 77, .85);
+                font-size: 13px;
+                letter-spacing: 3px;
+                text-transform: uppercase;
+            }
+
+            .orbit span:nth-child(1) {
+                top: -10px;
+                left: 50%;
+                transform: translateX(-50%);
+            }
+
+            .orbit span:nth-child(2) {
+                right: -20px;
+                top: 50%;
+                transform: translateY(-50%);
+            }
+
+            .orbit span:nth-child(3) {
+                bottom: -10px;
+                left: 50%;
+                transform: translateX(-50%);
+            }
+
+            .orbit span:nth-child(4) {
+                left: -20px;
+                top: 50%;
+                transform: translateY(-50%);
+            }
+
+            /* Lines */
+
+            .line {
+                position: absolute;
+                height: 2px;
+                background:
+                    linear-gradient(90deg,
+                        transparent,
+                        rgba(255, 184, 77, 1),
+                        transparent);
+
+                opacity: .7;
+            }
+
+            .line::after {
+                content: "";
+                position: absolute;
+                inset: -3px;
+                background: inherit;
+                filter: blur(10px);
+            }
+
+            .line1 {
+                width: 21%;
+                top: 21%;
+                left: 22%;
+                transform: rotate(28deg);
+            }
+
+            .line2 {
+                width: 21%;
+                top: 21%;
+                right: 22%;
+                transform: rotate(-28deg);
+            }
+
+            .line3 {
+                width: 21%;
+                bottom: 21%;
+                left: 22%;
+                transform: rotate(-28deg);
+            }
+
+            .line4 {
+                width: 21%;
+                bottom: 21%;
+                right: 22%;
+                transform: rotate(28deg);
+            }
+
+            /* Cards */
+
+            .card {
+                position: absolute;
+
+                width: clamp(220px, 20vw, 320px);
+                height: clamp(220px, 38vh, 320px);
+
+                padding: clamp(20px, 2.5vh, 35px) clamp(18px, 2vw, 28px);
+
+                border-radius: 28px;
+
+                background:
+                    linear-gradient(180deg,
+                        rgba(255, 255, 255, .08),
+                        rgba(255, 255, 255, .03));
+
+                border: 1px solid rgba(255, 255, 255, .08);
+
+                backdrop-filter: blur(20px);
+
+                transition: .4s ease;
+            }
+
+            .card:hover {
+                transform: translateY(-12px);
+                border-color: rgba(255, 184, 77, .4);
+
+                box-shadow:
+                    0 20px 60px rgba(255, 184, 77, .15);
+            }
+
+            /* Number Badge */
+
+            .number {
+                position: absolute;
+
+                top: -22px;
+                left: 50%;
+
+                transform: translateX(-50%);
+
+                width: 50px;
+                height: 50px;
+
+                border-radius: 50%;
+
+                display: flex;
+                align-items: center;
+                justify-content: center;
+
+                background:
+                    linear-gradient(135deg,
+                        #ffe6a8,
+                        #ffb84d);
+
+                color: #000;
+                font-weight: 900;
+                font-size: 14px;
+
+                box-shadow:
+                    0 0 20px rgba(255, 184, 77, .5);
+            }
+
+            .icon {
+                margin-top: 20px;
+                font-size: clamp(28px, 3vw, 42px);
+                margin-bottom: clamp(10px, 1.5vh, 18px);
+            }
+
+            .card h3 {
+                font-size: clamp(18px, 1.8vw, 28px);
+                margin-bottom: clamp(8px, 1vh, 15px);
+                line-height: 1.15;
+            }
+
+            .card p {
+                color: #ababab;
+                line-height: 1.8;
+                font-size: clamp(12px, 1.1vw, 15px);
+            }
+
+            /* Card Positions */
+
+            .card1 {
+                top: 0;
+                left: 0;
+            }
+
+            .card2 {
+                top: 0;
+                right: 0;
+            }
+
+            .card3 {
+                bottom: 0;
+                left: 0;
+            }
+
+            .card4 {
+                bottom: 0;
+                right: 0;
+            }
+
+            /* Tablet */
+
+            @media(max-width:1100px) {
+
+                .system-wrapper {
+                    height: auto;
+                    display: grid;
+                    grid-template-columns: repeat(2, 1fr);
+                    gap: 25px;
+                    margin-top: 60px;
+                }
+
+                .core,
+                .orbit,
+                .line {
+                    display: none;
+                }
+
+                .card {
+                    position: relative;
+                    width: 100%;
+                    height: 320px;
+                    top: auto;
+                    right: auto;
+                    bottom: auto;
+                    left: auto;
+                }
+            }
+
+            /* Mobile */
+
+            @media(max-width:768px) {
+
+                .why-section {
+                    padding: 90px 20px;
+                }
+
+                .system-wrapper {
+                    grid-template-columns: 1fr;
+                }
+
+                .card {
+                    height: 290px;
+                }
+
+                .section-header h2 {
+                    font-size: 40px;
+                }
+
+                .section-header p {
+                    font-size: 16px;
+                }
+            }
+        </style>
+    </head>
+
+    <body>
+
+        <section class="why-section">
+
+            <div class="bg-glow"></div>
+
+            <div class="section-header">
+
+                <span class="tag">
+                    WHAT MAKES THIS DIFFERENT
+                </span>
+
+                <h2 style="color: rgb(241, 209, 27);">
+                    Why This Feels Simpler
+                    <br>
+                    (and Works Better)
+                </h2>
+
+                <p>
+                    Everything is connected, not separate. Learn through a structured
+                    system that focuses on understanding and real-world application.
+                </p>
+
+            </div>
+
+            <div class="system-wrapper">
+
+                <div class="line line1"></div>
+                <div class="line line2"></div>
+                <div class="line line3"></div>
+                <div class="line line4"></div>
+
+                <div class="core">
+                    ONE<br>SYSTEM
+                </div>
+
+                <div class="orbit">
+                    <span>SEO</span>
+                    <span>ADS</span>
+                    <span>CONTENT</span>
+                    <span>SOCIAL</span>
+                </div>
+
+                <div class="card card1">
+
+                    <div class="number">01</div>
+
+                    <div class="icon">🧩</div>
+
+                    <h3>Everything Connected</h3>
+
+                    <p>
+                        SEO, Content, Social Media, Funnels and Ads are taught
+                        as one complete growth system.
+                    </p>
+
+                </div>
+
+                <div class="card card2">
+
+                    <div class="number">02</div>
+
+                    <div class="icon">🧠</div>
+
+                    <h3>Focus on Understanding</h3>
+
+                    <p>
+                        Learn the logic behind strategies so you can adapt,
+                        improve and apply them anywhere.
+                    </p>
+
+                </div>
+
+                <div class="card card3">
+
+                    <div class="number">03</div>
+
+                    <div class="icon">📈</div>
+
+                    <h3>Structured Learning Path</h3>
+
+                    <p>
+                        Every lesson builds on the previous one creating
+                        a smooth and clear progression.
+                    </p>
+
+                </div>
+
+                <div class="card card4">
+
+                    <div class="number">04</div>
+
+                    <div class="icon">🚀</div>
+
+                    <h3>Built for Real-World Use</h3>
+
+                    <p>
+                        Practical implementation focused on projects,
+                        clients and actual business growth.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <script>
+            const cards = document.querySelectorAll('.card');
+
+            cards.forEach(card => {
+
+                card.addEventListener('mousemove', (e) => {
+
+                    const rect = card.getBoundingClientRect();
+
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+
+                    const rotateY = ((x / rect.width) - 0.5) * 10;
+                    const rotateX = -((y / rect.height) - 0.5) * 10;
+
+                    card.style.transform =
+                        `perspective(1000px)
+                    rotateX(${rotateX}deg)
+                    rotateY(${rotateY}deg)
+                    translateY(-12px)`;
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = '';
+                });
+
+            });
+        </script>
+
+    </body>
+
+</html>

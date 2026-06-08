@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Ultra Golden Shift — Full Master Timeline Edition</title>
+
+        <style>
+            *,
+            *::before,
+            *::after {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+                font-family: Arial, sans-serif;
+            }
+
+            html,
+            body {
+                width: 100%;
+                min-height: 100%;
+                overflow-x: hidden;
+                background: #000;
+                color: white;
+            }
+
+            /* ================= BACKGROUND ================= */
+
+            body {
+                background:
+                    radial-gradient(circle at 20% 20%, rgba(255, 215, 0, 0.18), transparent 30%),
+                    radial-gradient(circle at 80% 10%, rgba(255, 140, 0, 0.12), transparent 35%),
+                    radial-gradient(circle at 50% 80%, rgba(255, 200, 0, 0.08), transparent 40%),
+                    linear-gradient(135deg, #000 0%, #0a0a06 40%, #000 100%);
+                overflow-x: hidden;
+            }
+
+            /* ================= PARTICLES ================= */
+
+            .particle {
+                position: fixed;
+                width: 6px;
+                height: 6px;
+                background: rgba(255, 215, 0, 0.6);
+                border-radius: 50%;
+                pointer-events: none;
+                filter: blur(1px);
+                animation: float 10s linear infinite;
+            }
+
+            @keyframes float {
+                0% {
+                    transform: translateY(0) translateX(0);
+                    opacity: 0;
+                }
+
+                10% {
+                    opacity: 1;
+                }
+
+                100% {
+                    transform: translateY(-120vh) translateX(40px);
+                    opacity: 0;
+                }
+            }
+
+            /* ================= SECTION ================= */
+
+            .section {
+                min-height: 100vh;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 120px 8%;
+            }
+
+            .container {
+                max-width: 1200px;
+                display: grid;
+                grid-template-columns: 1.2fr 0.8fr;
+                gap: 60px;
+            }
+
+            /* ================= LEFT (PREMIUM WORD-DROP SYSTEM) ================= */
+
+            .word-drop-header {
+                font-size: clamp(2.8rem, 6vw, 5.5rem);
+                line-height: 1.15;
+                margin-bottom: 25px;
+                user-select: none;
+            }
+
+            /* individual word styles for top-down drop physics */
+            .drop-word {
+                display: inline-block;
+                opacity: 0;
+                transform: translateY(-90px) scale(0.9);
+                filter: blur(15px);
+                /* Premium overshooting mechanical curve */
+                transition: all 1.1s cubic-bezier(0.34, 1.6, 0.64, 1);
+                will-change: transform, opacity;
+                margin-right: 0.18em;
+                /* words spacing standard */
+            }
+
+            .drop-word.landed {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0);
+            }
+
+            .gold {
+                background: linear-gradient(180deg, #fff3b0, #ffd700, #ffb300);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+            }
+
+            /* Description and core lines standard entries */
+            .reveal-left {
+                opacity: 0;
+                transform: translateY(30px);
+                filter: blur(8px);
+                transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+            }
+
+            .reveal-left.show {
+                opacity: 1;
+                transform: translateY(0);
+                filter: blur(0);
+            }
+
+            p {
+                color: rgba(255, 255, 255, 0.75);
+                line-height: 1.8;
+                margin-bottom: 30px;
+            }
+
+            .core {
+                border-left: 3px solid gold;
+                padding-left: 18px;
+            }
+
+            /* ================= RIGHT CARD ================= */
+
+            .card {
+                background: rgba(255, 255, 255, 0.02);
+                border: 1px solid rgba(255, 215, 0, 0.15);
+                border-radius: 28px;
+                padding: 40px;
+                backdrop-filter: blur(14px);
+                box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5);
+                opacity: 0;
+                transform: translateY(40px);
+                filter: blur(10px);
+                transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+                will-change: transform;
+            }
+
+            .card.show {
+                opacity: 1;
+                transform: translateY(0);
+                filter: blur(0);
+            }
+
+            .icon {
+                width: 65px;
+                height: 65px;
+                border-radius: 18px;
+                background: linear-gradient(145deg, #ffe58a, #ffb700);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 26px;
+                color: #111;
+                margin-bottom: 20px;
+                box-shadow: 0 10px 25px rgba(255, 215, 0, 0.2);
+            }
+
+            /* ================= WATERFALL DROP ITEMS ================= */
+
+            .list {
+                margin-top: 25px;
+                display: flex;
+                flex-direction: column;
+                gap: 16px;
+            }
+
+            .drop-item {
+                opacity: 0;
+                transform: translateY(-80px) scale(0.92);
+                filter: blur(12px);
+                transition: all 1.2s cubic-bezier(0.34, 1.65, 0.66, 1);
+                will-change: transform, opacity;
+            }
+
+            .drop-item.landed {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0);
+            }
+
+            .item {
+                background: rgba(255, 255, 255, 0.03);
+                padding: 16px 20px;
+                border-radius: 16px;
+                border: 1px solid rgba(255, 255, 255, 0.06);
+                display: flex;
+                align-items: center;
+                gap: 14px;
+                transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            }
+
+            .item-text {
+                font-size: 0.98rem;
+                color: rgba(255, 255, 255, 0.8);
+                font-weight: 500;
+            }
+
+            .gold-shield-icon {
+                width: 20px;
+                height: 20px;
+                color: #ffd700;
+                flex-shrink: 0;
+                filter: drop-shadow(0 0 5px rgba(255, 215, 0, 0.4));
+            }
+
+            .item:hover {
+                background: rgba(255, 215, 0, 0.05);
+                border-color: rgba(255, 215, 0, 0.3);
+                transform: scale(1.02) translateX(6px);
+                box-shadow: 0 10px 25px rgba(255, 215, 0, 0.05);
+            }
+
+            .item:hover .item-text {
+                color: #fff;
+            }
+
+            /* ================= TIMELINE BUTTON ================= */
+
+            .btn {
+                margin-top: 30px;
+                width: 100%;
+                padding: 18px;
+                border: none;
+                border-radius: 16px;
+                font-weight: 800;
+                letter-spacing: 0.12em;
+                cursor: pointer;
+                background: linear-gradient(135deg, #fff2b0, #ffd700, #ffb300);
+                color: #111;
+                opacity: 0;
+                transform: translateY(20px) scale(0.95);
+                transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+                    background 0.3s ease,
+                    box-shadow 0.3s ease;
+            }
+
+            .btn.landed {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+
+            .btn:hover {
+                transform: translateY(-4px) scale(1.02);
+                box-shadow: 0 20px 50px rgba(255, 200, 0, 0.45);
+                letter-spacing: 0.15em;
+            }
+
+            /* ================= RESPONSIVE ================= */
+
+            @media (max-width: 900px) {
+                .section {
+                    padding: 80px 5%;
+                    /* Mobile ke liye padding kam ki */
+                }
+
+                .container {
+                    grid-template-columns: 1fr;
+                    gap: 40px;
+                }
+
+                .word-drop-header {
+                    font-size: clamp(2rem, 8vw, 3.5rem);
+                    /* Heading ko screen ke hisaab se chhota kiya */
+                    text-align: center;
+                }
+
+                .reveal-left,
+                .core {
+                    text-align: center;
+                    margin-left: auto;
+                    margin-right: auto;
+                }
+
+                .core {
+                    border-left: none;
+                    border-top: 3px solid gold;
+                    padding-left: 0;
+                    padding-top: 15px;
+                }
+
+                .card {
+                    padding: 30px 20px;
+                }
+            }
+
+            @media (max-width: 480px) {
+                .word-drop-header {
+                    font-size: 2.5rem;
+                }
+
+                /* Mobile pe card thoda aur compact */
+                .item-text {
+                    font-size: 0.9rem;
+                }
+            }
+        </style>
+    </head>
+
+    <body>
+
+        <!-- background particles -->
+        <script>
+            for (let i = 0; i < 25; i++) {
+                let p = document.createElement("div");
+                p.className = "particle";
+                p.style.left = Math.random() * 100 + "vw";
+                p.style.top = Math.random() * 100 + "vh";
+                p.style.animationDuration = (5 + Math.random() * 10) + "s";
+                document.body.appendChild(p);
+            }
+        </script>
+
+        <section class="section">
+            <div class="container">
+
+                <!-- LEFT PANEL -->
+                <div>
+                    <!-- UPGRADED SEGMENTED HEADER MATRIX -->
+                    <h1 class="word-drop-header" id="master-header">
+                        <span class="drop-word">This</span>
+                        <span class="drop-word">Is</span>
+                        <br />
+                        <span class="drop-word">Where</span>
+                        <span class="drop-word gold">Things</span>
+                        <span class="drop-word gold">Change</span>
+                    </h1>
+
+                    <p class="reveal-left" id="desc-p">
+                        Instead of random tactics, this program focuses on clarity.
+                        You don’t just learn steps — you build systems.
+                    </p>
+
+                    <div class="core reveal-left" id="core-box">
+                        When you understand the system, execution becomes effortless.
+                    </div>
+                </div>
+
+                <!-- RIGHT PREMIUM CARD -->
+                <div class="card" id="card">
+
+                    <div class="icon">✦</div>
+
+                    <h3>Clarity System Blueprint</h3>
+                    <small style="color: rgba(255,255,255,0.45); display:block; margin-top:5px;">Stop guessing. Start
+                        executing with structure.</small>
+
+                    <!-- SEPARATED TIMELINE WATERFALL MATRIX -->
+                    <div class="list">
+
+                        <div class="item drop-item">
+                            <svg class="gold-shield-icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd"
+                                    d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l5-5z"
+                                    clip-rule="evenodd"></path>
+                            </svg>
+                            <span class="item-text">System-based thinking framework</span>
+                        </div>
+
+                        <div class="item drop-item">
+                            <svg class="gold-shield-icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd"
+                                    d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l5-5z"
+                                    clip-rule="evenodd"></path>
+                            </svg>
+                            <span class="item-text">Remove randomness from execution</span>
+                        </div>
+
+                        <div class="item drop-item">
+                            <svg class="gold-shield-icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd"
+                                    d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l5-5z"
+                                    clip-rule="evenodd"></path>
+                            </svg>
+                            <span class="item-text">Build clarity-driven actions</span>
+                        </div>
+
+                    </div>
+
+                    <!-- TIMELINE CONTROLLED BUTTON -->
+                    <button class="btn" id="cta-btn">🚀 JOIN NOW</button>
+
+                </div>
+
+            </div>
+        </section>
+
+        <script>
+            /* ================= CO-ORDINATED MASTER TIMELINE ENGINE ================= */
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        triggerMasterPremiumSequence();
+                        observer.unobserve(entry.target); // Engine triggers only once for pure stability
+                    }
+                });
+            }, { threshold: 0.15 });
+
+            // Lock on master section container
+            observer.observe(document.querySelector(".container"));
+
+            function triggerMasterPremiumSequence() {
+                const words = document.querySelectorAll(".drop-word");
+                const descParagraph = document.getElementById("desc-p");
+                const coreBox = document.getElementById("core-box");
+                const card = document.getElementById("card");
+                const items = document.querySelectorAll(".drop-item");
+                const button = document.getElementById("cta-btn");
+
+                // PHASE 1: Heading words dropping one-by-one with a cinematic 180ms delay gap
+                words.forEach((word, index) => {
+                    setTimeout(() => {
+                        word.classList.add("landed");
+                    }, index * 180);
+                });
+
+                // PHASE 2: Left text content reveals right after words finish falling
+                const wordsFinishTime = words.length * 180;
+
+                setTimeout(() => {
+                    descParagraph.classList.add("show");
+                }, wordsFinishTime + 100);
+
+                setTimeout(() => {
+                    coreBox.classList.add("show");
+                }, wordsFinishTime + 300);
+
+                // PHASE 3: Right side main card reveal + Strategic Pause (600ms)
+                setTimeout(() => {
+                    card.classList.add("show");
+
+                    // PHASE 4: Inside Card items waterfall drop (each item has a 350ms steady gap)
+                    setTimeout(() => {
+                        items.forEach((item, index) => {
+                            setTimeout(() => {
+                                item.classList.add("landed");
+                            }, index * 350);
+                        });
+
+                        // PHASE 5: Action CTA Button lands perfectly at last
+                        setTimeout(() => {
+                            button.classList.add("landed");
+                        }, (items.length * 350) + 150);
+
+                    }, 600); // The Royal Intentional Pause
+
+                }, wordsFinishTime + 400);
+            }
+
+            /* ================= MAGNETIC CARD COUPLING ================= */
+            const card = document.getElementById("card");
+
+            card.addEventListener("mousemove", (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left - (rect.width / 2);
+                const y = e.clientY - rect.top - (rect.height / 2);
+
+                card.style.transform = `rotateY(${x * 0.022}deg) rotateX(${y * -0.022}deg) translateY(-2px)`;
+            });
+
+            card.addEventListener("mouseleave", () => {
+                card.style.transform = "rotateY(0deg) rotateX(0deg) translateY(0)";
+            });
+        </script>
+
+    </body>
+
+</html>

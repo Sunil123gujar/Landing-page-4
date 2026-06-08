@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Who This Is For</title>
+        <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+            rel="stylesheet">
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+                font-family: 'Outfit', sans-serif;
+            }
+
+            body {
+                background: #060606;
+                color: #fff;
+                overflow-x: hidden;
+            }
+
+            .who-section {
+                position: relative;
+                min-height: 100vh;
+                padding: clamp(70px, 9vh, 120px) 5%;
+                overflow: hidden;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .bg-glow {
+                position: absolute;
+                width: 800px;
+                height: 800px;
+                left: 50%;
+                top: 50%;
+                transform: translate(-50%, -50%);
+                background: radial-gradient(circle, rgba(255, 184, 77, .13), transparent 68%);
+                pointer-events: none;
+                z-index: 0;
+            }
+
+            .bg-grid {
+                position: absolute;
+                inset: 0;
+                background-image:
+                    linear-gradient(rgba(255, 184, 77, .03) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(255, 184, 77, .03) 1px, transparent 1px);
+                background-size: 60px 60px;
+                pointer-events: none;
+                z-index: 0;
+            }
+
+            /* Header */
+            .section-header {
+                text-align: center;
+                max-width: 780px;
+                margin: 0 auto clamp(50px, 7vh, 90px);
+                position: relative;
+                z-index: 2;
+            }
+
+            .section-header .tag {
+                display: inline-block;
+                color: #ffb84d;
+                letter-spacing: 4px;
+                text-transform: uppercase;
+                font-size: 13px;
+                margin-bottom: 18px;
+            }
+
+            .section-header h2 {
+                font-size: clamp(36px, 4.5vw, 66px);
+                font-weight: 800;
+                line-height: 1.12;
+            }
+
+            .section-header h2 em {
+                font-style: normal;
+                background: linear-gradient(90deg, #ffcf73, #ffb84d, #ff9900);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+            }
+
+            /* Grid */
+            .cards-grid {
+                position: relative;
+                z-index: 2;
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 24px;
+                width: 100%;
+                max-width: 980px;
+                margin: 0 auto;
+            }
+
+            /* Card base */
+            .who-card {
+                position: relative;
+                padding: clamp(28px, 3.5vh, 44px) clamp(24px, 2.5vw, 38px);
+                border-radius: 24px;
+                background: linear-gradient(145deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .025));
+                border: 1px solid rgba(255, 255, 255, .08);
+                backdrop-filter: blur(18px);
+                overflow: hidden;
+                cursor: default;
+                transition: border-color .4s ease, box-shadow .4s ease;
+                opacity: 0;
+                transform: perspective(900px) rotateY(-90deg) translateX(-40px);
+                animation: cardFlipIn .7s cubic-bezier(.22, .68, 0, 1.1) forwards;
+                transform-style: preserve-3d;
+            }
+
+            .who-card:nth-child(1) {
+                animation-delay: .08s;
+            }
+
+            .who-card:nth-child(2) {
+                animation-delay: .22s;
+            }
+
+            .who-card:nth-child(3) {
+                animation-delay: .36s;
+            }
+
+            .who-card:nth-child(4) {
+                animation-delay: .50s;
+            }
+
+            @keyframes cardFlipIn {
+                0% {
+                    opacity: 0;
+                    transform: perspective(900px) rotateY(-90deg) translateX(-40px);
+                }
+
+                60% {
+                    opacity: 1;
+                    transform: perspective(900px) rotateY(8deg) translateX(0);
+                }
+
+                80% {
+                    transform: perspective(900px) rotateY(-3deg) translateX(0);
+                }
+
+                100% {
+                    opacity: 1;
+                    transform: perspective(900px) rotateY(0deg) translateX(0);
+                }
+            }
+
+            .who-card:hover {
+                border-color: rgba(255, 184, 77, .4);
+                box-shadow: 0 20px 60px rgba(255, 184, 77, .13);
+            }
+
+            /* ── SHIMMER sweep on hover ── */
+            .card-shimmer {
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(105deg,
+                        transparent 30%,
+                        rgba(255, 184, 77, .12) 50%,
+                        transparent 70%);
+                transform: translateX(-100%);
+                transition: none;
+                pointer-events: none;
+                border-radius: inherit;
+            }
+
+            .who-card:hover .card-shimmer {
+                transform: translateX(100%);
+                transition: transform .65s ease;
+            }
+
+            /* ── TOP GLOW LINE ── */
+            .card-glow-line {
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: 2px;
+                background: linear-gradient(90deg,
+                        transparent,
+                        rgba(255, 184, 77, .9) 40%,
+                        rgba(255, 209, 120, 1) 50%,
+                        rgba(255, 184, 77, .9) 60%,
+                        transparent);
+                transform: scaleX(0);
+                transform-origin: left;
+                transition: transform .5s cubic-bezier(.22, .68, 0, 1.2);
+                border-radius: 2px 2px 0 0;
+            }
+
+            .who-card:hover .card-glow-line {
+                transform: scaleX(1);
+            }
+
+            /* ── CORNER SPARKLES ── */
+            .spark {
+                position: absolute;
+                width: 5px;
+                height: 5px;
+                border-radius: 50%;
+                background: #ffb84d;
+                opacity: 0;
+                transition: opacity .2s ease;
+                pointer-events: none;
+            }
+
+            .spark-tl {
+                top: 10px;
+                left: 10px;
+            }
+
+            .spark-tr {
+                top: 10px;
+                right: 10px;
+            }
+
+            .spark-bl {
+                bottom: 10px;
+                left: 10px;
+            }
+
+            .spark-br {
+                bottom: 10px;
+                right: 10px;
+            }
+
+            .who-card:hover .spark {
+                opacity: 1;
+                animation: sparkPop .5s ease forwards;
+            }
+
+            .who-card:hover .spark-tr {
+                animation-delay: .06s;
+            }
+
+            .who-card:hover .spark-bl {
+                animation-delay: .12s;
+            }
+
+            .who-card:hover .spark-br {
+                animation-delay: .18s;
+            }
+
+            @keyframes sparkPop {
+                0% {
+                    transform: scale(0);
+                    opacity: 1;
+                }
+
+                60% {
+                    transform: scale(1.8);
+                    opacity: 1;
+                }
+
+                100% {
+                    transform: scale(1);
+                    opacity: .6;
+                }
+            }
+
+            /* ── INNER CONTENT ── */
+            .card-top {
+                display: flex;
+                align-items: center;
+                gap: 16px;
+                margin-bottom: clamp(14px, 2vh, 22px);
+            }
+
+            /* Icon - bounces + glows on hover */
+            .card-icon-wrap {
+                flex-shrink: 0;
+                width: clamp(48px, 5vw, 60px);
+                height: clamp(48px, 5vw, 60px);
+                border-radius: 16px;
+                background: linear-gradient(135deg, rgba(255, 184, 77, .18), rgba(255, 140, 0, .08));
+                border: 1px solid rgba(255, 184, 77, .22);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: clamp(22px, 2.4vw, 28px);
+                transition: transform .4s cubic-bezier(.22, .68, 0, 1.4), box-shadow .4s ease, border-color .4s ease;
+                position: relative;
+            }
+
+            .who-card:hover .card-icon-wrap {
+                transform: scale(1.18) rotate(-6deg);
+                box-shadow: 0 0 22px rgba(255, 184, 77, .35);
+                border-color: rgba(255, 184, 77, .55);
+            }
+
+            /* Pulsing ring around icon on hover */
+            .card-icon-wrap::after {
+                content: '';
+                position: absolute;
+                inset: -6px;
+                border-radius: 20px;
+                border: 1px solid rgba(255, 184, 77, .5);
+                opacity: 0;
+                transform: scale(.8);
+                transition: opacity .4s ease, transform .4s cubic-bezier(.22, .68, 0, 1.4);
+            }
+
+            .who-card:hover .card-icon-wrap::after {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            /* Label slides slightly on hover */
+            .card-label {
+                font-size: clamp(20px, 2vw, 26px);
+                font-weight: 800;
+                line-height: 1.2;
+                transition: color .35s ease, letter-spacing .35s ease;
+            }
+
+            .who-card:hover .card-label {
+                color: #fff;
+                letter-spacing: .3px;
+            }
+
+            /* Body text fades to lighter on hover */
+            .card-body {
+                color: #888;
+                font-size: clamp(13px, 1.2vw, 15px);
+                line-height: 1.8;
+                transition: color .35s ease;
+            }
+
+            .who-card:hover .card-body {
+                color: #b0b0b0;
+            }
+
+            /* Check pill - slides up + glows */
+            .check-pill {
+                display: inline-flex;
+                align-items: center;
+                gap: 7px;
+                margin-top: clamp(14px, 2vh, 22px);
+                padding: 6px 14px 6px 10px;
+                border-radius: 100px;
+                background: rgba(255, 184, 77, .08);
+                border: 1px solid rgba(255, 184, 77, .18);
+                color: #ffb84d;
+                font-size: 12px;
+                font-weight: 600;
+                letter-spacing: 1.5px;
+                text-transform: uppercase;
+                transition: background .35s ease, border-color .35s ease,
+                    box-shadow .35s ease, transform .4s cubic-bezier(.22, .68, 0, 1.3);
+            }
+
+            .who-card:hover .check-pill {
+                background: rgba(255, 184, 77, .15);
+                border-color: rgba(255, 184, 77, .45);
+                box-shadow: 0 0 14px rgba(255, 184, 77, .2);
+                transform: translateY(-3px);
+            }
+
+            .check-pill svg {
+                width: 14px;
+                height: 14px;
+                flex-shrink: 0;
+            }
+
+            /* ── CTA ── */
+            .cta-strip {
+                position: relative;
+                z-index: 2;
+                margin-top: clamp(40px, 5vh, 70px);
+                display: flex;
+                align-items: center;
+                gap: 18px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .cta-text {
+                color: #666;
+                font-size: 15px;
+            }
+
+            .cta-btn {
+                display: inline-flex;
+                align-items: center;
+                gap: 10px;
+                padding: 14px 32px;
+                border-radius: 100px;
+                background: linear-gradient(135deg, #ffcf73, #ffb84d);
+                color: #000;
+                font-weight: 800;
+                font-size: 15px;
+                letter-spacing: .5px;
+                border: none;
+                cursor: pointer;
+                box-shadow: 0 0 30px rgba(255, 184, 77, .35);
+                transition: box-shadow .3s ease, transform .3s ease;
+            }
+
+            .cta-btn:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 0 50px rgba(255, 184, 77, .55);
+            }
+
+            .cta-btn svg {
+                width: 16px;
+                height: 16px;
+                transition: transform .3s ease;
+            }
+
+            .cta-btn:hover svg {
+                transform: translateX(4px);
+            }
+
+            /* Floating dots */
+            .dot {
+                position: absolute;
+                border-radius: 50%;
+                background: rgba(255, 184, 77, .55);
+                animation: floatDot 6s ease-in-out infinite;
+                pointer-events: none;
+                z-index: 1;
+            }
+
+            .dot1 {
+                width: 5px;
+                height: 5px;
+                top: 18%;
+                left: 8%;
+                animation-delay: 0s;
+            }
+
+            .dot2 {
+                width: 3px;
+                height: 3px;
+                top: 35%;
+                left: 92%;
+                animation-delay: 1.5s;
+            }
+
+            .dot3 {
+                width: 4px;
+                height: 4px;
+                top: 70%;
+                left: 6%;
+                animation-delay: 3s;
+            }
+
+            .dot4 {
+                width: 6px;
+                height: 6px;
+                top: 80%;
+                left: 88%;
+                animation-delay: .8s;
+            }
+
+            @keyframes floatDot {
+
+                0%,
+                100% {
+                    transform: translateY(0);
+                    opacity: .55;
+                }
+
+                50% {
+                    transform: translateY(-12px);
+                    opacity: 1;
+                }
+            }
+
+            @media(max-width: 860px) {
+                .cards-grid {
+                    grid-template-columns: 1fr;
+                    max-width: 500px;
+                }
+            }
+
+            @media(max-width: 520px) {
+                .who-section {
+                    padding: 70px 20px;
+                }
+
+                .section-header h2 {
+                    font-size: 34px;
+                }
+            }
+        </style>
+    </head>
+
+    <body>
+
+        <section class="who-section">
+            <div class="bg-glow"></div>
+            <div class="bg-grid"></div>
+            <div class="dot dot1"></div>
+            <div class="dot dot2"></div>
+            <div class="dot dot3"></div>
+            <div class="dot dot4"></div>
+
+            <div class="section-header">
+                <h2>If You're <em>Serious</em> About<br>Learning, This Is For You</h2>
+            </div>
+
+            <div class="cards-grid">
+
+                <div class="who-card">
+                    <div class="card-shimmer"></div>
+                    <div class="card-glow-line"></div>
+                    <div class="spark spark-tl"></div>
+                    <div class="spark spark-tr"></div>
+                    <div class="spark spark-bl"></div>
+                    <div class="spark spark-br"></div>
+                    <div class="card-top">
+                        <div class="card-icon-wrap">🌱</div>
+                        <div class="card-label">Starting from Zero</div>
+                    </div>
+                    <p class="card-body">
+                        Koi background nahi? Koi problem nahi. Yahan se shuru karo jahaan tum ho —
+                        har cheez ground level se explain ki gayi hai.
+                    </p>
+                    <div class="check-pill">
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="2.5 8 6.5 12 13.5 4" />
+                        </svg>
+                        This is for you
+                    </div>
+                </div>
+
+                <div class="who-card">
+                    <div class="card-shimmer"></div>
+                    <div class="card-glow-line"></div>
+                    <div class="spark spark-tl"></div>
+                    <div class="spark spark-tr"></div>
+                    <div class="spark spark-bl"></div>
+                    <div class="spark spark-br"></div>
+                    <div class="card-top">
+                        <div class="card-icon-wrap">🗂️</div>
+                        <div class="card-label">Wanting Structured Learning</div>
+                    </div>
+                    <p class="card-body">
+                        Random videos aur scattered content se thak gaye ho?
+                        Ek clear, step-by-step system jo tujhe shuruaat se end tak le jaata hai.
+                    </p>
+                    <div class="check-pill">
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="2.5 8 6.5 12 13.5 4" />
+                        </svg>
+                        This is for you
+                    </div>
+                </div>
+
+                <div class="who-card">
+                    <div class="card-shimmer"></div>
+                    <div class="card-glow-line"></div>
+                    <div class="spark spark-tl"></div>
+                    <div class="spark spark-tr"></div>
+                    <div class="spark spark-bl"></div>
+                    <div class="spark spark-br"></div>
+                    <div class="card-top">
+                        <div class="card-icon-wrap">🔍</div>
+                        <div class="card-label">Looking for Clarity</div>
+                    </div>
+                    <p class="card-body">
+                        Exactly jaano kya seekhna hai, kyun kaam karta hai, aur kaise
+                        har piece ek bade picture mein fit hota hai.
+                    </p>
+                    <div class="check-pill">
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="2.5 8 6.5 12 13.5 4" />
+                        </svg>
+                        This is for you
+                    </div>
+                </div>
+
+                <div class="who-card">
+                    <div class="card-shimmer"></div>
+                    <div class="card-glow-line"></div>
+                    <div class="spark spark-tl"></div>
+                    <div class="spark spark-tr"></div>
+                    <div class="spark spark-bl"></div>
+                    <div class="spark spark-br"></div>
+                    <div class="card-top">
+                        <div class="card-icon-wrap">⚡</div>
+                        <div class="card-label">Tired of Confusion</div>
+                    </div>
+                    <p class="card-body">
+                        Conflicting advice aur overwhelming information se done ho?
+                        Ek proven system — guess karna band karo, grow karna shuru karo.
+                    </p>
+                    <div class="check-pill">
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="2.5 8 6.5 12 13.5 4" />
+                        </svg>
+                        This is for you
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="cta-strip">
+                <span class="cta-text">Yeh sab tum par fit baithe?</span>
+                <button class="cta-btn">
+                    Start Learning Today
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <line x1="2" y1="8" x2="13" y2="8" />
+                        <polyline points="8 3 13 8 8 13" />
+                    </svg>
+                </button>
+            </div>
+
+        </section>
+
+        <script>
+            /* 3D tilt */
+            document.querySelectorAll('.who-card').forEach(card => {
+                card.addEventListener('mousemove', e => {
+                    const r = card.getBoundingClientRect();
+                    const rY = ((e.clientX - r.left) / r.width - 0.5) * 12;
+                    const rX = -((e.clientY - r.top) / r.height - 0.5) * 12;
+                    card.style.transform = `perspective(900px) rotateX(${rX}deg) rotateY(${rY}deg) translateY(-8px) scale(1.01)`;
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.transition = 'transform .5s cubic-bezier(.22,.68,0,1.1)';
+                    card.style.transform = '';
+                    setTimeout(() => card.style.transition = '', 500);
+                });
+                card.addEventListener('mouseenter', () => {
+                    card.style.transition = 'none';
+                });
+            });
+
+            /* Scroll reveal */
+            const obs = new IntersectionObserver(entries => {
+                entries.forEach(e => { if (e.isIntersecting) e.target.style.animationPlayState = 'running'; });
+            }, { threshold: 0.15 });
+
+            document.querySelectorAll('.who-card').forEach(c => {
+                c.style.animationPlayState = 'paused';
+                obs.observe(c);
+            });
+        </script>
+
+    </body>
+
+</html>

@@ -1,0 +1,1747 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>VandeDigital</title>
+        <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet" />
+        <link rel="stylesheet" href="style.css">
+
+
+    </head>
+
+    <body>
+
+        <!-- NAVBAR -->
+        <nav class="navbar" id="navbar">
+            <div class="leftSide">
+                <div class="menuWrapper">
+                    <button class="menuIcon" id="menuBtn">
+                        <i class="ri-menu-3-line icon-ham"></i>
+
+                        <i class="ri-close-line icon-x"></i>
+                    </button>
+                    <ul class="menu" id="menu">
+                        <li>Home</li>
+                        <li>About</li>
+                        <li>Services</li>
+                        <li>Projects</li>
+                        <li>Contact</li>
+                    </ul>
+                </div>
+            </div>
+            <h1 class="logo">VandeDigital</h1>
+            <button class="Btn">Get Started</button>
+        </nav>
+
+        <!-- HERO -->
+        <section class="hero">
+
+            <video id="bg-video" autoplay muted loop playsinline
+                src="https://assets.mixkit.co/videos/preview/mixkit-people-working-on-laptops-in-an-office-4872-large.mp4">
+            </video>
+
+            <div class="overlay"></div>
+            <div class="grain"></div>
+            <div class="glow glow-1"></div>
+            <div class="glow glow-2"></div>
+
+            <div class="hero-content" id="heroContent">
+
+                <!-- LEFT: Text -->
+                <div class="hero-left">
+                    <div class="badge">
+                        <span class="dot"></span>
+                        VandeDigital Platform
+                    </div>
+
+                    <h1>
+                        Stop Guessing<br>
+                        <span class="accent">Start Understanding Digital Marketing</span>
+                    </h1>
+
+                    <p class="sub">
+
+                        A complete system that teaches SEO, Ads, Social Media, &amp;conversion — in a structured way so
+                        you can actually apply what you learn.
+                    </p>
+
+                    <div class="hero-btns">
+                        <button class="btn-primary">
+                            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="#111"
+                                stroke-width="2.5">
+                                <path d="M5 12h14M12 5l7 7-7 7" />
+                            </svg>
+                            Get Started Free
+                        </button>
+                        <button class="btn-secondary" id="watchBtn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff">
+                                <path d="M8 5v14l11-7z" />
+                            </svg>
+                            Watch Demo
+                        </button>
+                    </div>
+
+                    <div class="stats">
+                        <div class="stat-item">
+                            <div class="num">2.4M+</div>
+                            <div class="lbl">Active Students</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="num">98%</div>
+                            <div class="lbl">Satisfaction Rate</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="num">140+</div>
+                            <div class="lbl">Countries</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT: Video Code Card -->
+                <div class="video-card-wrap">
+
+                    <!-- Glow orbs -->
+                    <div class="card-orb card-orb1"></div>
+                    <div class="card-orb card-orb2"></div>
+
+
+                    <!-- Main code card -->
+                    <div class="code-card">
+
+                        <!-- Card header -->
+                        <div class="card-top">
+                            <div class="mac-dots">
+                                <span></span><span></span><span></span>
+                            </div>
+                            <div class="card-filename">futuristic-ui.js</div>
+                        </div>
+
+                        <!-- Video box -->
+                        <div class="card-video-box">
+                            <img id="video-thumbnail" src="https://img.youtube.com/vi/leFT8h4N978/hqdefault.jpg"
+                                alt="Video Thumbnail">
+                            <video id="frame-video" muted playsinline preload="metadata"
+                                src="https://assets.mixkit.co/videos/preview/mixkit-people-working-on-laptops-in-an-office-4872-large.mp4">
+                            </video>
+                            <div class="card-video-gradient"></div>
+
+                            <!-- Play button — opens YouTube directly -->
+                            <a href="https://www.youtube.com/watch?v=leFT8h4N978" target="_blank" class="play-center"
+                                id="playBtn" title="Watch on YouTube">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M8 5v14l11-7z" />
+                                </svg>
+                            </a>
+                        </div>
+
+                        <!-- Live code section -->
+                        <div class="live-code">
+                            <div class="code-line">
+                                <span class="c-purple"> Clear learning.</span>
+                            </div>
+                            <div class="code-line">
+                                <span class="c-green">Practical execution</span>
+                            </div>
+                            <div class="code-line">
+                                <span class="c-yellow">▶</span> <span class="c-blue"> No confusion.</span>)<span
+                                    class="cursor-blink"></span>
+                            </div>
+                        </div>
+
+                    </div><!-- /code-card -->
+
+                    <!-- Media controls below card -->
+                    <div class="media-controls">
+                        <button class="mc-btn" id="muteBtn" title="Toggle mute">
+                            <svg viewBox="0 0 24 24" id="muteIcon">
+                                <path
+                                    d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z" />
+                            </svg>
+                        </button>
+                        <div class="mc-progress">
+                            <div class="mc-progress-bar" id="progressBar"></div>
+                        </div>
+                        <span class="mc-label">LIVE</span>
+                        <button class="mc-btn" id="pauseBtn" title="Play / Pause">
+                            <svg id="pauseIcon" viewBox="0 0 24 24">
+                                <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+                            </svg>
+                        </button>
+                    </div>
+
+                </div><!-- /video-card-wrap -->
+
+            </div><!-- /hero-content -->
+
+        </section>
+
+        <!-- REALITY CHECK SECTION -->
+        <section class="reality-section" id="realitySection">
+            <div class="reality-bg-grid"></div>
+            <div class="reality-glow"></div>
+
+            <div class="reality-inner">
+
+                <p class="reality-eyebrow">The Reality Check</p>
+
+                <h2 class="reality-headline">
+                    <span class="rw rw1">Most&nbsp;</span><span class="rw rw2">People&nbsp;</span><span
+                        class="rw rw3">Don't&nbsp;</span><span class="rw rw4">Struggle&nbsp;</span><span
+                        class="rw rw5">Because</span><br>
+                    <span class="reality-grad">
+                        <span class="rgw rgw1">Marketing&nbsp;</span><span class="rgw rgw2">Is&nbsp;</span><span
+                            class="rgw rgw3">Hard.</span>
+                    </span>
+                </h2>
+
+                <div class="reality-subline-wrap">
+                    <div class="reality-subline-pill">
+                        <div class="reality-subline-bar"></div>
+                        <div class="reality-subline-content">
+                            <div class="reality-subline-words">
+                                <span class="rsw rsw1">They</span>
+                                <span class="rsw rsw2">struggle</span>
+                                <span class="rsw rsw3">because</span>
+                                <span class="rsw rsw4">everything</span>
+                                <span class="rsw rsw5">is</span>
+                                <span class="rsw rsw6">learned</span>
+                                <span class="rsw-em">in&nbsp;parts.</span>
+                            </div>
+                            <span class="reality-subline-badge">— the root cause</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reality-pills-zone">
+                    <svg class="reality-svg-lines" viewBox="0 0 720 280" preserveAspectRatio="none">
+                        <defs>
+                            <marker id="rda" markerWidth="6" markerHeight="6" refX="3" refY="3">
+                                <circle cx="3" cy="3" r="2.5" fill="#ecbc0e" opacity=".85" />
+                            </marker>
+                            <marker id="rdb" markerWidth="6" markerHeight="6" refX="3" refY="3">
+                                <circle cx="3" cy="3" r="2.5" fill="#ffd700" opacity=".85" />
+                            </marker>
+                        </defs>
+                        <path d="M 185,42 Q 335,126 508,100" fill="none" stroke="#ecbc0e" stroke-width="1.5"
+                            stroke-dasharray="7 5" opacity=".36" marker-start="url(#rda)" marker-end="url(#rda)" />
+                        <path d="M 185,42 Q 222,162 296,218" fill="none" stroke="#ffd700" stroke-width="1.5"
+                            stroke-dasharray="7 5" opacity=".26" marker-start="url(#rdb)" marker-end="url(#rdb)" />
+                    </svg>
+
+                    <div class="rpill rpill-seo">
+                        <div class="rpill-icon" style="border-color:#ecbc0e">
+                            <svg viewBox="0 0 14 14" fill="none">
+                                <circle cx="6" cy="6" r="4.5" stroke="#ecbc0e" stroke-width="1.3" />
+                                <path d="M9.5 9.5L13 13" stroke="#ecbc0e" stroke-width="1.3" stroke-linecap="round" />
+                            </svg>
+                        </div>
+                        <span class="rpill-name" style="color:#ecbc0e">SEO</span><span class="rpill-desc">from one
+                            place.</span>
+                    </div>
+                    <div class="rpill rpill-ads">
+                        <div class="rpill-icon" style="border-color:#ff8c00">
+                            <svg viewBox="0 0 14 14" fill="none">
+                                <rect x="1.5" y="3" width="11" height="8" rx="1.5" stroke="#ff8c00"
+                                    stroke-width="1.3" />
+                                <path d="M5 3V2M9 3V2" stroke="#ff8c00" stroke-width="1.3" stroke-linecap="round" />
+                            </svg>
+                        </div>
+                        <span class="rpill-name" style="color:#ff8c00">Ads</span><span class="rpill-desc">from
+                            another.</span>
+                    </div>
+                    <div class="rpill rpill-cont">
+                        <div class="rpill-icon" style="border-color:#ffd700">
+                            <svg viewBox="0 0 14 14" fill="none">
+                                <path d="M2 3h10M2 7h7M2 11h5" stroke="#ffd700" stroke-width="1.3"
+                                    stroke-linecap="round" />
+                            </svg>
+                        </div>
+                        <span class="rpill-name" style="color:#ffd700">Content</span><span class="rpill-desc">from
+                            somewhere else.</span>
+                    </div>
+                </div>
+
+                <div class="reality-divider"></div>
+
+                <h3 class="reality-connects-head">Nothing <span class="reality-red">connects.</span></h3>
+                <p class="reality-connects-body">So when it's time to actually do something,<br><strong>it doesn't make
+                        sense.</strong></p>
+
+                <div class="reality-bottom-area">
+                    <div class="reality-bottom-connected">
+                        <div class="reality-punchline-wrap">
+                            <div class="reality-punchline-glow"></div>
+                            <div class="reality-punchline">
+                                <p>That's the real problem.</p>
+                            </div>
+                        </div>
+                        <div class="reality-bridge"></div>
+                        <button class="reality-enroll-btn">
+                            <span>Enroll Now</span>
+                            <div class="reality-enroll-arrow">
+                                <svg viewBox="0 0 11 11" fill="none">
+                                    <path d="M2 9L9 2M9 2H4M9 2V7" stroke="#080805" stroke-width="1.7"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 3 — CINEMATIC LENS SNAP -->
+        <section class="sec3-wrapper" id="sec3Anchor">
+            <div class="premium-grid"></div>
+
+            <!-- 1. HIGH-CONTRAST HEADER -->
+            <header class="main-header" id="sec3TriggerAnchor">
+                <h1 class="huge-title">
+                    <span class="thin-contrast">
+                        <span class="word-reveal">Knowing</span>
+                        <span class="word-reveal">Tools</span>
+                        <span class="word-reveal">Doesn't</span>
+                        <span class="word-reveal">Mean</span>
+                    </span>
+                    <br />
+                    <span class="word-reveal">You</span>
+                    <span class="word-reveal">Understand</span>
+                    <br />
+                    <span class="word-reveal gradient-text">Marketing.</span>
+                </h1>
+            </header>
+
+            <!-- CONTENT MATRIX -->
+            <main class="content-matrix">
+
+                <div class="column-block">
+                    <div class="column-meta animate-drop">
+                        <span class="meta-tag">// Phase 01</span>
+                        <h3 class="column-subtitle">What you are trained to do:</h3>
+                    </div>
+                    <div class="tech-card left-card-style animate-drop">
+                        <div class="card-left-flex">
+                            <span class="card-num">01 /</span>
+                            <p class="card-text">You can learn platforms.</p>
+                        </div>
+                        <svg class="arrow-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                        </svg>
+                    </div>
+                    <div class="tech-card left-card-style animate-drop">
+                        <div class="card-left-flex">
+                            <span class="card-num">02 /</span>
+                            <p class="card-text">You can watch tutorials.</p>
+                        </div>
+                        <svg class="arrow-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                        </svg>
+                    </div>
+                    <div class="tech-card left-card-style animate-drop">
+                        <div class="card-left-flex">
+                            <span class="card-num">03 /</span>
+                            <p class="card-text">You can follow strategies.</p>
+                        </div>
+                        <svg class="arrow-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="column-block">
+                    <div class="column-meta animate-drop">
+                        <span class="meta-tag premium-label">// Phase 02 (The Core)</span>
+                        <h3 class="column-subtitle">But without understanding:</h3>
+                    </div>
+                    <div class="tech-card right-premium-style border-brand animate-drop">
+                        <div class="card-left-flex">
+                            <div class="status-dot dot-brand"></div>
+                            <p class="card-text">Why something works</p>
+                        </div>
+                        <svg class="arrow-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                        </svg>
+                    </div>
+                    <div class="tech-card right-premium-style border-brand2 animate-drop">
+                        <div class="card-left-flex">
+                            <div class="status-dot dot-brand2"></div>
+                            <p class="card-text">When to use it</p>
+                        </div>
+                        <svg class="arrow-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                        </svg>
+                    </div>
+                    <div class="tech-card right-premium-style border-gold animate-drop">
+                        <div class="card-left-flex">
+                            <div class="status-dot dot-gold"></div>
+                            <p class="card-text">How it connects to the bigger picture</p>
+                        </div>
+                        <svg class="arrow-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                        </svg>
+                    </div>
+                </div>
+
+            </main>
+
+            <footer class="sec3-footer animate-drop">
+                <p class="footer-tag">The Critical Failure</p>
+                <h2 class="footer-title">You Stay Stuck.</h2>
+
+                <div class="cta-wrapper animate-drop">
+                    <button class="enroll-btn">Enroll Now</button>
+                </div>
+            </footer>
+
+
+
+        </section>
+
+        <!-- SECTION 4 — WHERE THINGS CHANGE -->
+        <section class="section sec4-section" id="sec4Anchor">
+            <div class="container sec4-container">
+                <!-- LEFT PANEL -->
+                <div>
+                    <h1 class="word-drop-header" id="master-header">
+                        <span class="drop-word">This</span>
+                        <span class="drop-word">Is</span>
+                        <br />
+                        <span class="drop-word">Where</span>
+                        <span class="drop-word gold-text">Things</span>
+                        <span class="drop-word gold-text">Change</span>
+                    </h1>
+                    <p class="reveal-left" id="desc-p">
+                        Instead of random tactics, this program focuses on clarity.
+                        You don't just learn steps — you build systems.
+                    </p>
+                    <div class="core reveal-left" id="core-box">
+                        When you understand the system, execution becomes effortless.
+                    </div>
+                </div>
+                <!-- RIGHT PREMIUM CARD -->
+                <div class="sec4-card" id="sec4-card">
+                    <div class="sec4-icon">✦</div>
+                    <h3>Clarity System Blueprint</h3>
+                    <small style="color: rgba(255,255,255,0.45); display:block; margin-top:5px;">Stop guessing. Start
+                        executing with structure.</small>
+                    <div class="sec4-list">
+                        <div class="item drop-item">
+                            <svg class="gold-shield-icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd"
+                                    d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l5-5z"
+                                    clip-rule="evenodd"></path>
+                            </svg>
+                            <span class="item-text">System-based thinking framework</span>
+                        </div>
+                        <div class="item drop-item">
+                            <svg class="gold-shield-icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd"
+                                    d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l5-5z"
+                                    clip-rule="evenodd"></path>
+                            </svg>
+                            <span class="item-text">Remove randomness from execution</span>
+                        </div>
+                        <div class="item drop-item">
+                            <svg class="gold-shield-icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd"
+                                    d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l5-5z"
+                                    clip-rule="evenodd"></path>
+                            </svg>
+                            <span class="item-text">Build clarity-driven actions</span>
+                        </div>
+                    </div>
+                    <button class="sec4-btn" id="cta-btn">🚀 JOIN NOW</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5 — HOW DIGITAL MARKETING ACTUALLY WORKS -->
+        <section class="system-section" id="pipeline-scroll-anchor">
+            <h1 class="sec5-heading">
+                How Digital Marketing <br>
+                <span class="gold-text">Actually Works</span>
+            </h1>
+            <p class="sec5-subtext">
+                Marketing is not random posting or running ads blindly.
+                It's a connected system where every stage leads naturally into the next —
+                creating attention, trust, momentum, conversions, and scalable growth.
+            </p>
+            <div class="flow">
+                <div class="flow-line"></div>
+                <div class="step">
+                    <div class="flow-card">
+                        <div class="number">01</div>
+                        <div class="icon-wrap-flow">
+                            <div class="icon-flow">👀</div>
+                        </div>
+                        <h3>Attention</h3>
+                        <p>Reach the right audience and capture attention with positioning, content, and strong
+                            messaging.</p>
+                        <div class="indicator"></div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="flow-card">
+                        <div class="number">02</div>
+                        <div class="icon-wrap-flow">
+                            <div class="icon-flow">🤝</div>
+                        </div>
+                        <h3>Trust</h3>
+                        <p>Build credibility through valuable content, consistency, and emotional connection.</p>
+                        <div class="indicator"></div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="flow-card">
+                        <div class="number">03</div>
+                        <div class="icon-wrap-flow">
+                            <div class="icon-flow">🛤️</div>
+                        </div>
+                        <h3>Journey</h3>
+                        <p>Guide users step-by-step through a smooth path that naturally increases intent.</p>
+                        <div class="indicator"></div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="flow-card">
+                        <div class="number">04</div>
+                        <div class="icon-wrap-flow">
+                            <div class="icon-flow">⚡</div>
+                        </div>
+                        <h3>Conversion</h3>
+                        <p>Turn engagement into action, leads, customers, and measurable business results.</p>
+                        <div class="indicator"></div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="flow-card">
+                        <div class="number">05</div>
+                        <div class="icon-wrap-flow">
+                            <div class="icon-flow">📈</div>
+                        </div>
+                        <h3>Scale</h3>
+                        <p>Use ads, automation, and optimized systems to scale predictable growth.</p>
+                        <div class="indicator"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="action-portal-container" id="cta-intersection-trigger">
+                <button class="premium-system-btn" id="magnetic-system-cta">Initialize Core System</button>
+            </div>
+        </section>
+
+        <!-- SECTION 6 — CURRICULUM -->
+        <section class="curriculum-section">
+            <div class="header-container" id="scroll-header">
+                <h1 class="curriculum-heading" id="kinetic-title">Everything You'll Learn Structured Properly</h1>
+                <p class="curriculum-subtext">
+                    Instead of random tutorials and confusing information, this curriculum is designed like a complete
+                    system —
+                    helping you understand digital marketing step-by-step from foundations to real execution.
+                </p>
+            </div>
+            <div class="curriculum-grid">
+                <div class="curri-card">
+                    <div class="icon-wrapper">
+                        <div class="curri-icon">🔍</div>
+                    </div>
+                    <h3>SEO</h3>
+                    <div class="curri-list">
+                        <div class="list-item">
+                            <div class="dot"></div>How search works
+                        </div>
+                        <div class="list-item">
+                            <div class="dot"></div>Keyword basics
+                        </div>
+                        <div class="list-item">
+                            <div class="dot"></div>Ranking strategy
+                        </div>
+                        <div class="list-item">
+                            <div class="dot"></div>Content optimization
+                        </div>
+                    </div>
+                </div>
+                <div class="curri-card">
+                    <div class="icon-wrapper">
+                        <div class="curri-icon">📢</div>
+                    </div>
+                    <h3>Paid Ads</h3>
+                    <div class="curri-list">
+                        <div class="list-item">
+                            <div class="dot"></div>Campaign structure
+                        </div>
+                        <div class="list-item">
+                            <div class="dot"></div>Audience targeting
+                        </div>
+                        <div class="list-item">
+                            <div class="dot"></div>Budget thinking
+                        </div>
+                        <div class="list-item">
+                            <div class="dot"></div>Testing & improvement
+                        </div>
+                    </div>
+                </div>
+                <div class="curri-card">
+                    <div class="icon-wrapper">
+                        <div class="curri-icon">📱</div>
+                    </div>
+                    <h3>Social Media</h3>
+                    <div class="curri-list">
+                        <div class="list-item">
+                            <div class="dot"></div>Content planning
+                        </div>
+                        <div class="list-item">
+                            <div class="dot"></div>Short-form strategy
+                        </div>
+                        <div class="list-item">
+                            <div class="dot"></div>Engagement basics
+                        </div>
+                    </div>
+                </div>
+                <div class="curri-card">
+                    <div class="icon-wrapper">
+                        <div class="curri-icon">✍️</div>
+                    </div>
+                    <h3>Content & Copy</h3>
+                    <div class="curri-list">
+                        <div class="list-item">
+                            <div class="dot"></div>Writing clearly
+                        </div>
+                        <div class="list-item">
+                            <div class="dot"></div>Hooks & attention
+                        </div>
+                        <div class="list-item">
+                            <div class="dot"></div>Conversion messaging
+                        </div>
+                    </div>
+                </div>
+                <div class="curri-card">
+                    <div class="icon-wrapper">
+                        <div class="curri-icon">🧩</div>
+                    </div>
+                    <h3>Funnels & Landing Pages</h3>
+                    <div class="curri-list">
+                        <div class="list-item">
+                            <div class="dot"></div>Page structure
+                        </div>
+                        <div class="list-item">
+                            <div class="dot"></div>User journey
+                        </div>
+                        <div class="list-item">
+                            <div class="dot"></div>Lead generation
+                        </div>
+                    </div>
+                </div>
+                <div class="curri-card">
+                    <div class="icon-wrapper">
+                        <div class="curri-icon">📊</div>
+                    </div>
+                    <h3>Analytics</h3>
+                    <div class="curri-list">
+                        <div class="list-item">
+                            <div class="dot"></div>Tracking performance
+                        </div>
+                        <div class="list-item">
+                            <div class="dot"></div>Understanding data
+                        </div>
+                        <div class="list-item">
+                            <div class="dot"></div>Improving results
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Self Analysis -->
+            <div class="divider">Self-Analysis Tool</div>
+            <div class="analysis-section">
+                <div class="analysis-header">
+                    <div>
+                        <div class="analysis-title">Rate Your Current <span>Skill Level</span></div>
+                        <div class="analysis-desc">Be honest — this helps you know exactly where to focus first.</div>
+                    </div>
+                    <button class="btn-ghost" onclick="analyzeSkills()">
+                        <span class="btn-icon">⚡</span> Analyze Me
+                    </button>
+                </div>
+                <div class="skill-grid" id="skillGrid">
+                    <div class="skill-item" data-skill="seo">
+                        <div class="skill-label"><span>🔍 SEO</span><span class="skill-pct" id="pct-seo">—</span></div>
+                        <div class="rating-row" data-key="seo">
+                            <span class="star" data-v="1">★</span><span class="star" data-v="2">★</span>
+                            <span class="star" data-v="3">★</span><span class="star" data-v="4">★</span><span
+                                class="star" data-v="5">★</span>
+                        </div>
+                        <div class="skill-bar-track">
+                            <div class="skill-bar-fill" id="bar-seo"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item" data-skill="ads">
+                        <div class="skill-label"><span>📢 Paid Ads</span><span class="skill-pct" id="pct-ads">—</span>
+                        </div>
+                        <div class="rating-row" data-key="ads">
+                            <span class="star" data-v="1">★</span><span class="star" data-v="2">★</span>
+                            <span class="star" data-v="3">★</span><span class="star" data-v="4">★</span><span
+                                class="star" data-v="5">★</span>
+                        </div>
+                        <div class="skill-bar-track">
+                            <div class="skill-bar-fill" id="bar-ads"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item" data-skill="social">
+                        <div class="skill-label"><span>📲 Social Media</span><span class="skill-pct"
+                                id="pct-social">—</span></div>
+                        <div class="rating-row" data-key="social">
+                            <span class="star" data-v="1">★</span><span class="star" data-v="2">★</span>
+                            <span class="star" data-v="3">★</span><span class="star" data-v="4">★</span><span
+                                class="star" data-v="5">★</span>
+                        </div>
+                        <div class="skill-bar-track">
+                            <div class="skill-bar-fill" id="bar-social"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item" data-skill="copy">
+                        <div class="skill-label"><span>✍️ Content & Copy</span><span class="skill-pct"
+                                id="pct-copy">—</span></div>
+                        <div class="rating-row" data-key="copy">
+                            <span class="star" data-v="1">★</span><span class="star" data-v="2">★</span>
+                            <span class="star" data-v="3">★</span><span class="star" data-v="4">★</span><span
+                                class="star" data-v="5">★</span>
+                        </div>
+                        <div class="skill-bar-track">
+                            <div class="skill-bar-fill" id="bar-copy"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item" data-skill="funnel">
+                        <div class="skill-label"><span>🎯 Funnels</span><span class="skill-pct" id="pct-funnel">—</span>
+                        </div>
+                        <div class="rating-row" data-key="funnel">
+                            <span class="star" data-v="1">★</span><span class="star" data-v="2">★</span>
+                            <span class="star" data-v="3">★</span><span class="star" data-v="4">★</span><span
+                                class="star" data-v="5">★</span>
+                        </div>
+                        <div class="skill-bar-track">
+                            <div class="skill-bar-fill" id="bar-funnel"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item" data-skill="analytics">
+                        <div class="skill-label"><span>📊 Analytics</span><span class="skill-pct"
+                                id="pct-analytics">—</span></div>
+                        <div class="rating-row" data-key="analytics">
+                            <span class="star" data-v="1">★</span><span class="star" data-v="2">★</span>
+                            <span class="star" data-v="3">★</span><span class="star" data-v="4">★</span><span
+                                class="star" data-v="5">★</span>
+                        </div>
+                        <div class="skill-bar-track">
+                            <div class="skill-bar-fill" id="bar-analytics"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="analysis-result" id="analysisResult">
+                    <div class="result-label">Your Personalized Learning Path</div>
+                    <div class="result-text" id="resultText"></div>
+                </div>
+            </div>
+            <div class="bottom-cta" id="magnetic-frame">
+                <div class="btn-magnetic-container">
+                    <button class="curri-enroll-btn" id="luxury-btn">🚀 Enroll Now</button>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ======================================================
+         SECTION 7 — Student Success Stories
+    ====================================================== -->
+        <section class="s7__video-section">
+            <div class="s7__orb s7__orb1"></div>
+            <div class="s7__orb s7__orb2"></div>
+
+            <div class="s7__section-header">
+                <div class="s7__badge">★ &nbsp;Student Success Stories</div>
+                <h2>See How People Are <span class="s7__text-gold">Learning & Growing</span></h2>
+                <p>Real learners. Real transformations.<br>Watch how students are applying what they learn.</p>
+            </div>
+
+            <div class="s7__slider-outer">
+                <div class="s7__slider-track" id="s7_sliderTrack">
+
+                    <!-- Card 1 -->
+                    <div class="s7__video-card">
+                        <div class="s7__video-thumb">
+                            <div class="s7__thumb-overlay"
+                                onclick="s7_playVideo(this,'https://www.youtube.com/embed/VIDEO_ID_1?autoplay=1')">
+                                <div class="s7__thumb-label">Experience</div>
+                                <div class="s7__play-btn"><svg width="28" height="28" fill="#000" viewBox="0 0 24 24">
+                                        <path d="M8 5v14l11-7z" />
+                                    </svg></div>
+                            </div>
+                            <span class="s7__duration">4:32</span>
+                        </div>
+                        <div class="s7__card-body">
+                            <div class="s7__card-meta"><span class="s7__meta-tag">SEO</span><span
+                                    class="s7__meta-dot"></span><span class="s7__meta-date">2 weeks ago</span></div>
+                            <div class="s7__card-title">From Zero to Ranking — My First 30 Days</div>
+                            <div class="s7__card-desc">How I went from knowing nothing about SEO to getting my first
+                                page-1 ranking using this system.</div>
+                            <div class="s7__card-footer">
+                                <div class="s7__avatar">AR</div>
+                                <div class="s7__student-info">
+                                    <div class="s7__student-name">Aryan Mehta</div>
+                                    <div class="s7__student-role">Freelance Marketer</div>
+                                </div>
+                                <div class="s7__stars">★★★★★</div>
+                            </div>
+                            <a href="#" class="s7__card-cta">Join The Program <svg viewBox="0 0 24 24" fill="none"
+                                    stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="5" y1="12" x2="19" y2="12" />
+                                    <polyline points="12 5 19 12 12 19" />
+                                </svg></a>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="s7__video-card">
+                        <div class="s7__video-thumb">
+                            <div class="s7__thumb-overlay"
+                                onclick="s7_playVideo(this,'https://www.youtube.com/embed/VIDEO_ID_2?autoplay=1')">
+                                <div class="s7__thumb-label">Clarity Gained</div>
+                                <div class="s7__play-btn"><svg width="28" height="28" fill="#000" viewBox="0 0 24 24">
+                                        <path d="M8 5v14l11-7z" />
+                                    </svg></div>
+                            </div>
+                            <span class="s7__duration">6:18</span>
+                        </div>
+                        <div class="s7__card-body">
+                            <div class="s7__card-meta"><span class="s7__meta-tag">Content</span><span
+                                    class="s7__meta-dot"></span><span class="s7__meta-date">1 month ago</span></div>
+                            <div class="s7__card-title">Finally Understood Content Funnels — Game Changer</div>
+                            <div class="s7__card-desc">The structured path made everything click. I now know exactly
+                                what to write and why it works.</div>
+                            <div class="s7__card-footer">
+                                <div class="s7__avatar">PS</div>
+                                <div class="s7__student-info">
+                                    <div class="s7__student-name">Priya Shah</div>
+                                    <div class="s7__student-role">Content Creator</div>
+                                </div>
+                                <div class="s7__stars">★★★★★</div>
+                            </div>
+                            <a href="#" class="s7__card-cta">Join The Program <svg viewBox="0 0 24 24" fill="none"
+                                    stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="5" y1="12" x2="19" y2="12" />
+                                    <polyline points="12 5 19 12 12 19" />
+                                </svg></a>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="s7__video-card">
+                        <div class="s7__video-thumb">
+                            <div class="s7__thumb-overlay"
+                                onclick="s7_playVideo(this,'https://www.youtube.com/embed/VIDEO_ID_3?autoplay=1')">
+                                <div class="s7__thumb-label">Applied Learning</div>
+                                <div class="s7__play-btn"><svg width="28" height="28" fill="#000" viewBox="0 0 24 24">
+                                        <path d="M8 5v14l11-7z" />
+                                    </svg></div>
+                            </div>
+                            <span class="s7__duration">5:47</span>
+                        </div>
+                        <div class="s7__card-body">
+                            <div class="s7__card-meta"><span class="s7__meta-tag">Social</span><span
+                                    class="s7__meta-dot"></span><span class="s7__meta-date">3 weeks ago</span></div>
+                            <div class="s7__card-title">Grew My Instagram from 200 to 4K in 6 Weeks</div>
+                            <div class="s7__card-desc">The social media module changed how I think about posting. Less
+                                guessing, more growing.</div>
+                            <div class="s7__card-footer">
+                                <div class="s7__avatar">RK</div>
+                                <div class="s7__student-info">
+                                    <div class="s7__student-name">Rahul Kumar</div>
+                                    <div class="s7__student-role">Small Business Owner</div>
+                                </div>
+                                <div class="s7__stars">★★★★★</div>
+                            </div>
+                            <a href="#" class="s7__card-cta">Join The Program <svg viewBox="0 0 24 24" fill="none"
+                                    stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="5" y1="12" x2="19" y2="12" />
+                                    <polyline points="12 5 19 12 12 19" />
+                                </svg></a>
+                        </div>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="s7__video-card">
+                        <div class="s7__video-thumb">
+                            <div class="s7__thumb-overlay"
+                                onclick="s7_playVideo(this,'https://www.youtube.com/embed/VIDEO_ID_4?autoplay=1')">
+                                <div class="s7__thumb-label">Real Results</div>
+                                <div class="s7__play-btn"><svg width="28" height="28" fill="#000" viewBox="0 0 24 24">
+                                        <path d="M8 5v14l11-7z" />
+                                    </svg></div>
+                            </div>
+                            <span class="s7__duration">3:55</span>
+                        </div>
+                        <div class="s7__card-body">
+                            <div class="s7__card-meta"><span class="s7__meta-tag">Ads</span><span
+                                    class="s7__meta-dot"></span><span class="s7__meta-date">5 days ago</span></div>
+                            <div class="s7__card-title">My First Profitable Ad Campaign — Step by Step</div>
+                            <div class="s7__card-desc">I was scared of running ads. This course broke it down so simply
+                                that my first campaign made a profit.</div>
+                            <div class="s7__card-footer">
+                                <div class="s7__avatar">NJ</div>
+                                <div class="s7__student-info">
+                                    <div class="s7__student-name">Neha Joshi</div>
+                                    <div class="s7__student-role">E-commerce Seller</div>
+                                </div>
+                                <div class="s7__stars">★★★★★</div>
+                            </div>
+                            <a href="#" class="s7__card-cta">Join The Program <svg viewBox="0 0 24 24" fill="none"
+                                    stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="5" y1="12" x2="19" y2="12" />
+                                    <polyline points="12 5 19 12 12 19" />
+                                </svg></a>
+                        </div>
+                    </div>
+
+                    <!-- Card 5 -->
+                    <div class="s7__video-card">
+                        <div class="s7__video-thumb">
+                            <div class="s7__thumb-overlay"
+                                onclick="s7_playVideo(this,'https://www.youtube.com/embed/VIDEO_ID_5?autoplay=1')">
+                                <div class="s7__thumb-label">Growth Story</div>
+                                <div class="s7__play-btn"><svg width="28" height="28" fill="#000" viewBox="0 0 24 24">
+                                        <path d="M8 5v14l11-7z" />
+                                    </svg></div>
+                            </div>
+                            <span class="s7__duration">4:10</span>
+                        </div>
+                        <div class="s7__card-body">
+                            <div class="s7__card-meta"><span class="s7__meta-tag">Funnel</span><span
+                                    class="s7__meta-dot"></span><span class="s7__meta-date">2 months ago</span></div>
+                            <div class="s7__card-title">Built My First Funnel — Got My First Client</div>
+                            <div class="s7__card-desc">This module gave me the clarity to build a system that brought in
+                                my first paying client.</div>
+                            <div class="s7__card-footer">
+                                <div class="s7__avatar">VK</div>
+                                <div class="s7__student-info">
+                                    <div class="s7__student-name">Vikram Khanna</div>
+                                    <div class="s7__student-role">Digital Consultant</div>
+                                </div>
+                                <div class="s7__stars">★★★★★</div>
+                            </div>
+                            <a href="#" class="s7__card-cta">Join The Program <svg viewBox="0 0 24 24" fill="none"
+                                    stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="5" y1="12" x2="19" y2="12" />
+                                    <polyline points="12 5 19 12 12 19" />
+                                </svg></a>
+                        </div>
+                    </div>
+
+                    <!-- Card 6 -->
+                    <div class="s7__video-card">
+                        <div class="s7__video-thumb">
+                            <div class="s7__thumb-overlay"
+                                onclick="s7_playVideo(this,'https://www.youtube.com/embed/VIDEO_ID_6?autoplay=1')">
+                                <div class="s7__thumb-label">Transformation</div>
+                                <div class="s7__play-btn"><svg width="28" height="28" fill="#000" viewBox="0 0 24 24">
+                                        <path d="M8 5v14l11-7z" />
+                                    </svg></div>
+                            </div>
+                            <span class="s7__duration">5:02</span>
+                        </div>
+                        <div class="s7__card-body">
+                            <div class="s7__card-meta"><span class="s7__meta-tag">SEO</span><span
+                                    class="s7__meta-dot"></span><span class="s7__meta-date">1 week ago</span></div>
+                            <div class="s7__card-title">6 Months In — Here's What Changed</div>
+                            <div class="s7__card-desc">From complete beginner to managing campaigns for 3 clients. This
+                                is my journey.</div>
+                            <div class="s7__card-footer">
+                                <div class="s7__avatar">SM</div>
+                                <div class="s7__student-info">
+                                    <div class="s7__student-name">Simran Malhotra</div>
+                                    <div class="s7__student-role">Marketing Freelancer</div>
+                                </div>
+                                <div class="s7__stars">★★★★★</div>
+                            </div>
+                            <a href="#" class="s7__card-cta">Join The Program <svg viewBox="0 0 24 24" fill="none"
+                                    stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="5" y1="12" x2="19" y2="12" />
+                                    <polyline points="12 5 19 12 12 19" />
+                                </svg></a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="s7__slider-controls">
+                <button class="s7__ctrl-btn" id="s7_prevBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <polyline points="15 18 9 12 15 6" />
+                    </svg>
+                </button>
+                <div class="s7__dots" id="s7_dotsWrap"></div>
+                <button class="s7__ctrl-btn" id="s7_nextBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <polyline points="9 18 15 12 9 6" />
+                    </svg>
+                </button>
+            </div>
+
+            <div class="s7__cta-wrap">
+                <button class="s7__cta-btn">
+                    Start Your Journey
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                        <polyline points="12 5 19 12 12 19" />
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+
+        <!-- ======================================================
+         SECTION 8 — Why This Feels Simpler
+    ====================================================== -->
+        <section class="s8__why-section">
+            <div class="s8__bg-glow"></div>
+
+            <div class="s8__section-header">
+                <span class="s8__tag">WHAT MAKES THIS DIFFERENT</span>
+                <h2 style="color: rgb(241,209,27);">
+                    Why This Feels Simpler<br>(and Works Better)
+                </h2>
+                <p>Everything is connected, not separate. Learn through a structured system that focuses on
+                    understanding and real-world application.</p>
+            </div>
+
+            <div class="s8__system-wrapper">
+                <div class="s8__line s8__line1"></div>
+                <div class="s8__line s8__line2"></div>
+                <div class="s8__line s8__line3"></div>
+                <div class="s8__line s8__line4"></div>
+
+                <div class="s8__core">ONE<br>SYSTEM</div>
+
+                <div class="s8__orbit">
+                    <span>SEO</span>
+                    <span>ADS</span>
+                    <span>CONTENT</span>
+                    <span>SOCIAL</span>
+                </div>
+
+                <div class="s8__card s8__card1">
+                    <div class="s8__number">01</div>
+                    <div class="s8__icon">🧩</div>
+                    <h3>Everything Connected</h3>
+                    <p>SEO, Content, Social Media, Funnels and Ads are taught as one complete growth system.</p>
+                </div>
+
+                <div class="s8__card s8__card2">
+                    <div class="s8__number">02</div>
+                    <div class="s8__icon">🧠</div>
+                    <h3>Focus on Understanding</h3>
+                    <p>Learn the logic behind strategies so you can adapt, improve and apply them anywhere.</p>
+                </div>
+
+                <div class="s8__card s8__card3">
+                    <div class="s8__number">03</div>
+                    <div class="s8__icon">📈</div>
+                    <h3>Structured Learning Path</h3>
+                    <p>Every lesson builds on the previous one creating a smooth and clear progression.</p>
+                </div>
+
+                <div class="s8__card s8__card4">
+                    <div class="s8__number">04</div>
+                    <div class="s8__icon">🚀</div>
+                    <h3>Built for Real-World Use</h3>
+                    <p>Practical implementation focused on projects, clients and actual business growth.</p>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ======================================================
+         SECTION 9 — Who This Is For
+    ====================================================== -->
+        <section class="s9__who-section">
+            <div class="s9__bg-glow"></div>
+            <div class="s9__bg-grid"></div>
+            <div class="s9__dot s9__dot1"></div>
+            <div class="s9__dot s9__dot2"></div>
+            <div class="s9__dot s9__dot3"></div>
+            <div class="s9__dot s9__dot4"></div>
+
+            <div class="s9__section-header">
+                <h2>If You're <em>Serious</em> About<br>Learning, This Is For You</h2>
+            </div>
+
+            <div class="s9__cards-grid">
+
+                <div class="s9__who-card">
+                    <div class="s9__card-shimmer"></div>
+                    <div class="s9__card-glow-line"></div>
+                    <div class="s9__spark s9__spark-tl"></div>
+                    <div class="s9__spark s9__spark-tr"></div>
+                    <div class="s9__spark s9__spark-bl"></div>
+                    <div class="s9__spark s9__spark-br"></div>
+                    <div class="s9__card-top">
+                        <div class="s9__card-icon-wrap">🌱</div>
+                        <div class="s9__card-label">Starting from Zero</div>
+                    </div>
+                    <p class="s9__card-body">Koi background nahi? Koi problem nahi. Yahan se shuru karo jahaan tum ho —
+                        har cheez ground level se explain ki gayi hai.</p>
+                    <div class="s9__check-pill">
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="2.5 8 6.5 12 13.5 4" />
+                        </svg>
+                        This is for you
+                    </div>
+                </div>
+
+                <div class="s9__who-card">
+                    <div class="s9__card-shimmer"></div>
+                    <div class="s9__card-glow-line"></div>
+                    <div class="s9__spark s9__spark-tl"></div>
+                    <div class="s9__spark s9__spark-tr"></div>
+                    <div class="s9__spark s9__spark-bl"></div>
+                    <div class="s9__spark s9__spark-br"></div>
+                    <div class="s9__card-top">
+                        <div class="s9__card-icon-wrap">🗂️</div>
+                        <div class="s9__card-label">Wanting Structured Learning</div>
+                    </div>
+                    <p class="s9__card-body">Random videos aur scattered content se thak gaye ho? Ek clear, step-by-step
+                        system jo tujhe shuruaat se end tak le jaata hai.</p>
+                    <div class="s9__check-pill">
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="2.5 8 6.5 12 13.5 4" />
+                        </svg>
+                        This is for you
+                    </div>
+                </div>
+
+                <div class="s9__who-card">
+                    <div class="s9__card-shimmer"></div>
+                    <div class="s9__card-glow-line"></div>
+                    <div class="s9__spark s9__spark-tl"></div>
+                    <div class="s9__spark s9__spark-tr"></div>
+                    <div class="s9__spark s9__spark-bl"></div>
+                    <div class="s9__spark s9__spark-br"></div>
+                    <div class="s9__card-top">
+                        <div class="s9__card-icon-wrap">🔍</div>
+                        <div class="s9__card-label">Looking for Clarity</div>
+                    </div>
+                    <p class="s9__card-body">Exactly jaano kya seekhna hai, kyun kaam karta hai, aur kaise har piece ek
+                        bade picture mein fit hota hai.</p>
+                    <div class="s9__check-pill">
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="2.5 8 6.5 12 13.5 4" />
+                        </svg>
+                        This is for you
+                    </div>
+                </div>
+
+                <div class="s9__who-card">
+                    <div class="s9__card-shimmer"></div>
+                    <div class="s9__card-glow-line"></div>
+                    <div class="s9__spark s9__spark-tl"></div>
+                    <div class="s9__spark s9__spark-tr"></div>
+                    <div class="s9__spark s9__spark-bl"></div>
+                    <div class="s9__spark s9__spark-br"></div>
+                    <div class="s9__card-top">
+                        <div class="s9__card-icon-wrap">⚡</div>
+                        <div class="s9__card-label">Tired of Confusion</div>
+                    </div>
+                    <p class="s9__card-body">Conflicting advice aur overwhelming information se done ho? Ek proven
+                        system — guess karna band karo, grow karna shuru karo.</p>
+                    <div class="s9__check-pill">
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="2.5 8 6.5 12 13.5 4" />
+                        </svg>
+                        This is for you
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="s9__cta-strip">
+                <span class="s9__cta-text">Yeh sab tum par fit baithe?</span>
+                <button class="s9__cta-btn">
+                    Start Learning Today
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <line x1="2" y1="8" x2="13" y2="8" />
+                        <polyline points="8 3 13 8 8 13" />
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+
+        <!-- ======================================================
+         SECTION 10 — What Changes After This
+    ====================================================== -->
+        <section class="outcome-section">
+
+            <h2 class="outcome-headline">
+                What Changes After This
+            </h2>
+
+            <div class="outcome-grid">
+
+                <!-- Timeline Fill -->
+                <div class="timeline-progress"></div>
+
+                <!-- Moving Orb -->
+                <div class="timeline-orb"></div>
+
+                <div class="outcome-card">
+                    <span>01</span>
+                    <p>Stop guessing and start executing every move with confidence.</p>
+                </div>
+
+                <div class="outcome-card">
+                    <span>02</span>
+                    <p>Master a proven framework to solve business and marketing challenges.</p>
+                </div>
+
+                <div class="outcome-card">
+                    <span>03</span>
+                    <p>Build campaigns that convert instead of relying on trial and error.</p>
+                </div>
+
+                <div class="outcome-card">
+                    <span>04</span>
+                    <p>Create content that attracts attention and drives meaningful action.</p>
+                </div>
+
+                <div class="outcome-card">
+                    <span>05</span>
+                    <p>Understand the complete customer journey from click to conversion.</p>
+                </div>
+
+                <div class="outcome-card">
+                    <span>06</span>
+                    <p>Make smarter decisions backed by data, not assumptions.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ======================================================
+         SECTION 11 — Get Access to The Full System
+    ====================================================== -->
+        <div class="s11__wrapper">
+            <div class="marketing-bg-glow"></div>
+            <div class="marketing-system-hub">
+                <div class="content-showcase">
+                    <div class="content-badge">✦ Complete Marketing Ecosystem</div>
+                    <h2 class="system-headline">Get Access to <br><span>The Full System</span></h2>
+                    <p class="system-description">Everything required to learn digital marketing properly. Structured
+                        lessons, practical implementation, lifetime access, and future updates included in one complete
+                        learning blueprint.</p>
+                    <div class="motto-block">"Start once. Learn properly."</div>
+                    <div class="action-block">
+                        <button class="cta-action-btn">
+                            Enroll Now
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="5" y1="12" x2="19" y2="12" />
+                                <polyline points="12 5 19 12 12 19" />
+                            </svg>
+                        </button>
+                        <div class="secure-notice"><span class="secure-dot"></span> Instant Dashboard Activation</div>
+                    </div>
+                </div>
+                <div class="modules-panel-stack">
+                    <div class="curriculum-label">Included Modules</div>
+                    <div class="curriculum-card">
+                        <div class="fill-check-icon">✓</div><span>Complete Digital Marketing Course</span>
+                    </div>
+                    <div class="curriculum-card">
+                        <div class="fill-check-icon">✓</div><span>All Modules (SEO, Ads & Social Media)</span>
+                    </div>
+                    <div class="curriculum-card">
+                        <div class="fill-check-icon">✓</div><span>Lifetime Access</span>
+                    </div>
+                    <div class="curriculum-card">
+                        <div class="fill-check-icon">✓</div><span>Future Updates Included</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ======================================================
+         SECTION 12 — FAQ
+    ====================================================== -->
+        <section class="faq-section">
+            <div class="faq-glow"></div>
+
+            <div class="faq-header s12__reveal">
+                <div class="faq-tag">FREQUENTLY ASKED QUESTIONS</div>
+                <h2>Got Questions? <span>We've Got Answers.</span></h2>
+                <p>Everything you need to know before joining Vande Digital Academy.</p>
+            </div>
+
+            <div class="faq-wrapper">
+
+                <div class="faq-item s12__reveal active">
+                    <div class="faq-question">
+                        <div class="left-side">
+                            <div class="s12__number">01</div>
+                            <div class="question">Is this beginner friendly?</div>
+                        </div>
+                        <div class="icon-box">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes. The course starts from the fundamentals and gradually builds advanced concepts in a
+                            structured way.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item s12__reveal">
+                    <div class="faq-question">
+                        <div class="left-side">
+                            <div class="s12__number">02</div>
+                            <div class="question">Will I learn practical skills?</div>
+                        </div>
+                        <div class="icon-box">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Absolutely. The focus is on implementation, real-world projects and practical execution.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item s12__reveal">
+                    <div class="faq-question">
+                        <div class="left-side">
+                            <div class="s12__number">03</div>
+                            <div class="question">Do I need prior experience?</div>
+                        </div>
+                        <div class="icon-box">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>No prior experience is required. You can start from zero and follow the complete roadmap step
+                            by step.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item s12__reveal">
+                    <div class="faq-question">
+                        <div class="left-side">
+                            <div class="s12__number">04</div>
+                            <div class="question">What topics are included?</div>
+                        </div>
+                        <div class="icon-box">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>SEO, Google Ads, Meta Ads, Social Media Marketing, Funnels, Content Strategy, AI Tools and
+                            much more.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ======================================================
+         SECTION 13 — Final CTA
+    ====================================================== -->
+        <div class="s13__wrapper">
+            <div class="ambient-cosmic-glow"></div>
+            <div class="cyber-grid-3d-floor"></div>
+
+            <div class="climax-master-grid">
+                <div class="editorial-text-stack">
+                    <span class="kinetic-mini-tag animate-reveal">Your Next Step</span>
+                    <h2 class="hero-climax-headline">
+                        <span class="headline-line-1 animate-reveal">Start Learning</span>
+                        <span class="headline-line-2 animate-reveal">Digital Marketing <span
+                                class="premium-fluid-word">with Clarity</span></span>
+                    </h2>
+                    <p class="hero-climax-desc animate-reveal">Everything you need — structured, simple, and practical.
+                        Eliminate the noise and enter a premium learning environment designed for execution.</p>
+                </div>
+
+                <div class="conversion-engine-stack">
+                    <button class="ultimate-luxury-btn">
+                        Join Now
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </button>
+
+                    <div class="trust-pipeline-container">
+                        <div class="trust-cascade-row">
+                            <div class="pipeline-left-segment">
+                                <div class="luxury-token-icon">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                    </svg>
+                                </div>
+                                <span class="pipeline-title">Payment Safety</span>
+                            </div>
+                            <span class="pipeline-badge-meta">SSL Secured</span>
+                        </div>
+                        <div class="trust-cascade-row">
+                            <div class="pipeline-left-segment">
+                                <div class="luxury-token-icon">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path>
+                                    </svg>
+                                </div>
+                                <span class="pipeline-title">Material Validity</span>
+                            </div>
+                            <span class="pipeline-badge-meta">Lifetime Access</span>
+                        </div>
+                        <div class="trust-cascade-row">
+                            <div class="pipeline-left-segment">
+                                <div class="luxury-token-icon">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <polygon
+                                            points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                                        </polygon>
+                                    </svg>
+                                </div>
+                                <span class="pipeline-title">Syllabus Setup</span>
+                            </div>
+                            <span class="pipeline-badge-meta">100% Practical</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+
+
+
+
+        <!-- BOTTOM AD BAR — outside hero so overflow:hidden doesn't clip it -->
+        <div id="adBar">
+            <div id="adText">
+                🔥 Exclusive Offer: <span>Digital Marketing Course</span> - 30% OFF Today
+            </div>
+            <div class="ctaWrap">
+
+                <div class="pulseRing"></div>
+
+                <button class="premiumBtn">
+
+                    <span class="btnGlow"></span>
+
+                    <span class="btnText">
+                        🚀 Enroll Now
+                    </span>
+
+
+                </button>
+
+            </div>
+        </div>
+
+
+
+        <script>
+            /* ============ SECTION 7 SCRIPTS ============ */
+
+            function s7_playVideo(overlay, embedUrl) {
+                const thumb = overlay.parentElement;
+                const iframe = document.createElement('iframe');
+                iframe.src = embedUrl;
+                iframe.allow = 'autoplay; encrypted-media; picture-in-picture';
+                iframe.allowFullscreen = true;
+                thumb.appendChild(iframe);
+                overlay.classList.add('hidden');
+            }
+
+            const S7_STRENGTH = 10;
+            function s7_applyTilt(card, clientX, clientY) {
+                if (!card.classList.contains('s7__is-center')) return;
+                const r = card.getBoundingClientRect();
+                const rotY = ((clientX - r.left - r.width / 2) / (r.width / 2)) * S7_STRENGTH;
+                const rotX = -((clientY - r.top - r.height / 2) / (r.height / 2)) * S7_STRENGTH;
+                card.style.transition = 'transform .08s ease, box-shadow .3s ease, border-color .3s ease';
+                card.style.transform = `perspective(1200px) rotateX(${rotX}deg) rotateY(${rotY}deg) scale(1.04)`;
+                card.classList.add('s7__card-active');
+            }
+
+            function s7_resetTilt(card) {
+                card.style.transition = 'transform .6s cubic-bezier(.22,.68,0,1.1), box-shadow .4s ease, border-color .4s ease';
+                card.style.transform = `perspective(1200px) rotateX(0deg) rotateY(0deg) scale(1)`;
+                card.classList.remove('s7__card-active');
+            }
+
+            document.querySelectorAll('.s7__video-card').forEach(card => {
+                card.addEventListener('mousemove', e => s7_applyTilt(card, e.clientX, e.clientY));
+                card.addEventListener('mouseleave', () => s7_resetTilt(card));
+                card.addEventListener('touchmove', e => s7_applyTilt(card, e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+                card.addEventListener('touchend', () => s7_resetTilt(card));
+            });
+
+            const s7_track = document.getElementById('s7_sliderTrack');
+            const s7_cards = Array.from(s7_track.querySelectorAll('.s7__video-card'));
+            const s7_dotsWrap = document.getElementById('s7_dotsWrap');
+            const s7_prevBtn = document.getElementById('s7_prevBtn');
+            const s7_nextBtn = document.getElementById('s7_nextBtn');
+            const s7_N = s7_cards.length;
+
+            s7_dotsWrap.innerHTML = '';
+            s7_cards.forEach((_, i) => {
+                const d = document.createElement('div');
+                d.className = 's7__dot' + (i === 0 ? ' active' : '');
+                d.addEventListener('click', () => s7_goTo(i));
+                s7_dotsWrap.appendChild(d);
+            });
+            const s7_dots = Array.from(s7_dotsWrap.querySelectorAll('.s7__dot'));
+
+            const S7_PERSP = 1100, S7_SIDE_ROT = 45, S7_SIDE_SCALE = 0.75, S7_SIDE_OP = 0.5, S7_GAP_FACTOR = 1.05;
+            let s7_offset = 0, s7_target = 0, s7_dragging = false, s7_dragStartX = 0, s7_dragOffset = 0, s7_rafId = null;
+
+            function s7_cardWidth() { return s7_cards[0].offsetWidth; }
+
+            function s7_render(off) {
+                const cw = s7_cardWidth();
+                const normOff = ((off % s7_N) + s7_N) % s7_N;
+                s7_cards.forEach((card, i) => {
+                    let diff = i - normOff;
+                    if (diff > s7_N / 2) diff -= s7_N;
+                    if (diff < -s7_N / 2) diff += s7_N;
+                    const absDiff = Math.abs(diff);
+                    const tx = diff * cw * S7_GAP_FACTOR;
+                    const rotY = -Math.sign(diff) * Math.min(absDiff, 1) * S7_SIDE_ROT;
+                    const sc = absDiff < 1 ? 1 - (1 - S7_SIDE_SCALE) * absDiff : Math.max(S7_SIDE_SCALE - (absDiff - 1) * 0.1, 0.3);
+                    const op = absDiff < 1 ? 1 - (1 - S7_SIDE_OP) * absDiff : Math.max(S7_SIDE_OP - (absDiff - 1) * 0.18, 0);
+                    const zi = Math.round(100 - absDiff * 10);
+                    card.style.zIndex = zi;
+                    card.style.opacity = op.toFixed(3);
+                    card.style.transform = `perspective(${S7_PERSP}px) translateX(${tx.toFixed(1)}px) rotateY(${rotY.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+                    card.style.pointerEvents = absDiff > 1.8 ? 'none' : 'auto';
+                    card.classList.toggle('s7__is-center', absDiff < 0.3);
+                });
+                const clamped = Math.round(normOff) % s7_N;
+                s7_dots.forEach((d, i) => d.classList.toggle('active', i === clamped));
+            }
+
+            let s7_currentIndex = 0;
+
+            function s7_goTo(idx) {
+                s7_currentIndex = ((idx % s7_N) + s7_N) % s7_N;
+                s7_target = s7_currentIndex;
+                s7_offset = s7_currentIndex;
+            }
+
+            function s7_animate() {
+                if (!s7_dragging) {
+                    s7_offset += (s7_target - s7_offset) * 0.12;
+                    if (Math.abs(s7_target - s7_offset) < 0.001) {
+                        s7_offset = s7_target;
+                        s7_currentIndex = ((Math.round(s7_offset) % s7_N) + s7_N) % s7_N;
+                        s7_offset = s7_currentIndex;
+                        s7_target = s7_currentIndex;
+                    }
+                }
+                s7_render(s7_offset);
+                s7_rafId = requestAnimationFrame(s7_animate);
+            }
+
+            s7_prevBtn.addEventListener('click', () => s7_goTo(s7_currentIndex - 1));
+            s7_nextBtn.addEventListener('click', () => s7_goTo(s7_currentIndex + 1));
+            s7_cards.forEach((card, i) => {
+                card.addEventListener('click', () => { if (!card.classList.contains('s7__is-center')) s7_goTo(i); });
+            });
+
+            function s7_startDrag(x) {
+                s7_dragging = true; s7_dragStartX = x; s7_dragOffset = s7_offset;
+                s7_track.classList.add('grabbing');
+                cancelAnimationFrame(s7_rafId);
+                s7_rafId = requestAnimationFrame(s7_animate);
+            }
+            function s7_moveDrag(x) {
+                if (!s7_dragging) return;
+                s7_offset = s7_dragOffset + (s7_dragStartX - x) / (s7_cardWidth() * S7_GAP_FACTOR);
+                s7_render(s7_offset);
+            }
+            function s7_endDrag(x) {
+                if (!s7_dragging) return;
+                s7_dragging = false;
+                s7_track.classList.remove('grabbing');
+                const raw = s7_dragOffset + (s7_dragStartX - x) / (s7_cardWidth() * S7_GAP_FACTOR);
+                s7_goTo(Math.round(raw));
+            }
+
+            s7_track.addEventListener('mousedown', e => { e.preventDefault(); s7_startDrag(e.clientX); });
+            window.addEventListener('mousemove', e => s7_moveDrag(e.clientX));
+            window.addEventListener('mouseup', e => s7_endDrag(e.clientX));
+            s7_track.addEventListener('touchstart', e => s7_startDrag(e.touches[0].clientX), { passive: true });
+            s7_track.addEventListener('touchmove', e => s7_moveDrag(e.touches[0].clientX), { passive: true });
+            s7_track.addEventListener('touchend', e => s7_endDrag(e.changedTouches[0].clientX), { passive: true });
+
+            let s7_autoPlay = setInterval(() => s7_goTo(s7_currentIndex + 1), 3500);
+            s7_track.addEventListener('mouseenter', () => clearInterval(s7_autoPlay));
+            s7_track.addEventListener('mouseleave', () => {
+                s7_autoPlay = setInterval(() => { s7_target = Math.round(s7_target) + 1; }, 3500);
+            });
+
+            s7_animate();
+            window.addEventListener('resize', () => s7_render(s7_offset));
+
+
+            /* ============ SECTION 8 SCRIPTS ============ */
+
+            document.querySelectorAll('.s8__card').forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const rotateY = ((x / rect.width) - 0.5) * 10;
+                    const rotateX = -((y / rect.height) - 0.5) * 10;
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-12px)`;
+                });
+                card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+            });
+
+
+            /* ============ SECTION 9 SCRIPTS ============ */
+
+            document.querySelectorAll('.s9__who-card').forEach(card => {
+                card.addEventListener('mousemove', e => {
+                    const r = card.getBoundingClientRect();
+                    const rY = ((e.clientX - r.left) / r.width - 0.5) * 12;
+                    const rX = -((e.clientY - r.top) / r.height - 0.5) * 12;
+                    card.style.transform = `perspective(900px) rotateX(${rX}deg) rotateY(${rY}deg) translateY(-8px) scale(1.01)`;
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.transition = 'transform .5s cubic-bezier(.22,.68,0,1.1)';
+                    card.style.transform = '';
+                    setTimeout(() => card.style.transition = '', 500);
+                });
+                card.addEventListener('mouseenter', () => { card.style.transition = 'none'; });
+            });
+
+            const s9_obs = new IntersectionObserver(entries => {
+                entries.forEach(e => { if (e.isIntersecting) e.target.style.animationPlayState = 'running'; });
+            }, { threshold: 0.15 });
+
+            document.querySelectorAll('.s9__who-card').forEach(c => {
+                c.style.animationPlayState = 'paused';
+                s9_obs.observe(c);
+            });
+
+
+            /* ============ SECTION 10 SCRIPTS ============ */
+
+            const grid = document.querySelector(".outcome-grid");
+            const cards = document.querySelectorAll(".outcome-card");
+
+            function updateTimeline() {
+
+                const rect = grid.getBoundingClientRect();
+
+                const totalHeight =
+                    grid.offsetHeight;
+
+                let progress =
+                    ((window.innerHeight - rect.top)
+                        / totalHeight) * 100;
+
+                progress =
+                    Math.max(
+                        0,
+                        Math.min(progress, 100));
+
+                grid.style.setProperty(
+                    "--progress",
+                    progress + "%"
+                );
+
+                cards.forEach(card => {
+
+                    const cardTop =
+                        card.getBoundingClientRect().top;
+
+                    if (cardTop <
+                        window.innerHeight * 0.65) {
+
+                        card.classList.add("active");
+
+                    } else {
+
+                        card.classList.remove("active");
+                    }
+                });
+            }
+
+            window.addEventListener(
+                "scroll",
+                updateTimeline);
+
+            window.addEventListener(
+                "load",
+                updateTimeline);
+
+            /* ============ SECTION 12 SCRIPTS ============ */
+
+            const s12_faqItems = document.querySelectorAll('.faq-item');
+            s12_faqItems.forEach(item => {
+                item.addEventListener('mouseenter', () => {
+                    s12_faqItems.forEach(i => i.classList.remove('active'));
+                    item.classList.add('active');
+                });
+            });
+
+            const s12_reveals = document.querySelectorAll('.s12__reveal');
+            const s12_observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('show'); });
+            }, { threshold: .12 });
+            s12_reveals.forEach(el => s12_observer.observe(el));
+
+            const s12_glow = document.querySelector('.faq-glow');
+            document.addEventListener('mousemove', e => {
+                const x = (e.clientX / window.innerWidth - .5) * 35;
+                const y = (e.clientY / window.innerHeight - .5) * 35;
+                s12_glow.style.transform = `translateX(calc(-50% + ${x}px)) translateY(${y}px)`;
+            });
+
+        </script>
+        <script src="script.js"></script>
+    </body>
+
+</html>

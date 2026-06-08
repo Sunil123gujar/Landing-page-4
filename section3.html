@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Section 3 — Cinematic Lens Snap Edition</title>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap"
+            rel="stylesheet">
+
+        <style>
+            /* INTEGRATED CUSTOM THEME & RESET */
+            *,
+            *::before,
+            *::after {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            :root {
+                --brand: #ecbc0e;
+                --brand2: #ff8c00;
+                --gold: #ffd700;
+                --dark: #0a0a06;
+                --card-dark: #0e0e0a;
+                --card-premium: #13130d;
+                --fluid-curve: cubic-bezier(0.16, 1, 0.3, 1);
+                --spring-curve: cubic-bezier(0.34, 1.56, 0.64, 1);
+            }
+
+            html,
+            body {
+                width: 100%;
+                min-height: 100vh;
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                position: relative;
+                background:
+                    radial-gradient(circle at 15% 20%, rgba(255, 215, 0, 0.14), transparent 18%),
+                    radial-gradient(circle at 85% 15%, rgba(255, 140, 0, 0.1), transparent 20%),
+                    radial-gradient(circle at center, rgba(255, 200, 0, 0.05), transparent 40%),
+                    linear-gradient(135deg, #000000 0%, #080808 25%, #161003 50%, #2a1a00 75%, #000000 100%);
+                background-attachment: fixed;
+                background-size: cover;
+                font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+                color: #ffffff;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                padding: 2.5rem 1.5rem;
+                gap: 3.5rem;
+                overflow-x: hidden;
+                overflow-y: auto;
+                -webkit-font-smoothing: antialiased;
+                user-select: none;
+            }
+
+            @media (min-width: 768px) {
+                body {
+                    padding: 4rem;
+                }
+            }
+
+            /* Technical Mesh Grid */
+            .premium-grid {
+                position: absolute;
+                inset: 0;
+                background-size: 50px 50px;
+                background-image: linear-gradient(to right, rgba(255, 255, 255, 0.012) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(255, 255, 255, 0.012) 1px, transparent 1px);
+                mask-image: radial-gradient(circle at 50% 50%, black, transparent 80%);
+                -webkit-mask-image: radial-gradient(circle at 50% 50%, black, transparent 80%);
+                z-index: 0;
+                pointer-events: none;
+            }
+
+            /* ================= MAIN HEADER (CINEMATIC LENS SNAP) ================= */
+            .main-header {
+                width: 100%;
+                max-width: 80rem;
+                margin: 0 auto;
+                z-index: 10;
+                text-align: center;
+            }
+
+            .huge-title {
+                font-size: 2.2rem;
+                font-weight: 900;
+                letter-spacing: -0.04em;
+                text-transform: uppercase;
+                line-height: 1.35;
+                /* Adjusted for better 3-line breathing room */
+                color: #ffffff;
+                max-width: 75rem;
+                margin: 0 auto;
+            }
+
+            /* BESPOKE LENS REVEAL ARCHITECTURE */
+            .word-reveal {
+                display: inline-block;
+                opacity: 0;
+                transform: scale(1.25) translateY(8px);
+                filter: blur(25px);
+                letter-spacing: 0.08em;
+                transition: transform 1.4s var(--fluid-curve),
+                    opacity 1.4s var(--fluid-curve),
+                    filter 1.1s var(--fluid-curve),
+                    letter-spacing 1.3s var(--fluid-curve);
+                will-change: transform, opacity, filter, letter-spacing;
+                margin-right: 0.22em;
+            }
+
+            .word-reveal.revealed {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+                filter: blur(0);
+                letter-spacing: -0.04em;
+            }
+
+            .huge-title .thin-contrast {
+                font-weight: 300;
+                color: rgba(255, 255, 255, 0.75);
+                letter-spacing: -0.02em;
+            }
+
+            .gradient-text {
+                background: linear-gradient(90deg, #ffd700, var(--brand2));
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                font-weight: 900;
+                display: inline-block;
+            }
+
+            @media (min-width: 768px) {
+                .huge-title {
+                    font-size: 3.8rem;
+                    line-height: 1.2;
+                }
+            }
+
+            @media (min-width: 1024px) {
+                .huge-title {
+                    font-size: 4.8rem;
+                    line-height: 1.15;
+                }
+            }
+
+            /* ================= LAYOUT MATRIX & CARDS ================= */
+            .content-matrix {
+                width: 100%;
+                max-width: 68rem;
+                margin: 0 auto;
+                display: grid;
+                grid-template-columns: 1fr;
+                gap: 3rem;
+                z-index: 10;
+                position: relative;
+            }
+
+            @media (min-width: 768px) {
+                .content-matrix {
+                    grid-template-columns: 1fr 1fr;
+                }
+
+                .content-matrix::before {
+                    content: '';
+                    position: absolute;
+                    left: 50%;
+                    top: 50%;
+                    transform: translate(-50%, -50%);
+                    width: 1px;
+                    height: 80%;
+                    background: rgba(255, 255, 255, 0.05);
+                }
+            }
+
+            .column-block {
+                display: flex;
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .column-meta {
+                padding-left: 0.25rem;
+                margin-bottom: 0.5rem;
+            }
+
+            .meta-tag {
+                font-size: 11px;
+                font-weight: 700;
+                letter-spacing: 0.2em;
+                text-transform: uppercase;
+                color: rgba(255, 255, 255, 0.25);
+                display: block;
+            }
+
+            .meta-tag.premium-label {
+                color: var(--brand2);
+                text-shadow: 0 0 10px rgba(255, 140, 0, 0.2);
+            }
+
+            .column-subtitle {
+                font-size: 1.25rem;
+                font-weight: 500;
+                color: rgba(255, 255, 255, 0.5);
+                margin-top: 0.25rem;
+            }
+
+            .column-block:last-child .column-subtitle {
+                color: rgba(255, 255, 255, 0.85);
+            }
+
+            .tech-card {
+                padding: 1.25rem 1.5rem;
+                border-radius: 0.75rem;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                position: relative;
+                cursor: pointer;
+                min-height: 4.8rem;
+                transition: transform 0.4s var(--fluid-curve),
+                    background-color 0.4s var(--fluid-curve),
+                    border-color 0.4s var(--fluid-curve),
+                    box-shadow 0.4s var(--fluid-curve);
+            }
+
+            .card-left-flex {
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+            }
+
+            .arrow-icon {
+                width: 16px;
+                height: 16px;
+                flex-shrink: 0;
+                transition: stroke 0.4s var(--fluid-curve), transform 0.4s var(--spring-curve);
+            }
+
+            .tech-card.left-card-style {
+                background: var(--card-dark);
+                border: 1px solid rgba(255, 255, 255, 0.03);
+                border-left: 4px solid rgba(255, 255, 255, 0.05);
+            }
+
+            .tech-card.left-card-style .card-text {
+                font-size: 1.05rem;
+                font-weight: 400;
+                color: rgba(255, 255, 255, 0.45);
+                transition: color 0.3s ease;
+            }
+
+            .tech-card.left-card-style .card-num {
+                font-family: monospace;
+                font-size: 12px;
+                color: rgba(255, 255, 255, 0.2);
+            }
+
+            .tech-card.left-card-style .arrow-icon {
+                stroke: rgba(255, 255, 255, 0.1);
+            }
+
+            .tech-card.right-premium-style {
+                background: var(--card-premium);
+                border: 1px solid rgba(255, 255, 255, 0.07);
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            }
+
+            .tech-card.right-premium-style .card-text {
+                font-size: 1.05rem;
+                font-weight: 600;
+                color: rgba(255, 255, 255, 0.95);
+            }
+
+            .tech-card.right-premium-style.border-brand {
+                border-left: 4px solid var(--brand);
+            }
+
+            .tech-card.right-premium-style.border-brand2 {
+                border-left: 4px solid var(--brand2);
+            }
+
+            .tech-card.right-premium-style.border-gold {
+                border-left: 4px solid var(--gold);
+            }
+
+            .status-dot {
+                width: 7px;
+                height: 7px;
+                border-radius: 50%;
+                flex-shrink: 0;
+                transition: transform 0.3s var(--spring-curve);
+            }
+
+            .dot-brand {
+                background: var(--brand);
+            }
+
+            .dot-brand2 {
+                background: var(--brand2);
+            }
+
+            .dot-gold {
+                background: var(--gold);
+            }
+
+            .tech-card.right-premium-style .arrow-icon {
+                stroke: rgba(255, 255, 255, 0.4);
+            }
+
+            /* HOVER MATRIX UPGRADES */
+            .tech-card.left-card-style:hover {
+                background: #12120d;
+                border-color: rgba(255, 255, 255, 0.1);
+            }
+
+            .tech-card.left-card-style:hover .card-text {
+                color: rgba(255, 255, 255, 0.85);
+            }
+
+            .tech-card.left-card-style:hover .arrow-icon {
+                transform: translateX(3px);
+                stroke: rgba(255, 255, 255, 0.4);
+            }
+
+            .tech-card.right-premium-style:hover {
+                background: #181811;
+                border-color: rgba(255, 215, 0, 0.4);
+                transform: translateX(5px);
+                box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), 0 0 20px rgba(255, 215, 0, 0.03);
+            }
+
+            .tech-card.right-premium-style:hover .arrow-icon {
+                stroke: var(--brand);
+                transform: translateX(4px) scale(1.1);
+            }
+
+            .tech-card.right-premium-style:hover .status-dot {
+                transform: scale(1.6);
+            }
+
+            /* CTA ENROLL BUTTON */
+            .cta-wrapper {
+                width: 100%;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                z-index: 10;
+                margin: 1rem 0;
+            }
+
+            .enroll-btn {
+                background: linear-gradient(135deg, var(--brand) 0%, var(--brand2) 100%);
+                color: #000000;
+                font-family: 'Plus Jakarta Sans', sans-serif;
+                font-size: 1rem;
+                font-weight: 800;
+                text-transform: uppercase;
+                letter-spacing: 0.15em;
+                padding: 1.25rem 3.5rem;
+                border: none;
+                border-radius: 50px;
+                cursor: pointer;
+                position: relative;
+                box-shadow: 0 10px 30px rgba(255, 140, 0, 0.3), 0 0 40px rgba(236, 188, 14, 0.1);
+                transition: all 0.4s var(--fluid-curve);
+            }
+
+            .enroll-btn::before {
+                content: '';
+                position: absolute;
+                inset: 0;
+                border-radius: 50px;
+                padding: 2px;
+                background: linear-gradient(to bottom, rgba(255, 255, 255, 0.4), transparent);
+                -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+                mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+                -webkit-mask-composite: xor;
+                mask-composite: exclude;
+                pointer-events: none;
+            }
+
+            .enroll-btn:hover {
+                transform: scale(1.04) translateY(-2px);
+                box-shadow: 0 18px 35px rgba(255, 140, 0, 0.45), 0 0 50px rgba(236, 188, 14, 0.25);
+                letter-spacing: 0.18em;
+            }
+
+            .enroll-btn:active {
+                transform: scale(0.98);
+            }
+
+            /* FOOTER BRANDING */
+            .main-footer {
+                width: 100%;
+                text-align: center;
+                z-index: 10;
+                margin-top: auto;
+            }
+
+            .footer-tag {
+                font-size: 10px;
+                font-weight: 700;
+                letter-spacing: 0.3em;
+                text-transform: uppercase;
+                color: rgba(255, 255, 255, 0.2);
+                margin-bottom: 0.5rem;
+            }
+
+            .footer-title {
+                font-size: 2.5rem;
+                font-weight: 900;
+                text-transform: uppercase;
+                letter-spacing: -0.04em;
+                display: inline-block;
+                background: linear-gradient(90deg, #ecbc0e 0%, #ffd700 25%, #ffffff 50%, #ffd700 75%, #ff8c00 100%);
+                background-size: 200% auto;
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                animation: metallicGoldSweep 4s linear infinite;
+            }
+
+            @keyframes metallicGoldSweep {
+                0% {
+                    background-position: 0% center;
+                }
+
+                100% {
+                    background-position: -200% center;
+                }
+            }
+
+            @media (min-width: 768px) {
+                .footer-title {
+                    font-size: 4.5rem;
+                }
+            }
+
+            /* SEQUENTIAL STRUCTURAL TIMELINE CASCADE */
+            .animate-drop {
+                opacity: 0;
+                transform: translateY(30px);
+                filter: blur(10px);
+                transition: opacity 1s var(--fluid-curve),
+                    transform 1s var(--fluid-curve),
+                    filter 0.8s var(--fluid-curve);
+                will-change: transform, opacity, filter;
+            }
+
+            .animate-drop.visible {
+                opacity: 1;
+                transform: translateY(0);
+                filter: blur(0);
+            }
+
+
+            /* Responsive Updates for Section 3 */
+            @media (max-width: 768px) {
+                body {
+                    padding: 2rem 1rem;
+                    gap: 2rem;
+                }
+
+                .huge-title {
+                    font-size: clamp(1.8rem, 7vw, 2.5rem) !important;
+                    line-height: 1.2;
+                }
+
+                .content-matrix {
+                    grid-template-columns: 1fr;
+                    /* Mobile par 1 column */
+                    gap: 2rem;
+                }
+
+                .content-matrix::before {
+                    display: none;
+                    /* Mobile par center line hata di */
+                }
+
+                .tech-card {
+                    min-height: 4rem;
+                    padding: 1rem;
+                }
+
+                .footer-title {
+                    font-size: clamp(2rem, 10vw, 3rem) !important;
+                }
+
+                .enroll-btn {
+                    width: 100%;
+                    padding: 1rem;
+                }
+            }
+        </style>
+    </head>
+
+    <body>
+
+        <div class="premium-grid"></div>
+
+        <!-- 1. HIGH-CONTRAST HEADER (CINEMATIC LENS FOCUS) -->
+        <header class="main-header" id="trigger-anchor">
+            <h1 class="huge-title">
+                <span class="thin-contrast">
+                    <span class="word-reveal">Knowing</span>
+                    <span class="word-reveal">Tools</span>
+                    <span class="word-reveal">Doesn’t</span>
+                    <span class="word-reveal">Mean</span>
+                </span>
+                <br />
+                <span class="word-reveal">You</span>
+                <span class="word-reveal">Understand</span>
+                <br /> <!-- Shifting 'Marketing.' cleanly to the third baseline -->
+                <span class="word-reveal gradient-text">Marketing.</span>
+            </h1>
+        </header>
+
+        <!-- CONTENT STRUCTURE MATRIX -->
+        <main class="content-matrix">
+
+            <div class="column-block">
+                <div class="column-meta animate-drop">
+                    <span class="meta-tag">// Phase 01</span>
+                    <h3 class="column-subtitle">What you are trained to do:</h3>
+                </div>
+
+                <div class="tech-card left-card-style animate-drop">
+                    <div class="card-left-flex">
+                        <span class="card-num">01 /</span>
+                        <p class="card-text">You can learn platforms.</p>
+                    </div>
+                    <svg class="arrow-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                    </svg>
+                </div>
+
+                <div class="tech-card left-card-style animate-drop">
+                    <div class="card-left-flex">
+                        <span class="card-num">02 /</span>
+                        <p class="card-text">You can watch tutorials.</p>
+                    </div>
+                    <svg class="arrow-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                    </svg>
+                </div>
+
+                <div class="tech-card left-card-style animate-drop">
+                    <div class="card-left-flex">
+                        <span class="card-num">03 /</span>
+                        <p class="card-text">You can follow strategies.</p>
+                    </div>
+                    <svg class="arrow-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                    </svg>
+                </div>
+            </div>
+
+            <div class="column-block">
+                <div class="column-meta animate-drop">
+                    <span class="meta-tag premium-label">// Phase 02 (The Core)</span>
+                    <h3 class="column-subtitle">But without understanding:</h3>
+                </div>
+
+                <div class="tech-card right-premium-style border-brand animate-drop">
+                    <div class="card-left-flex">
+                        <div class="status-dot dot-brand"></div>
+                        <p class="card-text">Why something works</p>
+                    </div>
+                    <svg class="arrow-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                    </svg>
+                </div>
+
+                <div class="tech-card right-premium-style border-brand2 animate-drop">
+                    <div class="card-left-flex">
+                        <div class="status-dot dot-brand2"></div>
+                        <p class="card-text">When to use it</p>
+                    </div>
+                    <svg class="arrow-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                    </svg>
+                </div>
+
+                <div class="tech-card right-premium-style border-gold animate-drop">
+                    <div class="card-left-flex">
+                        <div class="status-dot dot-gold"></div>
+                        <p class="card-text">How it connects to the bigger picture</p>
+                    </div>
+                    <svg class="arrow-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                    </svg>
+                </div>
+            </div>
+
+        </main>
+
+        <footer class="main-footer animate-drop">
+            <p class="footer-tag">The Critical Failure</p>
+            <h2 class="footer-title">You Stay Stuck.</h2>
+        </footer>
+
+        <div class="cta-wrapper animate-drop">
+            <button class="enroll-btn">Enroll Now</button>
+        </div>
+
+        <!-- STABLE INTERSECTION CHRONO ENGINE -->
+        <script>
+            document.addEventListener("DOMContentLoaded", () => {
+                const words = document.querySelectorAll(".word-reveal");
+                const lowerLayoutElements = document.querySelectorAll(".animate-drop");
+                const anchor = document.getElementById("trigger-anchor");
+
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            executePremiumSequence();
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.15 });
+
+                observer.observe(anchor);
+
+                function executePremiumSequence() {
+                    // STEP 1: Lens focus snap cascade (90ms spacing interval)
+                    words.forEach((word, index) => {
+                        setTimeout(() => {
+                            word.classList.add("revealed");
+                        }, index * 90);
+                    });
+
+                    const targetTimelineStart = (words.length * 90) + 100;
+
+                    // STEP 2: Cards and grid fading up after text locks into focus
+                    setTimeout(() => {
+                        lowerLayoutElements.forEach((element, index) => {
+                            setTimeout(() => {
+                                element.classList.add("visible");
+                            }, index * 120);
+                        });
+                    }, targetTimelineStart);
+                }
+            });
+        </script>
+
+    </body>
+
+</html>

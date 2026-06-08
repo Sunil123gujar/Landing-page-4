@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Section 6 - Premium Interactive Curriculum</title>
+
+        <link
+            href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@600;700&family=DM+Mono:wght@300;400&display=swap"
+            rel="stylesheet">
+
+        <style>
+            :root {
+                /* Core Gold Palette */
+                --gold-main: #ffd700;
+                --gold-dark: #ffaa00;
+                --gold-glow: rgba(255, 215, 0, 0.15);
+                --gold: #c9a84c;
+                --gold-light: #ffe17d;
+
+                /* Backgrounds & Surfaces */
+                --bg-deep: #030303;
+                --surface: rgba(255, 255, 255, 0.025);
+                --surface-hover: rgba(255, 255, 255, 0.05);
+
+                /* Borders & Muted Text */
+                --border: rgba(255, 215, 0, 0.1);
+                --border-hover: rgba(255, 215, 0, 0.3);
+                --muted: rgba(255, 255, 255, 0.4);
+
+                /* Skill Accent Colors */
+                --accent-blue: #4b8fff;
+                --accent-green: #3ecf8e;
+                --accent-rose: #f06292;
+                --accent-violet: #9b7dff;
+                --accent-amber: #ffa040;
+
+                /* Easing */
+                --cb-premium: cubic-bezier(0.16, 1, 0.3, 1);
+            }
+
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+                font-family: 'Plus Jakarta Sans', sans-serif;
+            }
+
+            html {
+                scroll-behavior: smooth;
+                background-color: var(--bg-deep);
+            }
+
+            body {
+                background:
+                    radial-gradient(circle at 10% 10%, rgba(255, 215, 0, 0.1), transparent 40%),
+                    radial-gradient(circle at 90% 90%, rgba(255, 170, 0, 0.05), transparent 45%),
+                    linear-gradient(135deg, #030303, #0a0906, #12100a, #030303);
+                color: #ffffff;
+                overflow-x: hidden;
+                -webkit-font-smoothing: antialiased;
+            }
+
+            /* Premium Minimal Grid Overlay */
+            .curriculum-section {
+                position: relative;
+                padding: 130px 8% 130px 8%;
+                min-height: 100vh;
+                overflow: hidden;
+                display: flex;
+                flex-direction: column;
+            }
+
+            .curriculum-section::after {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background-image:
+                    linear-gradient(rgba(255, 215, 0, 0.01) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(255, 215, 0, 0.01) 1px, transparent 1px);
+                background-size: 50px 50px;
+                pointer-events: none;
+                z-index: 1;
+            }
+
+            /* Container Frames */
+            .header-container {
+                position: relative;
+                z-index: 2;
+                max-width: 950px;
+                margin-bottom: 80px;
+                opacity: 0;
+                transform: translateY(50px);
+                transition: transform 1.2s var(--cb-premium), opacity 1.2s var(--cb-premium);
+            }
+
+            .header-container.show {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+
+
+            @keyframes breath {
+
+                0%,
+                100% {
+                    transform: scale(1);
+                    opacity: 0.4;
+                }
+
+                50% {
+                    transform: scale(1.3);
+                    opacity: 1;
+                }
+            }
+
+            /* Kinetic Scroll Typography */
+            .heading {
+                font-size: clamp(2.8rem, 6vw, 5.2rem);
+                font-weight: 900;
+                line-height: 1.08;
+                letter-spacing: -0.03em;
+                margin-bottom: 28px;
+                perspective: 1000px;
+            }
+
+            .word-wrap {
+                display: inline-block;
+                overflow: hidden;
+                vertical-align: top;
+                margin-right: 0.2ch;
+            }
+
+            .char {
+                display: inline-block;
+                color: transparent;
+                background: linear-gradient(180deg, #ffffff 40%, rgba(255, 255, 255, 0.6));
+                background-clip: text;
+                -webkit-background-clip: text;
+                -webkit-text-stroke: 1px rgba(255, 255, 255, 0.08);
+                transform: translateY(102%) rotateX(-50deg);
+                transform-origin: bottom center;
+                opacity: 0;
+                will-change: transform, opacity;
+                transition: transform 0.8s var(--cb-premium), opacity 0.8s var(--cb-premium);
+            }
+
+            .gold-word .char {
+                background: linear-gradient(180deg, #fff6c4, #ffd443, #ffaa00);
+                background-clip: text;
+                -webkit-background-clip: text;
+                -webkit-text-stroke: 1px rgba(255, 215, 0, 0.1);
+                filter: drop-shadow(0 4px 15px rgba(255, 170, 0, 0.15));
+            }
+
+            /* Forward & Reverse state maps */
+            .header-container.show .char {
+                transform: translateY(0) rotateX(0deg);
+                opacity: 1;
+            }
+
+            .subtext {
+                max-width: 750px;
+                font-size: 1.1rem;
+                line-height: 1.8;
+                color: rgba(255, 255, 255, 0.55);
+            }
+
+            /* Curriculum Grid Layout */
+            .curriculum-grid {
+                position: relative;
+                z-index: 2;
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 32px;
+            }
+
+            /* Bidirectional Interactive Cards */
+            .card {
+                position: relative;
+                padding: 50px 38px;
+                border-radius: 32px;
+                background: linear-gradient(145deg, rgba(255, 215, 0, 0.02), rgba(255, 255, 255, 0.003));
+                border: 1px solid rgba(255, 215, 0, 0.08);
+                backdrop-filter: blur(24px);
+                -webkit-backdrop-filter: blur(24px);
+                overflow: hidden;
+
+                opacity: 0;
+                transform: translateY(80px) scale(0.96);
+                will-change: transform, opacity;
+                transition: transform 0.9s var(--cb-premium), border-color 0.5s ease, box-shadow 0.5s ease, opacity 0.9s var(--cb-premium);
+            }
+
+            .card.show {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+
+            /* Cursor Vector Light Shield */
+            .card::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background: radial-gradient(500px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 215, 0, 0.07), transparent 45%);
+                opacity: 0;
+                transition: opacity 0.4s ease;
+                pointer-events: none;
+                z-index: 1;
+            }
+
+            .card:hover::before {
+                opacity: 1;
+            }
+
+            .card:hover {
+                transform: translateY(-10px) scale(1.015);
+                border-color: rgba(255, 215, 0, 0.35);
+                box-shadow: 0 40px 80px rgba(0, 0, 0, 0.7), 0 0 40px rgba(255, 215, 0, 0.05);
+            }
+
+            /* Premium Icon Geometry */
+            .icon-wrapper {
+                position: relative;
+                width: 72px;
+                height: 72px;
+                margin-bottom: 30px;
+                z-index: 2;
+            }
+
+            .icon {
+                width: 100%;
+                height: 100%;
+                border-radius: 22px;
+                background: linear-gradient(135deg, #fffad9, #ffd700, #ff9900);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 28px;
+                color: #000000;
+                box-shadow: 0 12px 30px rgba(255, 179, 0, 0.15);
+                transition: transform 0.6s var(--cb-premium);
+            }
+
+            .card:hover .icon {
+                transform: rotate(-10deg) scale(1.08) translateY(-2px);
+            }
+
+            .card h3 {
+                font-size: 1.6rem;
+                font-weight: 800;
+                margin-bottom: 24px;
+                letter-spacing: -0.01em;
+                position: relative;
+                z-index: 2;
+            }
+
+            /* List Architecture with Bidirectional Stagger */
+            .list {
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+                position: relative;
+                z-index: 2;
+            }
+
+            .list-item {
+                display: flex;
+                align-items: center;
+                gap: 14px;
+                padding: 14px 18px;
+                border-radius: 16px;
+                background: rgba(255, 255, 255, 0.015);
+                border: 1px solid rgba(255, 255, 255, 0.03);
+                color: rgba(255, 255, 255, 0.65);
+                font-size: 0.96rem;
+                font-weight: 500;
+                will-change: transform, opacity;
+                transition: background 0.4s var(--cb-premium), border-color 0.4s var(--cb-premium), transform 0.5s var(--cb-premium), opacity 0.5s var(--cb-premium), color 0.3s ease;
+
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+
+            .list-item.show {
+                opacity: 1;
+                transform: translateX(0);
+            }
+
+            .list-item:hover {
+                background: rgba(255, 215, 0, 0.04);
+                border-color: rgba(255, 215, 0, 0.25);
+                color: #ffffff;
+                transform: translateX(6px);
+            }
+
+            .dot {
+                width: 6px;
+                height: 6px;
+                border-radius: 50%;
+                background: var(--gold-main);
+                box-shadow: 0 0 10px var(--gold-main);
+                transition: transform 0.3s ease;
+            }
+
+            .list-item:hover .dot {
+                transform: scale(1.4);
+            }
+
+            /* High-End Luxury Hybrid Button */
+            .bottom-cta {
+                margin-top: 40px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                position: relative;
+                z-index: 2;
+                height: 120px;
+            }
+
+            .btn-magnetic-container {
+                display: inline-block;
+                padding: 30px;
+            }
+
+            .btn {
+                position: relative;
+                padding: 22px 60px;
+                border: 1px solid rgba(255, 215, 0, 0.25);
+                border-radius: 100px;
+                font-size: 0.95rem;
+                font-weight: 800;
+                letter-spacing: 3px;
+                text-transform: uppercase;
+                color: #ffffff;
+                background: #080808;
+                cursor: pointer;
+                overflow: hidden;
+                box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
+                transition: box-shadow 0.5s var(--cb-premium), border-color 0.5s var(--cb-premium), color 0.4s ease;
+                will-change: transform;
+            }
+
+            .btn::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.12), transparent);
+                transform: translateX(-100%);
+                transition: transform 0.6s var(--cb-premium);
+            }
+
+            .btn::after {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(135deg, #fff6c8, var(--gold-main), var(--gold-dark));
+                z-index: -1;
+                opacity: 0;
+                transition: opacity 0.5s var(--cb-premium);
+            }
+
+            .btn:hover {
+                color: #000000;
+                border-color: transparent;
+                box-shadow: 0 25px 55px rgba(255, 215, 0, 0.35), 0 0 35px rgba(255, 215, 0, 0.15);
+            }
+
+            .btn:hover::before {
+                transform: translateX(100%);
+            }
+
+            .btn:hover::after {
+                opacity: 1;
+            }
+
+            /* Responsive System Mechanics */
+            @media(max-width:1200px) {
+                .curriculum-grid {
+                    grid-template-columns: repeat(2, 1fr);
+                    gap: 28px;
+                }
+            }
+
+            @media(max-width:768px) {
+                .curriculum-section {
+                    padding: 100px 5%;
+                }
+
+                .curriculum-grid {
+                    grid-template-columns: 1fr;
+                    gap: 24px;
+                }
+
+                .heading {
+                    font-size: 2.6rem;
+                }
+
+                .card {
+                    padding: 40px 28px;
+                }
+            }
+
+            /* ── Divider ── */
+            .divider {
+                position: relative;
+                z-index: 2;
+                display: flex;
+                align-items: center;
+                gap: 20px;
+                margin: 80px 0 48px;
+                font-size: 30px;
+                font-weight: 800;
+                letter-spacing: 4px;
+                text-transform: uppercase;
+                color: var(--gold-main);
+            }
+
+            .divider::before,
+            .divider::after {
+                content: '';
+                flex: 1;
+                height: 3px;
+                background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.15), transparent);
+            }
+
+            /* ── Self-Analysis Panel ── */
+            .analysis-section {
+                position: relative;
+                z-index: 2;
+                background: var(--surface);
+                border: 1px solid var(--border);
+                border-radius: 28px;
+                padding: 48px 44px;
+                margin-bottom: 48px;
+                overflow: hidden;
+                animation: fadeSlideUp 0.7s 0.4s ease both;
+                transition: border-color 0.4s ease, box-shadow 0.4s ease;
+            }
+
+            .analysis-section:hover {
+                border-color: rgba(255, 215, 0, 0.18);
+                box-shadow: 0 32px 80px rgba(0, 0, 0, 0.5), 0 0 60px rgba(255, 215, 0, 0.04);
+            }
+
+            .analysis-section::before {
+                content: '';
+                position: absolute;
+                inset: 0;
+                background: radial-gradient(ellipse 70% 90% at 100% 50%, rgba(201, 168, 76, 0.07) 0%, transparent 65%);
+                pointer-events: none;
+            }
+
+            .analysis-section::after {
+                content: '';
+                position: absolute;
+                top: -1px;
+                left: 15%;
+                width: 35%;
+                height: 1px;
+                background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.4), transparent);
+                pointer-events: none;
+            }
+
+            @keyframes fadeSlideUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(24px);
+                }
+
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            .analysis-header {
+                display: flex;
+                align-items: flex-start;
+                justify-content: space-between;
+                margin-bottom: 40px;
+                flex-wrap: wrap;
+                gap: 20px;
+            }
+
+            .analysis-title {
+                font-family: 'Playfair Display', serif;
+                font-size: 28px;
+                font-weight: 700;
+                line-height: 1.2;
+                color: #fff;
+                letter-spacing: -0.02em;
+            }
+
+            .analysis-title span {
+                color: var(--gold-light);
+                font-style: italic;
+            }
+
+            .analysis-desc {
+                color: var(--muted);
+                font-size: 13.5px;
+                margin-top: 8px;
+                font-weight: 400;
+                line-height: 1.6;
+            }
+
+            /* ── Ghost Button (Analyze Me) ── */
+            .btn-ghost {
+                position: relative;
+                display: inline-flex;
+                align-items: center;
+                gap: 10px;
+                padding: 14px 32px;
+                border: 1px solid var(--border-hover);
+                border-radius: 100px;
+                background: rgba(255, 215, 0, 0.04);
+                color: var(--gold-light);
+                font-size: 0.82rem;
+                font-weight: 700;
+                letter-spacing: 2.5px;
+                text-transform: uppercase;
+                cursor: pointer;
+                overflow: hidden;
+                transition: background 0.35s ease, border-color 0.35s ease, color 0.35s ease, box-shadow 0.35s ease, transform 0.25s var(--cb-premium);
+                white-space: nowrap;
+            }
+
+            .btn-ghost::before {
+                content: '';
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(135deg, rgba(255, 215, 0, 0.12), transparent);
+                opacity: 0;
+                transition: opacity 0.35s ease;
+            }
+
+            .btn-ghost:hover {
+                background: rgba(255, 215, 0, 0.1);
+                border-color: rgba(255, 215, 0, 0.6);
+                color: #fff;
+                box-shadow: 0 8px 30px rgba(255, 215, 0, 0.15), 0 0 20px rgba(255, 215, 0, 0.08);
+                transform: translateY(-2px);
+            }
+
+            .btn-ghost:hover::before {
+                opacity: 1;
+            }
+
+            .btn-ghost:active {
+                transform: translateY(0);
+            }
+
+            .btn-icon {
+                font-size: 1rem;
+            }
+
+            /* ── Skill Grid ── */
+            .skill-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+                gap: 20px;
+            }
+
+            .skill-item {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                padding: 20px 22px;
+                background: rgba(255, 255, 255, 0.02);
+                border: 1px solid rgba(255, 255, 255, 0.05);
+                border-radius: 16px;
+                transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s var(--cb-premium);
+            }
+
+            .skill-item:hover {
+                background: rgba(255, 255, 255, 0.04);
+                border-color: rgba(255, 215, 0, 0.15);
+                transform: translateY(-3px);
+            }
+
+            .skill-label {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                font-size: 13.5px;
+                font-weight: 600;
+                color: rgba(255, 255, 255, 0.8);
+            }
+
+            .skill-pct {
+                font-family: 'DM Mono', monospace;
+                font-size: 11px;
+                color: var(--gold-light);
+                padding: 3px 10px;
+                background: rgba(255, 215, 0, 0.07);
+                border: 1px solid rgba(255, 215, 0, 0.12);
+                border-radius: 100px;
+                transition: opacity 0.3s ease;
+                white-space: nowrap;
+            }
+
+            .skill-bar-track {
+                height: 4px;
+                background: rgba(255, 255, 255, 0.06);
+                border-radius: 100px;
+                overflow: hidden;
+            }
+
+            .skill-bar-fill {
+                height: 100%;
+                border-radius: 100px;
+                transform-origin: left;
+                transform: scaleX(0);
+                transition: transform 1s cubic-bezier(.22, .68, 0, 1.1);
+            }
+
+            .skill-bar-fill.animated {
+                transform: scaleX(1);
+            }
+
+            /* Per-skill accent colors */
+            .skill-item[data-skill="seo"] .skill-bar-fill {
+                background: linear-gradient(90deg, var(--accent-blue), #6fa8ff);
+            }
+
+            .skill-item[data-skill="ads"] .skill-bar-fill {
+                background: linear-gradient(90deg, var(--accent-green), #7ee8b5);
+            }
+
+            .skill-item[data-skill="social"] .skill-bar-fill {
+                background: linear-gradient(90deg, var(--accent-rose), #f9a0b5);
+            }
+
+            .skill-item[data-skill="copy"] .skill-bar-fill {
+                background: linear-gradient(90deg, var(--accent-violet), #c0abff);
+            }
+
+            .skill-item[data-skill="funnel"] .skill-bar-fill {
+                background: linear-gradient(90deg, var(--accent-amber), #ffd199);
+            }
+
+            .skill-item[data-skill="analytics"] .skill-bar-fill {
+                background: linear-gradient(90deg, var(--gold), var(--gold-light));
+            }
+
+            /* Skill dot accent (top left corner) */
+            .skill-item[data-skill="seo"] {
+                --skill-accent: var(--accent-blue);
+            }
+
+            .skill-item[data-skill="ads"] {
+                --skill-accent: var(--accent-green);
+            }
+
+            .skill-item[data-skill="social"] {
+                --skill-accent: var(--accent-rose);
+            }
+
+            .skill-item[data-skill="copy"] {
+                --skill-accent: var(--accent-violet);
+            }
+
+            .skill-item[data-skill="funnel"] {
+                --skill-accent: var(--accent-amber);
+            }
+
+            .skill-item[data-skill="analytics"] {
+                --skill-accent: var(--gold-light);
+            }
+
+            .skill-item::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 3px;
+                height: 40px;
+                border-radius: 0 2px 2px 0;
+                background: var(--skill-accent, transparent);
+                opacity: 0;
+                transition: opacity 0.3s ease;
+            }
+
+            .skill-item {
+                position: relative;
+            }
+
+            .skill-item:hover::before {
+                opacity: 0.6;
+            }
+
+            /* Rating Stars */
+            .rating-row {
+                display: flex;
+                gap: 6px;
+                margin-top: 2px;
+            }
+
+            .star {
+                cursor: pointer;
+                font-size: 16px;
+                color: rgba(255, 255, 255, 0.15);
+                transition: color 0.15s, transform 0.2s var(--cb-premium);
+                user-select: none;
+            }
+
+            .star.active {
+                color: var(--gold);
+                filter: drop-shadow(0 0 4px rgba(201, 168, 76, 0.5));
+            }
+
+            .star:hover {
+                transform: scale(1.25) translateY(-2px);
+            }
+
+            /* Analysis Result */
+            .analysis-result {
+                margin-top: 32px;
+                padding: 28px 30px;
+                background: rgba(255, 215, 0, 0.03);
+                border: 1px solid rgba(255, 215, 0, 0.15);
+                border-radius: 18px;
+                opacity: 0;
+                transform: translateY(12px);
+                pointer-events: none;
+                transition: opacity 0.5s var(--cb-premium), transform 0.5s var(--cb-premium);
+                position: relative;
+                overflow: hidden;
+            }
+
+            .analysis-result::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: 1px;
+                background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.4), transparent);
+            }
+
+            .analysis-result.visible {
+                opacity: 1;
+                transform: translateY(0);
+                pointer-events: auto;
+            }
+
+            .result-label {
+                font-size: 10px;
+                text-transform: uppercase;
+                letter-spacing: 3px;
+                color: var(--gold);
+                margin-bottom: 14px;
+                font-weight: 700;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .result-label::before {
+                content: '';
+                display: inline-block;
+                width: 18px;
+                height: 1px;
+                background: var(--gold);
+            }
+
+            .result-text {
+                font-size: 15px;
+                line-height: 1.75;
+                color: rgba(240, 237, 232, 0.85);
+                font-weight: 300;
+            }
+
+            .result-text strong {
+                color: var(--gold-light);
+                font-weight: 600;
+            }
+
+            /* Responsive: Analysis section */
+            @media (max-width: 768px) {
+                .analysis-section {
+                    padding: 32px 24px;
+                }
+
+                .analysis-title {
+                    font-size: 22px;
+                }
+
+                .skill-grid {
+                    grid-template-columns: 1fr;
+                }
+
+                .analysis-header {
+                    flex-direction: column;
+                    align-items: flex-start;
+                }
+            }
+        </style>
+    </head>
+
+    <body>
+
+        <section class="curriculum-section">
+
+            <div class="header-container" id="scroll-header">
+
+
+                <h1 class="heading" id="kinetic-title">
+                    Everything You’ll Learn Structured Properly
+                </h1>
+
+                <p class="subtext">
+                    Instead of random tutorials and confusing information,
+                    this curriculum is designed like a complete system —
+                    helping you understand digital marketing step-by-step
+                    from foundations to real execution.
+                </p>
+            </div>
+
+            <div class="curriculum-grid">
+
+                <div class="card">
+                    <div class="icon-wrapper">
+                        <div class="icon">🔍</div>
+                    </div>
+                    <h3>SEO</h3>
+                    <div class="list">
+                        <div class="list-item">
+                            <div class="dot"></div>How search works
+                        </div>
+                        <div class="list-item">
+                            <div class="dot"></div>Keyword basics
+                        </div>
+                        <div class="list-item">
+                            <div class="dot"></div>Ranking strategy
+                        </div>
+                        <div class="list-item">
+                            <div class="dot"></div>Content optimization
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="icon-wrapper">
+                        <div class="icon">📢</div>
+                    </div>
+                    <h3>Paid Ads</h3>
+                    <div class="list">
+                        <div class="list-item">
+                            <div class="dot"></div>Campaign structure
+                        </div>
+                        <div class="list-item">
+                            <div class="dot"></div>Audience targeting
+                        </div>
+                        <div class="list-item">
+                            <div class="dot"></div>Budget thinking
+                        </div>
+                        <div class="list-item">
+                            <div class="dot"></div>Testing & improvement
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="icon-wrapper">
+                        <div class="icon">📱</div>
+                    </div>
+                    <h3>Social Media</h3>
+                    <div class="list">
+                        <div class="list-item">
+                            <div class="dot"></div>Content planning
+                        </div>
+                        <div class="list-item">
+                            <div class="dot"></div>Short-form strategy
+                        </div>
+                        <div class="list-item">
+                            <div class="dot"></div>Engagement basics
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="icon-wrapper">
+                        <div class="icon">✍️</div>
+                    </div>
+                    <h3>Content & Copy</h3>
+                    <div class="list">
+                        <div class="list-item">
+                            <div class="dot"></div>Writing clearly
+                        </div>
+                        <div class="list-item">
+                            <div class="dot"></div>Hooks & attention
+                        </div>
+                        <div class="list-item">
+                            <div class="dot"></div>Conversion messaging
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="icon-wrapper">
+                        <div class="icon">🧩</div>
+                    </div>
+                    <h3>Funnels & Landing Pages</h3>
+                    <div class="list">
+                        <div class="list-item">
+                            <div class="dot"></div>Page structure
+                        </div>
+                        <div class="list-item">
+                            <div class="dot"></div>User journey
+                        </div>
+                        <div class="list-item">
+                            <div class="dot"></div>Lead generation
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="icon-wrapper">
+                        <div class="icon">📊</div>
+                    </div>
+                    <h3>Analytics</h3>
+                    <div class="list">
+                        <div class="list-item">
+                            <div class="dot"></div>Tracking performance
+                        </div>
+                        <div class="list-item">
+                            <div class="dot"></div>Understanding data
+                        </div>
+                        <div class="list-item">
+                            <div class="dot"></div>Improving results
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- Self Analysis -->
+            <div class="divider">Self-Analysis Tool</div>
+
+            <div class="analysis-section">
+                <div class="analysis-header">
+                    <div>
+                        <div class="analysis-title">Rate Your Current <span>Skill Level</span></div>
+                        <div class="analysis-desc">Be honest — this helps you know exactly where to focus first.</div>
+                    </div>
+                    <button class="btn btn-ghost" onclick="analyzeSkills()" style="white-space:nowrap">
+                        <span class="btn-icon">⚡</span> Analyze Me
+                    </button>
+                </div>
+
+                <div class="skill-grid" id="skillGrid">
+
+                    <div class="skill-item" data-skill="seo">
+                        <div class="skill-label">
+                            <span>🔍 SEO</span>
+                            <span class="skill-pct" id="pct-seo">—</span>
+                        </div>
+                        <div class="rating-row" data-key="seo">
+                            <span class="star" data-v="1">★</span><span class="star" data-v="2">★</span>
+                            <span class="star" data-v="3">★</span><span class="star" data-v="4">★</span>
+                            <span class="star" data-v="5">★</span>
+                        </div>
+                        <div class="skill-bar-track">
+                            <div class="skill-bar-fill" id="bar-seo"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item" data-skill="ads">
+                        <div class="skill-label">
+                            <span>📢 Paid Ads</span>
+                            <span class="skill-pct" id="pct-ads">—</span>
+                        </div>
+                        <div class="rating-row" data-key="ads">
+                            <span class="star" data-v="1">★</span><span class="star" data-v="2">★</span>
+                            <span class="star" data-v="3">★</span><span class="star" data-v="4">★</span>
+                            <span class="star" data-v="5">★</span>
+                        </div>
+                        <div class="skill-bar-track">
+                            <div class="skill-bar-fill" id="bar-ads"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item" data-skill="social">
+                        <div class="skill-label">
+                            <span>📲 Social Media</span>
+                            <span class="skill-pct" id="pct-social">—</span>
+                        </div>
+                        <div class="rating-row" data-key="social">
+                            <span class="star" data-v="1">★</span><span class="star" data-v="2">★</span>
+                            <span class="star" data-v="3">★</span><span class="star" data-v="4">★</span>
+                            <span class="star" data-v="5">★</span>
+                        </div>
+                        <div class="skill-bar-track">
+                            <div class="skill-bar-fill" id="bar-social"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item" data-skill="copy">
+                        <div class="skill-label">
+                            <span>✍️ Content & Copy</span>
+                            <span class="skill-pct" id="pct-copy">—</span>
+                        </div>
+                        <div class="rating-row" data-key="copy">
+                            <span class="star" data-v="1">★</span><span class="star" data-v="2">★</span>
+                            <span class="star" data-v="3">★</span><span class="star" data-v="4">★</span>
+                            <span class="star" data-v="5">★</span>
+                        </div>
+                        <div class="skill-bar-track">
+                            <div class="skill-bar-fill" id="bar-copy"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item" data-skill="funnel">
+                        <div class="skill-label">
+                            <span>🎯 Funnels</span>
+                            <span class="skill-pct" id="pct-funnel">—</span>
+                        </div>
+                        <div class="rating-row" data-key="funnel">
+                            <span class="star" data-v="1">★</span><span class="star" data-v="2">★</span>
+                            <span class="star" data-v="3">★</span><span class="star" data-v="4">★</span>
+                            <span class="star" data-v="5">★</span>
+                        </div>
+                        <div class="skill-bar-track">
+                            <div class="skill-bar-fill" id="bar-funnel"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item" data-skill="analytics">
+                        <div class="skill-label">
+                            <span>📊 Analytics</span>
+                            <span class="skill-pct" id="pct-analytics">—</span>
+                        </div>
+                        <div class="rating-row" data-key="analytics">
+                            <span class="star" data-v="1">★</span><span class="star" data-v="2">★</span>
+                            <span class="star" data-v="3">★</span><span class="star" data-v="4">★</span>
+                            <span class="star" data-v="5">★</span>
+                        </div>
+                        <div class="skill-bar-track">
+                            <div class="skill-bar-fill" id="bar-analytics"></div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="analysis-result" id="analysisResult">
+                    <div class="result-label">Your Personalized Learning Path</div>
+                    <div class="result-text" id="resultText"></div>
+                </div>
+            </div>
+
+            <div class="bottom-cta" id="magnetic-frame">
+                <div class="btn-magnetic-container">
+                    <button class="btn" id="luxury-btn">
+                        🚀 Enroll Now
+                    </button>
+                </div>
+            </div>
+
+        </section>
+
+        <script>
+            document.addEventListener("DOMContentLoaded", () => {
+
+                // 1. KINETIC TEXT ENGINE SETUP
+                const headingEl = document.getElementById('kinetic-title');
+                const goldWords = ["Structured", "Properly"];
+                const rawWords = headingEl.innerText.trim().split(" ");
+
+                headingEl.innerHTML = "";
+
+                rawWords.forEach((word) => {
+                    const wordSpan = document.createElement('span');
+                    wordSpan.classList.add('word-wrap');
+
+                    if (word === "Structured") {
+                        headingEl.appendChild(document.createElement('br'));
+                    }
+
+                    if (goldWords.includes(word)) {
+                        wordSpan.classList.add('gold-word');
+                    }
+
+                    word.split("").forEach((letter) => {
+                        const charSpan = document.createElement('span');
+                        charSpan.classList.add('char');
+                        charSpan.innerHTML = letter;
+                        wordSpan.appendChild(charSpan);
+                    });
+
+                    headingEl.appendChild(wordSpan);
+                    headingEl.appendChild(document.createTextNode(" "));
+                });
+
+                // Hardware Delay Maps for Characters
+                document.querySelectorAll('.char').forEach((char, index) => {
+                    char.style.transitionDelay = (index * 20) + "ms";
+                });
+
+                // 2. TRUE BIDIRECTIONAL SCROLL ENGINE (REVERSE MECHANICS)
+                const scrollHeader = document.getElementById('scroll-header');
+                const cards = document.querySelectorAll('.card');
+
+                const viewObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('show');
+
+                            // Inbound Animation Flow
+                            if (entry.target.classList.contains('card')) {
+                                const listItems = entry.target.querySelectorAll('.list-item');
+                                listItems.forEach((item, i) => {
+                                    setTimeout(() => {
+                                        if (entry.target.classList.contains('show')) {
+                                            item.classList.add('show');
+                                        }
+                                    }, 100 + (i * 60));
+                                });
+                            }
+                        } else {
+                            // Perfect Reverse Reset Flow on scroll out
+                            entry.target.classList.remove('show');
+                            if (entry.target.classList.contains('card')) {
+                                entry.target.querySelectorAll('.list-item').forEach(item => {
+                                    item.classList.remove('show');
+                                });
+                            }
+                        }
+                    });
+                }, {
+                    threshold: 0.1,
+                    rootMargin: "0px 0px -8% 0px"
+                });
+
+                viewObserver.observe(scrollHeader);
+                cards.forEach(card => viewObserver.observe(card));
+
+                // 3. DESKTOP SPOTLIGHT SHIMMER EFFECT
+                cards.forEach(card => {
+                    card.addEventListener('mousemove', (e) => {
+                        const bounds = card.getBoundingClientRect();
+                        card.style.setProperty('--mx', (e.clientX - bounds.left) + "px");
+                        card.style.setProperty('--my', (e.clientY - bounds.top) + "px");
+                    });
+                });
+
+                // 4. ELITE MAGNETIC CTA LOGIC
+                const magneticFrame = document.getElementById('magnetic-frame');
+                const luxuryBtn = document.getElementById('luxury-btn');
+
+                magneticFrame.addEventListener('mousemove', (e) => {
+                    const btnBox = luxuryBtn.getBoundingClientRect();
+                    const x = e.clientX - (btnBox.left + btnBox.width / 2);
+                    const y = e.clientY - (btnBox.top + btnBox.height / 2);
+
+                    luxuryBtn.style.transform = "translate(" + (x * 0.35) + "px, " + (y * 0.35) + "px)";
+                    luxuryBtn.style.transition = 'transform 0.1s cubic-bezier(0.25, 1, 0.5, 1)';
+                });
+
+                magneticFrame.addEventListener('mouseleave', () => {
+                    luxuryBtn.style.transform = 'translate(0px, 0px)';
+                    luxuryBtn.style.transition = 'transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+                });
+            });
+
+
+            /* ── Star Ratings ── */
+            const ratings = { seo: 0, ads: 0, social: 0, copy: 0, funnel: 0, analytics: 0 };
+            const labels = { seo: 'SEO', ads: 'Paid Ads', social: 'Social Media', copy: 'Content & Copy', funnel: 'Funnels', analytics: 'Analytics' };
+
+            document.querySelectorAll('.rating-row').forEach(row => {
+                const key = row.dataset.key;
+                const stars = row.querySelectorAll('.star');
+                stars.forEach(star => {
+                    star.addEventListener('click', () => {
+                        const val = parseInt(star.dataset.v);
+                        ratings[key] = val;
+                        stars.forEach(s => s.classList.toggle('active', parseInt(s.dataset.v) <= val));
+                        const pct = (val / 5) * 100;
+                        document.getElementById('pct-' + key).textContent = ['Beginner', 'Elementary', 'Intermediate', 'Advanced', 'Expert'][val - 1];
+                        const bar = document.getElementById('bar-' + key);
+                        bar.style.transition = 'none';
+                        bar.style.transform = 'scaleX(0)';
+                        bar.classList.remove('animated');
+                        requestAnimationFrame(() => requestAnimationFrame(() => {
+                            bar.style.transition = '';
+                            bar.style.transform = `scaleX(${pct / 100})`;
+                            bar.classList.add('animated');
+                        }));
+                    });
+                    star.addEventListener('mouseenter', () => {
+                        const hv = parseInt(star.dataset.v);
+                        stars.forEach(s => {
+                            const sv = parseInt(s.dataset.v);
+                            s.style.color = sv <= hv ? 'rgba(201,168,76,0.6)' : '';
+                        });
+                    });
+                    row.addEventListener('mouseleave', () => {
+                        stars.forEach(s => { s.style.color = ''; });
+                    });
+                });
+            });
+
+            /* ── Analyze ── */
+            function showToast(msg) {
+                let toast = document.getElementById('skill-toast');
+                if (!toast) {
+                    toast = document.createElement('div');
+                    toast.id = 'skill-toast';
+                    toast.style.cssText = 'position:fixed;bottom:32px;left:50%;transform:translateX(-50%) translateY(20px);background:#1a1400;border:1px solid rgba(255,215,0,0.3);color:#ffe17d;padding:14px 28px;border-radius:100px;font-size:13px;font-weight:600;letter-spacing:1px;opacity:0;transition:all 0.4s cubic-bezier(0.16,1,0.3,1);z-index:9999;pointer-events:none;white-space:nowrap;';
+                    document.body.appendChild(toast);
+                }
+                toast.textContent = msg;
+                requestAnimationFrame(() => {
+                    toast.style.opacity = '1';
+                    toast.style.transform = 'translateX(-50%) translateY(0)';
+                });
+                clearTimeout(toast._t);
+                toast._t = setTimeout(() => {
+                    toast.style.opacity = '0';
+                    toast.style.transform = 'translateX(-50%) translateY(10px)';
+                }, 3000);
+            }
+
+            function analyzeSkills() {
+                const keys = Object.keys(ratings);
+                const rated = keys.filter(k => ratings[k] > 0);
+                if (rated.length < 3) {
+                    showToast('⚠️  Rate at least 3 skills to unlock your analysis');
+                    return;
+                }
+
+                const nameMap = {
+                    seo: 'SEO',
+                    ads: 'Paid Ads',
+                    social: 'Social Media',
+                    copy: 'Content & Copy',
+                    funnel: 'Funnels & Landing Pages',
+                    analytics: 'Analytics'
+                };
+
+                const sorted = [...keys].sort((a, b) => ratings[a] - ratings[b]);
+                const weakest = sorted.slice(0, 2).filter(k => ratings[k] > 0 && ratings[k] <= 3);
+                const strong = sorted.slice(-2).filter(k => ratings[k] >= 4);
+                const avg = rated.reduce((s, k) => s + ratings[k], 0) / rated.length;
+                const profile = avg < 2 ? 'Beginner' : avg < 3.5 ? 'Intermediate' : 'Advanced';
+
+                let text = `You're at an <strong>${profile} level</strong> overall. `;
+
+                if (weakest.length) {
+                    text += `Your biggest growth opportunities are in <strong>${weakest.map(k => nameMap[k]).join(' and ')}</strong> — starting there will give you the fastest results. `;
+                }
+                if (strong.length) {
+                    text += `You already show strength in <strong>${strong.map(k => nameMap[k]).join(' and ')}</strong> — build on that foundation. `;
+                }
+
+                const unrated = keys.filter(k => ratings[k] === 0);
+                if (unrated.length) {
+                    text += `Don't skip <strong>${unrated.map(k => nameMap[k]).join(', ')}</strong> — even a quick pass will connect the dots between your stronger modules.`;
+                } else {
+                    text += `With a complete self-assessment, you're ready to build a structured 4-week sprint.`;
+                }
+
+                const result = document.getElementById('analysisResult');
+                document.getElementById('resultText').innerHTML = text;
+                // Remove then re-add to re-trigger transition if already visible
+                result.classList.remove('visible');
+                requestAnimationFrame(() => requestAnimationFrame(() => {
+                    result.classList.add('visible');
+                    result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }));
+            }
+
+            /* ── Scroll reveal for bars ── */
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(e => {
+                    if (e.isIntersecting) {
+                        e.target.querySelectorAll('.skill-bar-fill').forEach(b => b.classList.add('animated'));
+                    }
+                });
+            }, { threshold: 0.3 });
+            document.querySelectorAll('.analysis-section').forEach(el => observer.observe(el));
+        </script>
+    </body>
+
+</html>
